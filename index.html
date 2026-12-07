@@ -1325,7 +1325,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
  <p class="note">Sample workbook with 500 faculty: <a href="DOM_Faculty_Affairs_Tracker_Sample.xlsx" download>DOM_Faculty_Affairs_Tracker_Sample.xlsx</a> · <a href="tracker.html" target="_blank" rel="noopener">Open the trackers on their own page</a></p>
 </section>
 <section class="panel" id="fview" role="tabpanel" aria-labelledby="m-fac">
- <div class="ph"><div><p class="eyebrow">Faculty view</p><h2>What each faculty member sees</h2></div><p>Their own record, their next steps, where their promotion packet is, and checklists that send a PDF to Faculty Affairs. Switch faculty with the Viewing as box.</p></div>
+ <div class="ph"><div><p class="eyebrow">Faculty view</p><h2>What each faculty member sees</h2></div><p>Their own record, next steps and deadlines, where their packet is, checklists, and help: who to contact, step-by-step guides and answers to common questions. Switch faculty with the Viewing as box.</p></div>
  <div class="card trkcard"><iframe class="trk" id="trk-fac" data-view="fac" src="tracker.html?view=fac&amp;tabs=0" title="Faculty view"></iframe></div>
 </section>
 <section class="panel" id="report" role="tabpanel" aria-labelledby="t-report">
@@ -3026,7 +3026,7 @@ const SUBS = {
  review:[['Annual review and compliance',['annual']],['Faculty requests',['aging','paths']],['Confidential records',['acc-h']]],
  data:[['Faculty profile',['ranks','pubs']],['Faculty records',['records']],['Activity and data quality',['activity']],['Retention',['retention']],['AAMC benchmark',['aamc']]],
  track:[['How the data connects',['trk:connect']],['Faculty list',['trk:faculty']],['Promotion and tenure',['trk:promotions']],['Outside activities',['trk:outside']],['Onboarding',['trk:onboarding']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']],['Year calendar',['trk:year']],['Reports and next plan',['trk:reports']]],
- fview:[['My record',['trk:myrec']],['My checklists',['trk:mycheck']],['How to submit',['trk:myhow']]],
+ fview:[['My record',['trk:myrec']],['My checklists',['trk:mycheck']],['Help and contacts',['trk:myhelp']],['How to submit',['trk:myhow']]],
  ops:[['Coverage',['cov-h']],['Absences',['absence']],['Projects and portfolio',['portfolio','proj-road','intake']],['Committees',['committees']],['Workload forecast',['workload']]]
 };
 $$('.grp').forEach(h => h.remove());

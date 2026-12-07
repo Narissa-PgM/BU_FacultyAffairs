@@ -59,6 +59,8 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{padding:7px 8px
 .dl{list-style:none;padding:0;margin:0}.dl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:10px;padding:8px 0;border-top:1px solid #eeece8;font-size:14.5px}.dl li:first-child{border-top:0}.dl small{display:block;color:var(--muted);font-size:12.5px}
 .src{font-size:12px;color:var(--muted)}
 @media(max-width:700px){.tiles{grid-template-columns:1fr 1fr}.dl li{grid-template-columns:1fr}}
+.helpfab{position:fixed;right:18px;bottom:18px;z-index:30;box-shadow:0 6px 20px rgba(122,22,34,.25)}
+.qa{border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff}.qa summary{cursor:pointer;padding:9px 12px;font-weight:700;color:var(--navy);font-size:14.5px}.qa div{padding:0 12px 10px;font-size:14.5px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
 @media(max-width:700px){.g2,.pick{grid-template-columns:1fr}.item{grid-template-columns:28px 1fr}.item input[type=date]{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.fade{transition:none}}
@@ -97,6 +99,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
   <div class="pick"><div><label for="hist">Past submissions</label><select id="hist"></select></div><button class="btn ghost" id="histView" type="button">View</button></div>
  </section>
 </main>
+<button class="btn helpfab" id="helpBtn" type="button">Need help?</button>
 <footer>Sample form for a work sample by Narissara Khomkhai. Names and IDs are synthetic.</footer>
 <dialog id="dlg" aria-labelledby="dT"><div class="dh"><div><h3 id="dT"></h3><p id="dS"></p></div><button type="button" id="dX">Close ×</button></div><div class="db" id="dB"></div><div class="df" id="dF"></div></dialog>
 <script>
@@ -238,6 +241,12 @@ $('ics').onclick=()=>{const L=allDue();if(!L.length){alertMsg('Nothing is due, s
  lines.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='Faculty_checklist_deadlines.ics';document.body.appendChild(a);a.click();a.remove()};
 function alertMsg(t){openDlg('Calendar reminders','',`<p>${esc(t)}</p>`)}
 
+/* ---------- help ---------- */
+const HELPC=[['Faculty Affairs Coordinator','Onboarding steps, checklists, fixing your record','fa-coordinator@example.edu','Reply within 1 working day'],['Faculty Affairs Manager','Promotion and appointment dossiers, deadlines, anything stuck','fa-manager@example.edu','Office hours Tue and Thu, 2–4 p.m.'],['Your section administrator','CV in the school format, gathering materials','section-admin@example.edu','Through your section office'],['Dean’s office','Outside activities report (EIAR) and pre-approvals','deans-office@example.edu','Reply within 2 working days'],['School Faculty Affairs Office','School-wide appointment and promotion questions','CAMedFAO@bu.edu','School of Medicine']];
+const HELPQ=[['What goes into my dossier?','You provide a BU CV dated within three months, a one-page personal statement, evaluator suggestions, teaching hours and a grants list. Your section adds the vote log, the Chair’s cover letter and the evaluator letters.'],['Who chooses my evaluators?','The department A&P committee selects them; you may suggest names. Letters come from faculty at or above the proposed rank.'],['How long does promotion take?','About six months from readiness to the committee. Your checklist shows each date, counted back from the school deadline for your target meeting.'],['What is the EIAR?','The annual External and International Activity Report. You file it with your dean, then tick it here so Faculty Affairs knows it is done.'],['Can I submit again?','Yes. Partly done is fine, and every submission is kept.'],['Some of my information is wrong.','Write it in the Note box, or email the Faculty Affairs Coordinator. Records are fixed within one working day.'],['I am stuck. What now?','Email the Coordinator first. No answer in three working days, or a deadline at risk: email the Faculty Affairs Manager.']];
+$('helpBtn').onclick=()=>{const id=$('fid').value.trim(),nm=($('fn').value+' '+$('ln').value).trim();
+ openDlg('Need help?','Answers to common questions and who to contact',`<div class="sect" style="margin-top:0">Common questions</div>${HELPQ.map(q=>`<details class="qa"><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join('')}<div class="sect">Who to contact</div><table><tbody>${HELPC.map(c=>`<tr><td><b>${esc(c[0])}</b><div class="note">${esc(c[1])} · ${esc(c[3])}</div></td><td style="width:90px"><a class="btn ghost" style="padding:5px 10px;font-size:13px;text-decoration:none;display:inline-block" target="_top" href="mailto:${c[2]}?subject=${encodeURIComponent('Checklist question'+(nm?' from '+nm:'')+(id?' ('+id+')':''))}">Email</a></td></tr>`).join('')}</tbody></table>`)};
+
 /* ---------- review, then submit ---------- */
 $('review').addEventListener('click',()=>{
  const m=validate();if(m.length){$('err').textContent='Please add '+m.join(', ')+'.';return}$('err').textContent='';
@@ -285,7 +294,7 @@ function openMail(u){const a=document.createElement('a');a.href=u;a.target='_top
 $('clear').addEventListener('click',()=>{const q=new URLSearchParams();['to','api','embed','id','fn','ln','em','dept'].forEach(k=>P.get(k)&&q.set(k,P.get(k)));location.href=location.pathname+(q.toString()?'?'+q:'')});
 if(P.get('form')&&TYPES[P.get('form')]){$('type').value=P.get('form');type=P.get('form');render()}
 renderHist();progress();
-if(P.get('embed')){document.querySelector('header').style.display='none';document.querySelector('footer').style.display='none';const ph=()=>parent.postMessage({fh:document.documentElement.scrollHeight},'*');new ResizeObserver(ph).observe(document.body);ph()}
+if(P.get('embed')){$('helpBtn').style.position='static';$('helpBtn').style.margin='0 0 10px';$('app').prepend($('helpBtn'));document.querySelector('header').style.display='none';document.querySelector('footer').style.display='none';const ph=()=>parent.postMessage({fh:document.documentElement.scrollHeight},'*');new ResizeObserver(ph).observe(document.body);ph()}
 window.__collect=collect;window.__makePdf=makePdf;
 })();
 </script>
