@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faculty checklist · Department of Medicine Faculty Affairs</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--navy:#7a1622;--accent:#9c1f2e;--teal:#2f6f4f;--red:#b42318;--amber:#9a5b0a;--line:#dfe1de;--pale:#f7e9eb;--ink:#1f2a30;--muted:#56626a;--teal-p:#e3f1e8;--red-p:#fde8e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cambria,Georgia,serif;color:var(--ink);background:#f7f6f3;font-size:16px;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:860px;margin:0 auto;padding:18px 20px}
+h1{margin:0;color:var(--navy);font-size:26px}
+.sub{color:var(--muted);margin:2px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:19px;color:var(--navy)}
+.card p.hint{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;margin-right:8px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{width:100%;padding:9px 11px;border:1px solid #c9c6bf;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #e2b6bc;outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.item{display:grid;grid-template-columns:28px 1fr 160px;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+.item input[type=checkbox]{width:20px;height:20px}
+.item .why{font-size:13px;color:var(--muted)}
+.item.done{background:var(--teal-p);border-color:#b8d8c4}
+.row{margin-bottom:12px}
+.req{color:var(--red)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:disabled{opacity:.5;cursor:wait}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+.fade{transition:opacity .18s ease}
+.hide{display:none}
+.ok{border-left:5px solid var(--teal)}
+.note{font-size:13.5px;color:var(--muted)}
+.progress{height:8px;background:#e8e6e1;border-radius:6px;overflow:hidden;margin:6px 0 12px}.progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+.pill{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--teal-p);color:var(--teal)}.pill.no{background:#efeeeb;color:var(--muted)}
+.chip{display:inline-block;background:var(--pale);color:var(--navy);border-radius:7px;padding:2px 8px;font-size:13px}
+dialog{border:0;border-radius:14px;padding:0;max-width:680px;width:94vw;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(122,22,34,.3)}
+.dh{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dh h3{margin:0;font-size:19px}.dh p{margin:2px 0 0;font-size:13px;opacity:.88}
+.dh button{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:7px;padding:4px 10px;font:inherit;cursor:pointer}
+.db{padding:16px 18px;max-height:64vh;overflow:auto}
+.df{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{padding:7px 8px;border-top:1px solid #eeece8;text-align:left;vertical-align:top}th{color:var(--navy);font-size:13px;border-top:0}
+.sect{font-weight:700;color:var(--navy);margin:10px 0 4px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
+@media(max-width:700px){.g2,.pick{grid-template-columns:1fr}.item{grid-template-columns:28px 1fr}.item input[type=date]{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.fade{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Faculty checklist</h1><p class="sub">Department of Medicine Faculty Affairs · Tick what is done so far, review it, then submit. You can submit again any time; every submission is kept.</p></div></header>
+<main class="wrap" id="app">
+ <section class="card"><h2><span class="num">1</span>Your details</h2><p class="hint">Your Faculty ID (like F-1001) is in your appointment letter or the link you received.</p>
+  <div class="g2">
+   <div class="row"><label for="fid">Faculty ID <span class="req">*</span></label><input id="fid" type="text" placeholder="F-1001" autocomplete="off"></div>
+   <div class="row"><label for="dept">Section <span class="req">*</span></label><select id="dept"></select></div>
+   <div class="row"><label for="fn">First name <span class="req">*</span></label><input id="fn" type="text" autocomplete="given-name"></div>
+   <div class="row"><label for="ln">Last name <span class="req">*</span></label><input id="ln" type="text" autocomplete="family-name"></div>
+   <div class="row" style="grid-column:1/-1"><label for="em">Email <span class="req">*</span></label><input id="em" type="email" autocomplete="email"></div>
+  </div>
+ </section>
+ <section class="card"><h2><span class="num">2</span>Choose a checklist</h2><p class="hint">Not sure which one? Open the full checklist to see every item before you start.</p>
+  <div class="pick"><div><label for="type">Checklist</label><select id="type"><option value="">Choose a checklist…</option></select></div><button class="btn ghost" id="viewAll" type="button">View the full checklist</button></div>
+ </section>
+ <section class="card fade" id="listCard" style="opacity:0;display:none"><h2><span class="num">3</span><span id="listTitle">Checklist</span></h2><p class="hint" id="listHint"></p>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div><div class="note" id="count" style="margin-top:-6px;margin-bottom:10px"></div>
+  <div id="list"></div>
+ </section>
+ <section class="card"><h2><span class="num">4</span>Review and submit</h2><p class="hint">Partly done is fine. Submit what you have now and send an update later.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="review" type="button">Review before you submit</button><button class="btn ghost" id="clear" type="button">Start over</button></div>
+  <div class="err" id="err" role="alert"></div>
+ </section>
+ <section class="card ok hide fade" id="done" style="opacity:0" tabindex="-1"><h2 id="doneT">Thank you</h2><div id="doneB"></div></section>
+ <section class="card" id="histCard"><h2>My past submissions on this device</h2><p class="hint">Choose one to see exactly what you sent.</p>
+  <div class="pick"><div><label for="hist">Past submissions</label><select id="hist"></select></div><button class="btn ghost" id="histView" type="button">View</button></div>
+ </section>
+</main>
+<footer>Sample form for a work sample by Narissara Khomkhai. Names and IDs are synthetic.</footer>
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><div><h3 id="dT"></h3><p id="dS"></p></div><button type="button" id="dX">Close ×</button></div><div class="db" id="dB"></div><div class="df" id="dF"></div></dialog>
+<script>
+(function(){
+/* Paste the Google Sheet receiver address here, or pass it in the link as ?api=... */
+const DEFAULT_API='';
+const DEPTS=["Biomedical Genetics","Cardiovascular Medicine","Computational Biomedicine","Endocrinology, Diabetes, and Nutrition","Gastroenterology","General Internal Medicine","Geriatrics","Hematology and Medical Oncology","Infectious Disease","Nephrology","Preventive Medicine and Epidemiology","Pulmonary, Allergy, Sleep, and Critical Care Medicine","Rheumatology","Vascular Biology"];
+const FAP=["2026-12-03","2027-01-14","2027-02-11","2027-03-11","2027-04-15"];
+const TYPES={
+ onboarding:{t:'New faculty onboarding',s:'Your first 90 days',hint:'Tick each step that is done and add the date.',items:[
+  ['Offer letter signed','Return the signed letter to the Chair’s office'],['Appointment paperwork','Forms and CV sent to Faculty Affairs'],['Hospital credentialing','Boston Medical Center or VA Boston, if you see patients'],['ID and IT access','Badge, email and system accounts'],['Compliance training','Required online modules'],['Mentor assigned','Name agreed with your section chief'],['Day 30 check-in','Meeting with your section chief or mentor'],['Day 90 check-in','Meeting with your section chief or mentor']]},
+ eiar:{t:'Outside activities (EIAR)',s:'Annual report status',hint:'Report status only. Your full External and International Activity Report goes to your dean.',items:[['EIAR submitted','I submitted my 2026 External and International Activity Report to my dean']],
+  fields:[['ExternalEffortPct','Share of professional effort on external activities (%)','number'],['PreApprovalPending','Do any activities need pre-approval?','yesno'],['Note','Anything Faculty Affairs should know (optional, no confidential details)','text']]},
+ dossier:{t:'Promotion dossier',s:'What you have ready',hint:'Tick the materials you have sent to your section administrator.',items:[
+  ['BU CV dated within three months','School format, all publications since your current rank'],['Personal statement (one page)','Teaching, research, clinical care and service'],['Evaluator list, internal and external','Arm’s-length evaluators at or above the proposed rank'],['Teaching and mentoring hours','Courses, learners and hours by year'],['Grants and funding list','Role, sponsor, dates and amount']],
+  fields:[['TargetFAPMeeting','Hoping for the FAP meeting of','fap'],['ProposedRank','Proposed rank','rank'],['Note','Notes (optional)','text']]},
+ pubs:{t:'Publications',s:'Confirm your counts',hint:'Counts feed your promotion readiness. Your ORCID helps us check them.',items:[['List confirmed','My publication list on file is accurate (checked against PubMed)']],
+  fields:[['Publications','Peer-reviewed publications, total','number'],['PubsAtRank','Since your current rank began','number'],['ORCID','ORCID iD (optional)','short']]}
+};
+const LABEL={ExternalEffortPct:'External effort (%)',PreApprovalPending:'Pre-approval needed',Note:'Note',TargetFAPMeeting:'Target FAP meeting',ProposedRank:'Proposed rank',Publications:'Publications, total',PubsAtRank:'Publications since rank',ORCID:'ORCID iD'};
+let type='',last=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const P=new URLSearchParams(location.search);
+const TO=P.get('to')||'sawatdee@me.com';
+const API=P.get('api')||store.get('domfa-api')||DEFAULT_API;
+const today=()=>new Date().toISOString().slice(0,10);
+$('dept').innerHTML='<option value="">Choose…</option>'+DEPTS.map(d=>`<option>${esc(d)}</option>`).join('');
+['id:fid','fn:fn','ln:ln','em:em','dept:dept'].forEach(x=>{const [k,i]=x.split(':');if(P.get(k))$(i).value=P.get(k)});
+$('type').innerHTML+=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${esc(v.t)} · ${esc(v.s)}</option>`).join('');
+
+/* ---------- dialog ---------- */
+const dlg=$('dlg');
+function openDlg(t,s,b,f){$('dT').textContent=t;$('dS').textContent=s||'';$('dB').innerHTML=b;$('dF').innerHTML=f||'<button class="btn ghost" type="button" data-close>Close</button>';if(!dlg.open)dlg.showModal();$('dB').scrollTop=0}
+$('dX').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+
+/* ---------- full checklist preview (every type, one dropdown) ---------- */
+function previewHtml(k){const v=TYPES[k];return `<p class="note" style="margin-top:0">${esc(v.hint)}</p><div class="sect">Items to tick</div><table><thead><tr><th>#</th><th>Item</th><th>What it means</th></tr></thead><tbody>${v.items.map((it,i)=>`<tr><td>${i+1}</td><td><b>${esc(it[0])}</b></td><td>${esc(it[1])}</td></tr>`).join('')}</tbody></table>${v.fields?`<div class="sect">Other questions</div><ul style="margin:4px 0 0;padding-left:20px">${v.fields.map(f=>`<li>${esc(f[1])}</li>`).join('')}</ul>`:''}`}
+function openPreview(k){const opts=Object.entries(TYPES).map(([x,v])=>`<option value="${x}" ${x===k?'selected':''}>${esc(v.t)}</option>`).join('');
+ openDlg('The full checklist','Choose a checklist to see every item',`<label for="pvSel">Checklist</label><select id="pvSel" style="margin-bottom:10px">${opts}</select><div id="pvBody">${previewHtml(k)}</div>`,
+  `<button class="btn ghost" type="button" data-close>Close</button><button class="btn" type="button" id="pvUse">Fill in this checklist</button>`);
+ $('pvSel').onchange=e=>{$('pvBody').innerHTML=previewHtml(e.target.value)};
+ $('pvUse').onclick=()=>{$('type').value=$('pvSel').value;$('type').dispatchEvent(new Event('change'));dlg.close()}}
+$('viewAll').onclick=()=>openPreview(type||'onboarding');
+
+/* ---------- checklist ---------- */
+function render(){
+ const v=TYPES[type],c=$('listCard');if(!v){c.style.display='none';return}
+ $('listTitle').textContent=v.t;$('listHint').textContent=v.hint;
+ let h=v.items.map((it,i)=>`<div class="item" id="it${i}"><input type="checkbox" id="c${i}" aria-label="${esc(it[0])}"><div><b>${esc(it[0])}</b><div class="why">${esc(it[1])}</div></div><input type="date" id="d${i}" aria-label="Date for ${esc(it[0])}"></div>`).join('');
+ if(v.fields)h+=`<div class="g2" style="margin-top:6px">${v.fields.map(f=>{const id='f_'+f[0];let ctl;
+  if(f[2]==='number')ctl=`<input id="${id}" type="number" min="0" max="${f[0]==='ExternalEffortPct'?100:9999}">`;
+  else if(f[2]==='yesno')ctl=`<select id="${id}"><option>No</option><option>Yes</option></select>`;
+  else if(f[2]==='fap')ctl=`<select id="${id}"><option value="">Not sure yet</option>${FAP.map(d=>`<option>${d}</option>`).join('')}</select>`;
+  else if(f[2]==='rank')ctl=`<select id="${id}"><option>Assistant Professor</option><option>Associate Professor</option><option>Professor</option></select>`;
+  else if(f[2]==='text')ctl=`<textarea id="${id}"></textarea>`;else ctl=`<input id="${id}" type="text">`;
+  return `<div class="row" style="${f[2]==='text'?'grid-column:1/-1':''}"><label for="${id}">${esc(f[1])}</label>${ctl}</div>`}).join('')}</div>`;
+ c.style.display='block';c.style.opacity=0;setTimeout(()=>{$('list').innerHTML=h;c.style.opacity=1;wire();prog()},120);
+}
+function wire(){document.querySelectorAll('#list input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{const i=cb.id.slice(1),d=$('d'+i);if(cb.checked&&!d.value)d.value=today();$('it'+i).classList.toggle('done',cb.checked);prog()}))}
+function prog(){const a=[...document.querySelectorAll('#list input[type=checkbox]')],n=a.filter(x=>x.checked).length;$('bar').style.width=(a.length?n/a.length*100:0)+'%';$('count').textContent=`${n} of ${a.length} ticked`}
+$('type').addEventListener('change',e=>{type=e.target.value;render()});
+
+function collect(){
+ const v=TYPES[type],items={};
+ v.items.forEach((it,i)=>{items[it[0]]=$('c'+i).checked?($('d'+i).value||today()):''});
+ (v.fields||[]).forEach(f=>{const el=$('f_'+f[0]);items[f[0]]=el?String(el.value).trim():''});
+ return {v:1,type,typeLabel:v.t,submitted:new Date().toISOString(),faculty:{id:$('fid').value.trim().toUpperCase(),first:$('fn').value.trim(),last:$('ln').value.trim(),email:$('em').value.trim(),dept:$('dept').value},items};
+}
+function validate(){
+ const m=[];if(!/^F-\d{4}$/i.test($('fid').value.trim()))m.push('a Faculty ID like F-1001');if(!$('fn').value.trim()||!$('ln').value.trim())m.push('your first and last name');
+ if(!/^\S+@\S+\.\S+$/.test($('em').value.trim()))m.push('a valid email');if(!$('dept').value)m.push('your section');if(!type)m.push('a checklist');
+ const ef=$('f_ExternalEffortPct');if(ef&&ef.value!==''&&(+ef.value<0||+ef.value>100))m.push('an effort share from 0 to 100');return m;
+}
+function summaryHtml(d){const v=TYPES[d.type];const checks=v.items.map(it=>it[0]);
+ return `<div class="sect" style="margin-top:0">Your details</div><table><tbody>${[['Faculty ID',d.faculty.id],['Name',d.faculty.first+' '+d.faculty.last],['Email',d.faculty.email],['Section',d.faculty.dept]].map(r=>`<tr><td style="width:34%">${r[0]}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</tbody></table>
+ <div class="sect">${esc(d.typeLabel)}: ${checks.filter(k=>d.items[k]).length} of ${checks.length} ticked</div><table><tbody>${checks.map(k=>`<tr><td>${esc(k)}</td><td style="width:150px">${d.items[k]?`<span class="pill ok">Done ${esc(d.items[k])}</span>`:'<span class="pill no">Not yet</span>'}</td></tr>`).join('')}${Object.keys(d.items).filter(k=>!checks.includes(k)).map(k=>`<tr><td>${esc(LABEL[k]||k)}</td><td>${esc(d.items[k]||'-')}</td></tr>`).join('')}</tbody></table>`}
+
+/* ---------- review, then submit ---------- */
+$('review').addEventListener('click',()=>{
+ const m=validate();if(m.length){$('err').textContent='Please add '+m.join(', ')+'.';return}$('err').textContent='';
+ const d=collect();
+ openDlg('Review before you submit','Check each line. Select Go back to change anything.',summaryHtml(d)+(API?'<p class="note">Your answers go straight to Faculty Affairs. You can download a PDF copy afterwards.</p>':'<p class="note">A PDF is saved and an email to Faculty Affairs opens. Attach the PDF and send.</p>'),
+  `<button class="btn ghost" type="button" data-close>Go back and edit</button><button class="btn" type="button" id="send">Submit</button>`);
+ $('send').onclick=()=>send(d);
+});
+function hist(){try{return JSON.parse(store.get('domfa-hist')||'[]')}catch(e){return []}}
+function addHist(d){const h=hist();h.unshift(d);store.set('domfa-hist',JSON.stringify(h.slice(0,30)));renderHist()}
+function renderHist(){const h=hist();$('hist').innerHTML=h.length?h.map((d,i)=>`<option value="${i}">${esc(d.submitted.slice(0,16).replace('T',' '))} · ${esc(d.typeLabel)} · ${esc(d.faculty.id)}${d.sheetId?' · '+esc(d.sheetId):''}</option>`).join(''):'<option value="">Nothing submitted on this device yet</option>';$('histView').disabled=!h.length}
+$('histView').onclick=()=>{const d=hist()[+$('hist').value];if(d)openDlg('What you submitted',(d.sheetId?d.sheetId+' · ':'')+d.submitted.slice(0,16).replace('T',' ')+' UTC',summaryHtml(d),`<button class="btn ghost" type="button" data-close>Close</button><button class="btn" type="button" id="hPdf">Download a PDF copy</button>`),d&&($('hPdf').onclick=()=>pdfSave(d))};
+async function send(d){
+ const b=$('send');b.disabled=true;b.textContent='Sending…';
+ if(API){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});const j=await r.json();if(!j.ok)throw new Error(j.error||'Not saved');d.sheetId=j.id;dlg.close();addHist(d);
+   showDone('Submitted. Thank you.',`<p>Faculty Affairs received your <b>${esc(d.typeLabel)}</b> checklist. Your reference is <b>${esc(j.id)}</b>.</p><p class="note">You can submit again any time; each submission is kept.</p><button class="btn ghost" type="button" id="dPdf">Download a PDF copy</button>`);$('dPdf').onclick=()=>pdfSave(d);return}
+  catch(e){b.disabled=false;b.textContent='Submit';$('dB').insertAdjacentHTML('beforeend',`<p class="err">We could not reach Faculty Affairs (${esc(e.message)}). Try again, or select Use email instead.</p>`);if(!$('viaMail')){$('dF').insertAdjacentHTML('afterbegin','<button class="btn ghost" type="button" id="viaMail">Use email instead</button>');$('viaMail').onclick=()=>viaEmail(d)}return}}
+ viaEmail(d);
+}
+function viaEmail(d){const file=pdfSave(d);dlg.close();addHist(d);const u=mailto(d,file);
+ showDone('Almost done. Two quick steps.',`<ol><li>Your PDF was saved as <b>${esc(file)}</b>. Check your Downloads folder.</li><li>An email to <b>${esc(TO)}</b> opened. Attach the PDF and select Send.</li></ol><button class="btn ghost" type="button" id="dMail">Open the email again</button>`);$('dMail').onclick=()=>openMail(u);setTimeout(()=>openMail(u),400)}
+function showDone(t,b){$('doneT').textContent=t;$('doneB').innerHTML=b;const dn=$('done');dn.classList.remove('hide');setTimeout(()=>{dn.style.opacity=1;dn.focus()},30)}
+
+/* ---------- PDF and email ---------- */
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function pdfSave(d){const doc=makePdf(d),file=`Checklist_${d.type}_${d.faculty.id}_${d.submitted.slice(0,10)}.pdf`;doc.save(file);return file}
+function makePdf(d){
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'letter'});const W=612,M=54;let y=60;const name=d.faculty.first+' '+d.faculty.last;
+ doc.setProperties({title:'Faculty checklist: '+d.typeLabel,subject:'BUFA1:'+b64(JSON.stringify(d)),keywords:'BUFA-FORM-1',author:name,creator:'Faculty Affairs checklist'});
+ doc.setFillColor(122,22,34);doc.rect(0,0,W,36,'F');doc.setTextColor(255);doc.setFont('times','bold');doc.setFontSize(13);doc.text('Department of Medicine Faculty Affairs  |  Faculty checklist',M,23);
+ doc.setTextColor(122,22,34);doc.setFontSize(20);doc.text(d.typeLabel,M,y+12);y+=36;doc.setFontSize(11);doc.setTextColor(60);
+ [['Faculty ID',d.faculty.id],['Name',name],['Email',d.faculty.email],['Section',d.faculty.dept],['Submitted',d.submitted.replace('T',' ').slice(0,16)+' UTC'],...(d.sheetId?[['Reference',d.sheetId]]:[])].forEach(r=>{doc.setFont('times','bold');doc.text(r[0],M,y);doc.setFont('times','normal');doc.text(String(r[1]),M+90,y);y+=16});
+ y+=8;doc.setDrawColor(223,225,222);doc.line(M,y,W-M,y);y+=22;doc.setFont('times','bold');doc.setTextColor(122,22,34);doc.setFontSize(12);doc.text('Item',M,y);doc.text('Status',W-M-170,y);doc.text('Date or value',W-M-90,y);y+=8;doc.line(M,y,W-M,y);y+=16;doc.setFontSize(11);doc.setTextColor(30);
+ const checks=TYPES[d.type].items.map(it=>it[0]);
+ Object.entries(d.items).forEach(([k,v])=>{const isCheck=checks.includes(k);
+  if(k==='Note'){if(!v)return;doc.setFont('times','bold');doc.text('Note',M,y);doc.setFont('times','normal');const ls=doc.splitTextToSize(v,W-2*M-90);doc.text(ls,M+90,y);y+=14*ls.length+6;return}
+  doc.setFont('times','normal');doc.text(doc.splitTextToSize(LABEL[k]||k,W-2*M-190),M,y);
+  if(isCheck){doc.setFont('times','bold');doc.setTextColor(v?47:120,v?111:120,v?79:120);doc.text(v?'Done':'Not yet',W-M-170,y);doc.setTextColor(30);doc.setFont('times','normal');doc.text(v||'',W-M-90,y)}else doc.text(String(v||'-'),W-M-170,y);
+  y+=20;if(y>700){doc.addPage();y=60}});
+ y+=10;doc.line(M,y,W-M,y);y+=18;doc.setFontSize(9.5);doc.setTextColor(110);doc.text(doc.splitTextToSize('This PDF carries a data code that lets Faculty Affairs add it to the tracker without retyping. Please do not edit the PDF; submit a new form instead.',W-2*M),M,y);
+ doc.text('Sample form, work sample by Narissara Khomkhai. Synthetic data.',M,760);return doc}
+function mailto(d,file){const name=d.faculty.first+' '+d.faculty.last;const sub=`Faculty checklist: ${d.typeLabel} - ${name} (${d.faculty.id})`;const body=`Hello Faculty Affairs,\n\nPlease find attached my ${d.typeLabel} checklist (${file}).\n\nFaculty ID: ${d.faculty.id}\nSection: ${d.faculty.dept}\n\nThank you,\n${name}`;return `mailto:${TO}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`}
+function openMail(u){const a=document.createElement('a');a.href=u;a.target='_top';document.body.appendChild(a);a.click();a.remove()}
+
+$('clear').addEventListener('click',()=>{const q=new URLSearchParams();['to','api','embed','id','fn','ln','em','dept'].forEach(k=>P.get(k)&&q.set(k,P.get(k)));location.href=location.pathname+(q.toString()?'?'+q:'')});
+if(P.get('form')&&TYPES[P.get('form')]){$('type').value=P.get('form');type=P.get('form');render()}
+renderHist();
+if(P.get('embed')){document.querySelector('header').style.display='none';document.querySelector('footer').style.display='none';const ph=()=>parent.postMessage({fh:document.documentElement.scrollHeight},'*');new ResizeObserver(ph).observe(document.body);ph()}
+window.__collect=collect;window.__makePdf=makePdf;
+})();
+</script>
+</body>
+</html>

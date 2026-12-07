@@ -780,6 +780,9 @@ dialog .opts li.rec{background:var(--green-pale);padding:6px 8px;margin-left:-8p
  body.print-sheet .head,body.print-sheet .foot{display:none!important}
  body.print-sheet #rs-sheet{box-shadow:none;border:0;max-width:none;padding:0}
 }
+.trkcard{padding:0;overflow:hidden}.trkcard .trkh{padding:16px 18px 4px}
+iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,120px) - 40px);min-height:640px;background:#f7f6f3}
+@media print{iframe.trk{display:none}}
 </style>
 </head>
 <body>
@@ -787,13 +790,13 @@ dialog .opts li.rec{background:var(--green-pale);padding:6px 8px;margin-left:-8p
  <div>
   <p class="eyebrow">Work sample · Faculty Affairs Manager, Department of Medicine</p>
   <h1>Faculty Affairs Operations Tracker</h1>
-  <p class="for">One view of every dossier, search, offer and faculty request. Each step has an owner and a target, and forecasts flag what will be late before it is.</p>
+  <p class="for">One view of every dossier, search, offer and faculty request, in three views: the Executive view for the Chair, the Manager view for the Faculty Affairs office, and the Faculty view where each faculty member sees their own status and checklists.</p>
   <span class="asof">Synthetic data · as of November 20, 2026</span>
  </div>
  <div class="who"><strong>Narissara Khomkhai</strong><a href="mailto:sawatdee@me.com">sawatdee@me.com</a><br>617-852-9805</div>
 </div></header>
 
-<nav class="tabs" aria-label="Tracker sections"><div class="wrap mains" role="tablist" aria-label="Main views"><button class="mtab" role="tab" id="m-exec" data-main="exec" aria-controls="exec" aria-selected="true">Executive</button><button class="mtab" role="tab" id="m-full" data-main="full" aria-selected="false" tabindex="-1">Full report</button></div><div class="areas" id="areas" hidden><div class="wrap" role="tablist" aria-label="Areas in the full report">
+<nav class="tabs" aria-label="Tracker sections"><div class="wrap mains" role="tablist" aria-label="Main views"><button class="mtab" role="tab" id="m-exec" data-main="exec" aria-controls="exec" aria-selected="true">Executive view</button><button class="mtab" role="tab" id="m-full" data-main="full" aria-selected="false" tabindex="-1">Manager view</button><button class="mtab" role="tab" id="m-fac" data-main="fac" aria-controls="fview" aria-selected="false" tabindex="-1">Faculty view</button></div><div class="areas" id="areas" hidden><div class="wrap" role="tablist" aria-label="Areas in the full report">
  <button class="tab" role="tab" id="t-overview" aria-controls="overview" aria-selected="false" tabindex="-1">Overview</button>
  <button class="tab" role="tab" id="t-hire" aria-controls="hire" aria-selected="false" tabindex="-1"><b class="gn">1</b>Recruit &amp; hire<small id="n-searches"></small></button>
  <button class="tab" role="tab" id="t-promote" aria-controls="promote" aria-selected="false" tabindex="-1"><b class="gn">2</b>Appoint &amp; promote<small id="n-dossiers"></small></button>
@@ -801,7 +804,7 @@ dialog .opts li.rec{background:var(--green-pale);padding:6px 8px;margin-left:-8p
  <button class="tab" role="tab" id="t-review" aria-controls="review" aria-selected="false" tabindex="-1"><b class="gn">4</b>Review &amp; compliance<small id="n-support"></small></button>
  <button class="tab" role="tab" id="t-data" aria-controls="data" aria-selected="false" tabindex="-1"><b class="gn">5</b>Faculty data</button>
  <button class="tab" role="tab" id="t-ops" aria-controls="ops" aria-selected="false" tabindex="-1"><b class="gn">6</b>Chair’s Office ops</button>
- <button class="tab" role="tab" id="t-report" aria-controls="report" aria-selected="false" tabindex="-1">Printable report</button>
+ <button class="tab" role="tab" id="t-track" aria-controls="track" aria-selected="false" tabindex="-1"><b class="gn">7</b>Status trackers</button> <button class="tab" role="tab" id="t-report" aria-controls="report" aria-selected="false" tabindex="-1">Printable report</button>
 </div></div><div class="subbar"><div class="wrap sbw"><div id="subbar"></div><button class="index-btn" id="index-btn" aria-haspopup="dialog">☰ Full index</button></div></div></nav>
 
 <main class="wrap">
@@ -876,6 +879,7 @@ dialog .opts li.rec{background:var(--green-pale);padding:6px 8px;margin-left:-8p
   <p class="sub">Each one has a named owner and a date. Select a decision to see the options and what happens if it waits.</p>
   <ul class="declist" id="declist"></ul>
  </div>
+ <div class="card mt trkcard" id="ex-track"><div class="trkh"><h3>Status trackers at a glance</h3><p class="sub">Promotion and tenure, outside activities and onboarding for 500 faculty in 14 sections. Select any number for the list behind it.</p></div><iframe class="trk" id="trk-exec" data-view="exec" src="tracker.html?view=exec" title="Status trackers, executive view" style="height:980px"></iframe></div>
  <div class="card mt" id="ex-reports">
   <div class="rs-h"><div><h3>Sample reports: one page, a tab for each audience</h3><p class="sub">Each audience gets only the rounds it needs. Select an audience, then a round.</p></div><button type="button" class="btn2 ghost" id="rs-print">Print this report</button></div>
   <div class="rs-aud" id="rs-aud" role="tablist" aria-label="Audience"></div>
@@ -1314,6 +1318,15 @@ dialog .opts li.rec{background:var(--green-pale);padding:6px 8px;margin-left:-8p
   <p class="note" id="workload-sowhat"></p>
   <div class="modelcard"><b>Model card.</b> Seasonal baseline from the same month last year, plus trend. The 80% range comes from 12 months of past forecast errors. Capacity of 12 a month is a planning assumption to confirm with the team.</div>
  </div>
+</section>
+<section class="panel" id="track" role="tabpanel" aria-labelledby="t-track">
+ <div class="ph"><div><p class="eyebrow">Manager view · 7</p><h2>Status trackers: promotion and tenure, outside activities, onboarding, publications</h2></div><p>One faculty record behind every tracker. Import and export the Excel workbook, and turn faculty checklist PDFs into data without retyping.</p></div>
+ <div class="card trkcard"><iframe class="trk" id="trk-mgr" data-view="mgr" src="tracker.html?view=mgr&amp;tabs=0" title="Status trackers, manager view"></iframe></div>
+ <p class="note">Sample workbook with 500 faculty: <a href="DOM_Faculty_Affairs_Tracker_Sample.xlsx" download>DOM_Faculty_Affairs_Tracker_Sample.xlsx</a> · <a href="tracker.html" target="_blank" rel="noopener">Open the trackers on their own page</a></p>
+</section>
+<section class="panel" id="fview" role="tabpanel" aria-labelledby="m-fac">
+ <div class="ph"><div><p class="eyebrow">Faculty view</p><h2>What each faculty member sees</h2></div><p>Their own record, their next steps, where their promotion packet is, and checklists that send a PDF to Faculty Affairs. Switch faculty with the Viewing as box.</p></div>
+ <div class="card trkcard"><iframe class="trk" id="trk-fac" data-view="fac" src="tracker.html?view=fac&amp;tabs=0" title="Faculty view"></iframe></div>
 </section>
 <section class="panel" id="report" role="tabpanel" aria-labelledby="t-report">
  <div class="ph"><div><p class="eyebrow">Full report · printable</p><h2>Faculty Affairs Operations Report</h2></div><p>The tracker written out as a report. It reads the same data as every other tab, so the two always agree.</p></div>
@@ -2092,7 +2105,7 @@ DEFS.prov = ['Where a figure comes from', '<b>Document</b> is taken from a BU pu
 const pv = k => `<button class="prov ${k}" data-def="prov" title="Where this comes from. Select for the key.">${PROV[k]}</button>`;
 const pvs = k => `<span class="prov ${k}" style="cursor:default">${PROV[k]}</span>`;
 const stChip = s => `<span class="st ${s === 'pass' ? 'pass' : s === 'watch' ? 'flag' : 'plan'}">${s === 'pass' ? 'Pass' : s === 'watch' ? 'Watch' : 'Set at go-live'}</span>`;
-const EXTRA = {overview:['Overview', ''], exec:['Executive', 'E'], report:['Printable report', 'R']};
+const EXTRA = {overview:['Overview', ''], exec:['Executive view', 'E'], report:['Printable report', 'R'], track:['7 · Status trackers', '7.'], fview:['Faculty view', 'F']};
 const subNo = (pid, i) => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return g ? g + '.' + (i + 1) : (EXTRA[pid][1] || '') + (i + 1); };
 const grpLab = pid => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return g ? g + ' · ' + GROUPS[g - 1][1] : EXTRA[pid][0]; };
 const store = {get(k, dflt) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
@@ -3004,7 +3017,7 @@ $('#rp-cad').innerHTML = `${rhead('Report · Reporting cadence', 'Twelve reports
 
 /* ================= SUB-INDEX AND EVIDENCE POPUPS ================= */
 const SUBS = {
- exec:[['Briefing',['ex-brief','ex-nums','ex-dec']],['Sample reports',['ex-reports']],['Readiness gates',['ex-gates']],['Who decides what',['ex-seats']],['Risk register',['ex-risk']],['Capacity what-if',['ex-whatif']],['Decision log',['ex-dlog']],['Data and analytics',['ex-conn','ex-four']]],
+ exec:[['Briefing',['ex-brief','ex-nums','ex-dec','ex-track']],['Sample reports',['ex-reports']],['Readiness gates',['ex-gates']],['Who decides what',['ex-seats']],['Risk register',['ex-risk']],['Capacity what-if',['ex-whatif']],['Decision log',['ex-dlog']],['Data and analytics',['ex-conn','ex-four']]],
  report:[['Summary',['rp-sum']],['Recruit & hire',['rp-hire']],['Appoint & promote',['rp-prom']],['Develop & recognize',['rp-dev']],['Review & compliance',['rp-rev']],['Faculty data',['rp-data']],['Chair’s Office ops',['rp-ops']],['Risks and decisions',['rp-risk']],['Reporting cadence',['rp-cad']],['Playbook',['rp-play']],['Method and sources',['rp-meth']]],
  overview:[['At a glance',['quad','actions']],['Scorecard',['scorecard']],['Year wheel',['wheel']],['Faculty lifecycle',['life']],['Department profile',['facts']],['Duties in the posting',['dutymap']],['BU and peers',['peers']],['Reporting cadence',['rpt-cat']]],
  hire:[['Searches',['gantt','funnels']],['Process and change',['rproc']],['Outreach and meetings',['sources']],['Visits and letters',['itin']],['Offers',['offer']],['Onboarding',['onb-h','onbest']]],
@@ -3012,6 +3025,8 @@ const SUBS = {
  develop:[['Program referrals',['programs']],['CV check and awards',['cvrules']],['Training',['training']]],
  review:[['Annual review and compliance',['annual']],['Faculty requests',['aging','paths']],['Confidential records',['acc-h']]],
  data:[['Faculty profile',['ranks','pubs']],['Faculty records',['records']],['Activity and data quality',['activity']],['Retention',['retention']],['AAMC benchmark',['aamc']]],
+ track:[['Faculty list',['trk:faculty']],['Promotion and tenure',['trk:promotions']],['Outside activities',['trk:outside']],['Onboarding',['trk:onboarding']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']]],
+ fview:[['My record',['trk:myrec']],['My checklists',['trk:mycheck']],['How to submit',['trk:myhow']]],
  ops:[['Coverage',['cov-h']],['Absences',['absence']],['Projects and portfolio',['portfolio','proj-road','intake']],['Committees',['committees']],['Workload forecast',['workload']]]
 };
 $$('.grp').forEach(h => h.remove());
@@ -3035,6 +3050,8 @@ Object.entries(SUBS).forEach(([pid, subs]) => {
 });
 function showSub(pid, k, user) {
  const panel = document.getElementById(pid), nav = document.querySelector(`.subnav[data-panel="${pid}"]`);
+ const tk = SUBS[pid] && SUBS[pid][k] && SUBS[pid][k][1][0];
+ if (tk && tk.startsWith('trk:')) { nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.sub === k)); const f = panel.querySelector('iframe.trk'); if (f && f.contentWindow) f.contentWindow.postMessage({fa:'show', page:tk.slice(4)}, '*'); return; }
  nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.sub === k));
  panel.querySelectorAll('[data-sub]').forEach(c => { if (c.parentElement === panel) c.hidden = +c.dataset.sub !== k; });
  if (pid === 'hire' && k === 0) requestAnimationFrame(placeToday);
@@ -3056,15 +3073,22 @@ function openEvidence(t) {
  openDlg(`<p class="eyebrow">${esc(grp)} · evidence</p><h3 id="dlg-title">${esc(title)}</h3><div class="evidence">${html}</div><p style="margin-top:14px"><button class="linkbtn" data-go="${tab}" data-sub="${subIdx < 0 ? 0 : subIdx}">Open this in the ${esc(grp)} tab</button></p>`, t);
 }
 dlg.addEventListener('close', () => dlg.classList.remove('wide'));
-$('#index-btn').addEventListener('click', e => { e.stopPropagation(); const mk = list => list.map(([pid, name]) => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return `<div class="ixg"><button class="ixh" data-go="${pid}" data-sub="0">${g ? '<b>' + g + '</b>' : ''}${esc(name)}</button><ol>${SUBS[pid].map((sb, k) => `<li><button data-go="${pid}" data-sub="${k}"><span>${subNo(pid, k)}</span>${esc(sb[0])}</button></li>`).join('')}</ol></div>`; }).join(''); const blocks = `<div class="ixmain">Executive</div>` + mk([['exec','Executive']]) + `<div class="ixmain">Full report</div>` + mk([['overview','Overview']].concat(GROUPS, [['report','Printable report']])); dlg.classList.add('wide'); openDlg(`<p class="eyebrow">Index</p><h3 id="dlg-title">Every tab and section</h3><div class="ixgrid">${blocks}</div>`, e.currentTarget); });
+$('#index-btn').addEventListener('click', e => { e.stopPropagation(); const mk = list => list.map(([pid, name]) => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return `<div class="ixg"><button class="ixh" data-go="${pid}" data-sub="0">${g ? '<b>' + g + '</b>' : ''}${esc(name)}</button><ol>${SUBS[pid].map((sb, k) => `<li><button data-go="${pid}" data-sub="${k}"><span>${subNo(pid, k)}</span>${esc(sb[0])}</button></li>`).join('')}</ol></div>`; }).join(''); const blocks = `<div class="ixmain">Executive view</div>` + mk([['exec','Executive view']]) + `<div class="ixmain">Manager view</div>` + mk([['overview','Overview']].concat(GROUPS, [['track','7 · Status trackers'],['report','Printable report']])) + `<div class="ixmain">Faculty view</div>` + mk([['fview','Faculty view']]); dlg.classList.add('wide'); openDlg(`<p class="eyebrow">Index</p><h3 id="dlg-title">Every tab and section</h3><div class="ixgrid">${blocks}</div>`, e.currentTarget); });
 
 /* ================= TABS ================= */
 const tabs = $$('.tab');
 const mtabs = $$('.mtab'); let lastFull = 'overview';
+const mainTo = k => k === 'exec' ? 'exec' : k === 'fac' ? 'fview' : lastFull;
+addEventListener('message', e => { const m = e.data || {}; if (!m.fa) return;
+ if (m.fa === 'go') { const panel = m.view === 'exec' ? 'exec' : m.view === 'fac' ? 'fview' : 'track'; fade(() => { showNow(panel); const k = (SUBS[panel] || []).findIndex(sb => sb[1][0] === 'trk:' + m.page); if (k >= 0) showSub(panel, k, false); else { const f = document.querySelector('#' + panel + ' iframe.trk'); if (f) f.contentWindow.postMessage({fa:'show', page:m.page}, '*'); } }); }
+ if (m.fa === 'at') { const f = $$('iframe.trk').find(x => x.contentWindow === e.source); if (!f) return; const pid = f.closest('.panel').id, k = (SUBS[pid] || []).findIndex(sb => sb[1][0] === 'trk:' + m.page), nav = document.querySelector(`.subnav[data-panel="${pid}"]`); if (k >= 0 && nav) nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.sub === k)); }
+});
 function showNow(id, push = true) {
- const isExec = id === 'exec'; if (!isExec) lastFull = id;
- mtabs.forEach(m => { const on = (m.dataset.main === 'exec') === isExec; m.setAttribute('aria-selected', on); m.tabIndex = on ? 0 : -1; });
- $('#areas').hidden = isExec;
+ const isExec = id === 'exec', isFac = id === 'fview'; if (!isExec && !isFac) lastFull = id;
+ const mk = isExec ? 'exec' : isFac ? 'fac' : 'full';
+ mtabs.forEach(m => { const on = m.dataset.main === mk; m.setAttribute('aria-selected', on); m.tabIndex = on ? 0 : -1; });
+ $('#areas').hidden = isExec || isFac;
+ $$('#' + id + ' iframe.trk').forEach(f => { try { f.contentWindow.postMessage({fa:'refresh'}, '*'); } catch (e) {} });
  tabs.forEach(t => { const on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
  $$('.panel').forEach(p => p.classList.toggle('on', p.id === id));
  $$('#subbar .subnav').forEach(n => n.hidden = n.dataset.panel !== id); setStick();
@@ -3077,9 +3101,9 @@ tabs.forEach((t, i) => {
  t.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); fade(() => showNow(n.getAttribute('aria-controls'))); });
 });
 mtabs.forEach((m, i) => {
- const go = () => fade(() => showNow(m.dataset.main === 'exec' ? 'exec' : lastFull));
+ const go = () => fade(() => showNow(mainTo(m.dataset.main)));
  m.addEventListener('click', go);
- m.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const n = mtabs[(i + 1) % mtabs.length]; n.focus(); fade(() => showNow(n.dataset.main === 'exec' ? 'exec' : lastFull)); });
+ m.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const n = mtabs[(i + 1) % mtabs.length]; n.focus(); fade(() => showNow(mainTo(n.dataset.main))); });
 });
 addEventListener('resize', placeToday);
 /* ================= FADE AND HOVER SUB-INDEX ================= */
@@ -3096,7 +3120,7 @@ let ddT = 0;
 const ddHide = () => { DD.hidden = true; };
 function ddShow(tab) {
  const r = tab.getBoundingClientRect();
- if (tab.dataset.main === 'full') DD.innerHTML = [['overview', 'Overview']].concat(GROUPS.map(g => [g[0], g[1]]), [['report', 'Printable report']]).map(([pid, name]) => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return `<button data-pid="${pid}" data-k="0"><b>${g || ''}</b>${esc(name)}</button>`; }).join('');
+ if (tab.dataset.main === 'full') DD.innerHTML = [['overview', 'Overview']].concat(GROUPS.map(g => [g[0], g[1]]), [['track', '7 · Status trackers'], ['report', 'Printable report']]).map(([pid, name]) => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return `<button data-pid="${pid}" data-k="0"><b>${g || ''}</b>${esc(name)}</button>`; }).join('');
  else { const pid = tab.getAttribute('aria-controls'); DD.innerHTML = SUBS[pid].map((sb, k) => `<button data-pid="${pid}" data-k="${k}"><b>${subNo(pid, k)}</b>${esc(sb[0])}</button>`).join(''); }
  DD.style.left = Math.max(8, Math.min(r.left, innerWidth - 256)) + 'px'; DD.style.top = r.bottom + 'px'; DD.hidden = false;
 }
