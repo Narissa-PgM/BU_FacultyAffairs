@@ -783,6 +783,13 @@ dialog .opts li.rec{background:var(--green-pale);padding:6px 8px;margin-left:-8p
 .trkcard{padding:0;overflow:hidden}.trkcard .trkh{padding:16px 18px 4px}
 iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,120px) - 40px);min-height:640px;background:#f7f6f3}
 @media print{iframe.trk{display:none}}
+.rdbar{display:flex;gap:4px;margin-top:6px}.rdseg{border:0;cursor:pointer;text-align:left;padding:10px 12px;background:var(--slate-pale);color:var(--ink);font:inherit;min-width:0}
+.rdseg.r90{background:var(--accent-dk);color:#fff}.rdseg b{display:block;font-size:14.5px}.rdseg span{font-size:13px;opacity:.92}.rdseg:hover{outline:2px solid var(--accent);outline-offset:1px}
+.rdmk{display:flex;gap:4px;margin:4px 0 14px}.rdmk div{text-align:right;font-size:12.5px;color:var(--muted);min-width:0}.rdmk span{white-space:nowrap}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.road .gate{border-top-color:var(--slate)}.road .gate.r90{border-top-color:var(--accent-dk)}
+.rdh{margin:18px 0 8px;font-size:16px}.rdck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.rdck div{border:1px solid var(--line);background:var(--paper);padding:10px 12px}.rdck b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.rdck strong{display:block;font-size:15px;margin:2px 0}.rdck p{margin:0;font-size:13.5px;color:var(--muted)}
+@media(max-width:1000px){.road,.rdck{grid-template-columns:1fr 1fr}.rdbar{flex-direction:column}.rdbar .rdseg{flex:auto!important}.rdmk{display:none}}
+@media(max-width:620px){.road,.rdck{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -880,6 +887,15 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <ul class="declist" id="declist"></ul>
  </div>
  <div class="card mt trkcard" id="ex-track"><div class="trkh"><h3>Status trackers at a glance</h3><p class="sub">Promotion and tenure, outside activities, faculty searches and onboarding for 500 faculty in 14 sections. Select any number for the list behind it.</p></div><iframe class="trk" id="trk-exec" data-view="exec" src="tracker.html?view=exec" title="Status trackers, executive view" style="height:980px"></iframe></div>
+<div class="card mt" id="ex-road">
+  <h3>30-60-90 day roadmap: learn first, then pilot, review and roll out</h3>
+  <p class="sub">Each phase ends with a check-in with my supervisor, the Associate Administrative Director, before the next one starts. Select a phase for what I will do, the deliverable and the measure.</p>
+  <div class="rdbar" id="rd-bar"></div><div class="rdmk" id="rd-mk"></div>
+  <div class="road" id="rd-cards"></div>
+  <h4 class="rdh">Check-ins with my supervisor</h4>
+  <div class="rdck" id="rd-check"></div>
+  <p class="note">Ready before day one: this work sample. Anything that needs the Chair goes to the Associate Administrative Director first, with the facts and the options.</p>
+ </div>
  <div class="card mt" id="ex-reports">
   <div class="rs-h"><div><h3>Sample reports: one page, a tab for each audience</h3><p class="sub">Each audience gets only the rounds it needs. Select an audience, then a round.</p></div><button type="button" class="btn2 ghost" id="rs-print">Print this report</button></div>
   <div class="rs-aud" id="rs-aud" role="tablist" aria-label="Audience"></div>
@@ -2775,6 +2791,19 @@ const EXK = {
  enl: id => { const el = document.getElementById(id); return `<h3 id="dlg-title">${id === 'wi-chart' ? 'Capacity what-if' : 'Where each risk moved'}</h3><div class="chart" style="max-width:640px;margin:10px auto">${el ? el.innerHTML : ''}</div>`; }
 };
 
+
+/* ---- 30-60-90 day roadmap ---- */
+const ROADD = {"road": [{"ph": "Days 1–30", "t": "Listen and map", "fr": 2, "goal": "Learn how faculty affairs work moves today before changing anything.", "do": ["Meet the Associate Administrative Director weekly to agree priorities, decision rights and how we work together", "Meet section administrators, the A&P committee chair and the current search chairs", "Map how dossiers, searches, offers and onboarding move today, and what already works", "List every spreadsheet the office keeps; agree field definitions, deadlines and thresholds", "Load the faculty record from the HR roster and check it"], "with": "Associate Administrative Director, section administrators, HR", "out": "A one-page process map and one checked faculty roster", "measure": "Roster matches HR; definitions agreed", "check": "Day 30 check-in: agree which FAP cycle and which search to pilot"}, {"ph": "Days 31–60", "t": "Pilot one cycle", "fr": 2, "goal": "Prove the approach on real work, at a small scale.", "do": ["Run one FAP cycle and one search on the shared tracker, with the school checklist and stage targets agreed", "Open the faculty checklists, the Faculty view and the help page to the pilot faculty and the search chair", "Start the Monday one-page and the weekly check-in report", "Log the questions faculty ask, to grow the prewritten answers"], "with": "Associate Administrative Director, pilot section administrators, the search chair", "out": "One FAP cycle and one search tracked end to end", "measure": "Every pilot dossier has an owner and a date; 80% of pilot faculty submit at least one checklist; the search chair dates each completed step", "check": "Day 60 check-in: what worked and what slowed people down"}, {"ph": "Days 61–90", "t": "Review and automate", "fr": 2, "goal": "Keep what worked, fix what did not, and let reminders do the chasing.", "do": ["Turn on reminders at 14, 7 and 1 days, and monthly status emails to faculty", "Send the first monthly summary from the same data", "Bring results, open issues and a short list of changes to adopt, adjust or drop"], "with": "Associate Administrative Director, IT", "out": "A review pack: results, open issues and recommended changes", "measure": "Reminders sent on time; record error rate under 2%; fewer “where is my packet?” emails", "check": "Day 90 review: agree which changes go to the Chair, and the rollout plan"}, {"ph": "Months 4–6", "t": "All 14 sections", "fr": 3, "goal": "Bring every section onto one tracker.", "do": ["Roll out section by section", "Run the outside activities (EIAR) cycle through the tracker", "Refresh publication counts from ORCID and PubMed", "Every new search uses the search checklist"], "with": "Faculty Affairs team, section administrators", "out": "All sections on one tracker", "measure": "EIAR completion above 90%; no dossier held back for a missing item", "check": "Month 6 decision: the Associate Administrative Director and the Chair agree to continue; the School Faculty Affairs Office is informed"}, {"ph": "Months 7–12", "t": "Evaluate and decide", "fr": 3, "goal": "Decide what to keep, based on a year of evidence.", "do": ["Compare the measures with the day-one baseline", "Fix what slows people down", "Decide whether a dedicated faculty activity system is worth buying"], "with": "Associate Administrative Director, the Chair", "out": "A one-year review with a recommendation", "measure": "Measures improved for two quarters", "check": "Year-one review: keep, expand or replace"}], "check": [["Weekly", "One-to-one with the Associate Administrative Director", "A one-page note before we meet: what moved, what is stuck, and decisions needed."], ["Day 30", "First review", "Process map and roster; agree the pilot."], ["Day 60", "Pilot review", "What worked and what slowed people down."], ["Day 90", "90-day review", "Results and a short list of changes; agree what goes to the Chair."], ["Monthly", "Status summary", "The same data the Chair and the School Faculty Affairs Office see, sent to the Associate Administrative Director first."]], "sup": "Associate Administrative Director"};
+const RDMARK = ['Day 30 check-in','Day 60 check-in','Day 90 review','Month 6 decision','Year-one review'];
+$('#rd-bar').innerHTML = ROADD.road.map((p, i) => `<button type="button" class="rdseg${i < 3 ? ' r90' : ''}" style="flex:${p.fr}" data-open="road:${i}"><b>${esc(p.ph)}</b><span>${esc(p.t)}</span></button>`).join('');
+$('#rd-mk').innerHTML = ROADD.road.map((p, i) => `<div style="flex:${p.fr}"><span>◆ ${RDMARK[i]}</span></div>`).join('');
+$('#rd-cards').innerHTML = ROADD.road.map((p, i) => `<button class="gate${i < 3 ? ' r90' : ''}" data-open="road:${i}"><span class="gt"><b>${esc(p.ph)}</b></span><strong>${esc(p.t)}</strong><p>${esc(p.goal)}</p><p style="color:var(--ink)">${esc(p.check)}</p></button>`).join('');
+$('#rd-check').innerHTML = ROADD.check.map(c => `<div><b>${esc(c[0])}</b><strong>${esc(c[1])}</strong><p>${esc(c[2])}</p></div>`).join('');
+EXK.road = i => { const p = ROADD.road[+i];
+ return `<p class="eyebrow">30-60-90 day roadmap · phase ${+i + 1} of ${ROADD.road.length}</p><h3 id="dlg-title">${esc(p.ph)} · ${esc(p.t)}</h3>
+ <ol class="dp-trk four"><li class="done"><i>1</i><b>Goal</b><small>${esc(p.goal)}</small></li><li class="done"><i>2</i><b>Deliverable</b><small>${esc(p.out)}</small></li><li class="on"><i>3</i><b>Measure</b><small>${esc(p.measure)}</small></li><li><i>4</i><b>Check-in</b><small>${esc(p.check)}</small></li></ol>
+ <h4 style="margin:14px 0 6px">What I will do</h4><ol style="margin:0;padding-left:20px;line-height:1.6">${p.do.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+ <p class="note">Working with: ${esc(p.with)}.</p>`; };
 /* ---------- Detailed report ---------- */
 const tbl = (head, rows) => `<div class="scroll"><table class="rt"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row"${String(c).length <= 10 ? ' style="white-space:nowrap"' : ''}>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const rhead = (n, t, lab) => `<p class="rp-eyebrow">${n}</p><h3>${t}</h3>${lab ? `<p class="muted" style="font-size:13px">${lab}</p>` : ''}`;
@@ -3017,7 +3046,7 @@ $('#rp-cad').innerHTML = `${rhead('Report · Reporting cadence', 'Twelve reports
 
 /* ================= SUB-INDEX AND EVIDENCE POPUPS ================= */
 const SUBS = {
- exec:[['Briefing',['ex-brief','ex-nums','ex-dec','ex-track']],['Sample reports',['ex-reports']],['Readiness gates',['ex-gates']],['Who decides what',['ex-seats']],['Risk register',['ex-risk']],['Capacity what-if',['ex-whatif']],['Decision log',['ex-dlog']],['Data and analytics',['ex-conn','ex-four']]],
+ exec:[['Briefing',['ex-brief','ex-nums','ex-dec','ex-track']],['30-60-90 day roadmap',['ex-road']],['Sample reports',['ex-reports']],['Readiness gates',['ex-gates']],['Who decides what',['ex-seats']],['Risk register',['ex-risk']],['Capacity what-if',['ex-whatif']],['Decision log',['ex-dlog']],['Data and analytics',['ex-conn','ex-four']]],
  report:[['Summary',['rp-sum']],['Recruit & hire',['rp-hire']],['Appoint & promote',['rp-prom']],['Develop & recognize',['rp-dev']],['Review & compliance',['rp-rev']],['Faculty data',['rp-data']],['Chair’s Office ops',['rp-ops']],['Risks and decisions',['rp-risk']],['Reporting cadence',['rp-cad']],['Playbook',['rp-play']],['Method and sources',['rp-meth']]],
  overview:[['At a glance',['quad','actions']],['Scorecard',['scorecard']],['Year wheel',['wheel']],['Faculty lifecycle',['life']],['Department profile',['facts']],['Duties in the posting',['dutymap']],['BU and peers',['peers']],['Reporting cadence',['rpt-cat']]],
  hire:[['Searches',['gantt','funnels']],['Process and change',['rproc']],['Outreach and meetings',['sources']],['Visits and letters',['itin']],['Offers',['offer']],['Onboarding',['onb-h','onbest']]],
@@ -3025,7 +3054,7 @@ const SUBS = {
  develop:[['Program referrals',['programs']],['CV check and awards',['cvrules']],['Training',['training']]],
  review:[['Annual review and compliance',['annual']],['Faculty requests',['aging','paths']],['Confidential records',['acc-h']]],
  data:[['Faculty profile',['ranks','pubs']],['Faculty records',['records']],['Activity and data quality',['activity']],['Retention',['retention']],['AAMC benchmark',['aamc']]],
- track:[['How the data connects',['trk:connect']],['Faculty list',['trk:faculty']],['Promotion and tenure',['trk:promotions']],['Outside activities',['trk:outside']],['Faculty searches',['trk:searches']],['Onboarding',['trk:onboarding']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']],['Year calendar',['trk:year']],['Reports and next plan',['trk:reports']]],
+ track:[['How the data connects',['trk:connect']],['Faculty list',['trk:faculty']],['Promotion and tenure',['trk:promotions']],['Outside activities',['trk:outside']],['Faculty searches',['trk:searches']],['Onboarding',['trk:onboarding']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']],['Year calendar',['trk:year']],['Reports and roadmap',['trk:reports']]],
  fview:[['My record',['trk:myrec']],['My checklists',['trk:mycheck']],['Help and contacts',['trk:myhelp']],['How to submit',['trk:myhow']]],
  ops:[['Coverage',['cov-h']],['Absences',['absence']],['Projects and portfolio',['portfolio','proj-road','intake']],['Committees',['committees']],['Workload forecast',['workload']]]
 };
