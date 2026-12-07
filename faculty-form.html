@@ -50,13 +50,22 @@ dialog::backdrop{background:rgba(122,22,34,.3)}
 .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{padding:7px 8px;border-top:1px solid #eeece8;text-align:left;vertical-align:top}th{color:var(--navy);font-size:13px;border-top:0}
 .sect{font-weight:700;color:var(--navy);margin:10px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;text-align:left;font:inherit;cursor:pointer;width:100%}
+.tile:hover{border-color:var(--accent)}.tile .l{font-size:12.5px;color:var(--muted)}.tile b{display:block;color:var(--navy);font-size:16px;margin:2px 0 6px}
+.mbar{height:7px;background:#e8e6e1;border-radius:5px;overflow:hidden}.mbar i{display:block;height:100%;background:var(--teal)}
+.due{display:inline-block;border-radius:12px;padding:1px 8px;font-size:12px;font-weight:700;margin-top:3px;max-width:100%}
+.due.over{background:var(--red-p);color:var(--red)}.due.soon{background:#fbf0dc;color:var(--amber)}.due.later{background:#efeeeb;color:var(--muted)}.due.ok{background:var(--teal-p);color:var(--teal)}
+.dl{list-style:none;padding:0;margin:0}.dl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:10px;padding:8px 0;border-top:1px solid #eeece8;font-size:14.5px}.dl li:first-child{border-top:0}.dl small{display:block;color:var(--muted);font-size:12.5px}
+.src{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.tiles{grid-template-columns:1fr 1fr}.dl li{grid-template-columns:1fr}}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
 @media(max-width:700px){.g2,.pick{grid-template-columns:1fr}.item{grid-template-columns:28px 1fr}.item input[type=date]{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.fade{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Faculty checklist</h1><p class="sub">Department of Medicine Faculty Affairs · Tick what is done so far, review it, then submit. You can submit again any time; every submission is kept.</p></div></header>
+<header><div class="wrap"><h1>Faculty checklist</h1><p class="sub">Department of Medicine Faculty Affairs · Enter your Faculty ID to see your progress and deadlines. Tick what is done so far, review it, then submit. Every submission is kept.</p></div></header>
 <main class="wrap" id="app">
  <section class="card"><h2><span class="num">1</span>Your details</h2><p class="hint">Your Faculty ID (like F-1001) is in your appointment letter or the link you received.</p>
   <div class="g2">
@@ -66,6 +75,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
    <div class="row"><label for="ln">Last name <span class="req">*</span></label><input id="ln" type="text" autocomplete="family-name"></div>
    <div class="row" style="grid-column:1/-1"><label for="em">Email <span class="req">*</span></label><input id="em" type="email" autocomplete="email"></div>
   </div>
+ </section>
+ <section class="card fade" id="progCard" style="display:none;opacity:0"><h2>My progress and deadlines</h2><p class="hint" id="progHint"></p>
+  <div class="tiles" id="tiles"></div>
+  <div class="sect" style="margin-top:4px">What is due next</div><ul class="dl" id="dueList"></ul>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center"><button class="btn ghost" id="ics" type="button">Add reminders to my calendar</button><span class="note">Reminders 14, 7 and 1 day before each date.</span></div>
  </section>
  <section class="card"><h2><span class="num">2</span>Choose a checklist</h2><p class="hint">Not sure which one? Open the full checklist to see every item before you start.</p>
   <div class="pick"><div><label for="type">Checklist</label><select id="type"><option value="">Choose a checklist…</option></select></div><button class="btn ghost" id="viewAll" type="button">View the full checklist</button></div>
@@ -93,7 +107,8 @@ const DEPTS=["Biomedical Genetics","Cardiovascular Medicine","Computational Biom
 const FAP=["2026-12-03","2027-01-14","2027-02-11","2027-03-11","2027-04-15"];
 const TYPES={
  onboarding:{t:'New faculty onboarding',s:'Your first 90 days',hint:'Tick each step that is done and add the date.',items:[
-  ['Offer letter signed','Return the signed letter to the Chair’s office'],['Appointment paperwork','Forms and CV sent to Faculty Affairs'],['Hospital credentialing','Boston Medical Center or VA Boston, if you see patients'],['ID and IT access','Badge, email and system accounts'],['Compliance training','Required online modules'],['Mentor assigned','Name agreed with your section chief'],['Day 30 check-in','Meeting with your section chief or mentor'],['Day 90 check-in','Meeting with your section chief or mentor']]},
+  ['Offer letter signed','Return the signed letter to the Chair’s office'],['Appointment paperwork','Forms and CV sent to Faculty Affairs'],['Hospital credentialing','Boston Medical Center or VA Boston, if you see patients'],['ID and IT access','Badge, email and system accounts'],['Compliance training','Required online modules'],['Mentor assigned','Name agreed with your section chief'],['Day 30 check-in','Meeting with your section chief or mentor'],['Day 90 check-in','Meeting with your section chief or mentor']],
+  fields:[['StartDate','My start date','date']]},
  eiar:{t:'Outside activities (EIAR)',s:'Annual report status',hint:'Report status only. Your full External and International Activity Report goes to your dean.',items:[['EIAR submitted','I submitted my 2026 External and International Activity Report to my dean']],
   fields:[['ExternalEffortPct','Share of professional effort on external activities (%)','number'],['PreApprovalPending','Do any activities need pre-approval?','yesno'],['Note','Anything Faculty Affairs should know (optional, no confidential details)','text']]},
  dossier:{t:'Promotion dossier',s:'What you have ready',hint:'Tick the materials you have sent to your section administrator.',items:[
@@ -102,7 +117,7 @@ const TYPES={
  pubs:{t:'Publications',s:'Confirm your counts',hint:'Counts feed your promotion readiness. Your ORCID helps us check them.',items:[['List confirmed','My publication list on file is accurate (checked against PubMed)']],
   fields:[['Publications','Peer-reviewed publications, total','number'],['PubsAtRank','Since your current rank began','number'],['ORCID','ORCID iD (optional)','short']]}
 };
-const LABEL={ExternalEffortPct:'External effort (%)',PreApprovalPending:'Pre-approval needed',Note:'Note',TargetFAPMeeting:'Target FAP meeting',ProposedRank:'Proposed rank',Publications:'Publications, total',PubsAtRank:'Publications since rank',ORCID:'ORCID iD'};
+const LABEL={StartDate:'Start date',ExternalEffortPct:'External effort (%)',PreApprovalPending:'Pre-approval needed',Note:'Note',TargetFAPMeeting:'Target FAP meeting',ProposedRank:'Proposed rank',Publications:'Publications, total',PubsAtRank:'Publications since rank',ORCID:'ORCID iD'};
 let type='',last=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -133,25 +148,26 @@ $('viewAll').onclick=()=>openPreview(type||'onboarding');
 function render(){
  const v=TYPES[type],c=$('listCard');if(!v){c.style.display='none';return}
  $('listTitle').textContent=v.t;$('listHint').textContent=v.hint;
- let h=v.items.map((it,i)=>`<div class="item" id="it${i}"><input type="checkbox" id="c${i}" aria-label="${esc(it[0])}"><div><b>${esc(it[0])}</b><div class="why">${esc(it[1])}</div></div><input type="date" id="d${i}" aria-label="Date for ${esc(it[0])}"></div>`).join('');
+ let h=v.items.map((it,i)=>`<div class="item" id="it${i}"><input type="checkbox" id="c${i}" aria-label="${esc(it[0])}"><div><b>${esc(it[0])}</b><div class="why">${esc(it[1])}</div><span class="due" id="due${i}"></span></div><input type="date" id="d${i}" aria-label="Date for ${esc(it[0])}"></div>`).join('');
  if(v.fields)h+=`<div class="g2" style="margin-top:6px">${v.fields.map(f=>{const id='f_'+f[0];let ctl;
   if(f[2]==='number')ctl=`<input id="${id}" type="number" min="0" max="${f[0]==='ExternalEffortPct'?100:9999}">`;
   else if(f[2]==='yesno')ctl=`<select id="${id}"><option>No</option><option>Yes</option></select>`;
   else if(f[2]==='fap')ctl=`<select id="${id}"><option value="">Not sure yet</option>${FAP.map(d=>`<option>${d}</option>`).join('')}</select>`;
   else if(f[2]==='rank')ctl=`<select id="${id}"><option>Assistant Professor</option><option>Associate Professor</option><option>Professor</option></select>`;
-  else if(f[2]==='text')ctl=`<textarea id="${id}"></textarea>`;else ctl=`<input id="${id}" type="text">`;
+  else if(f[2]==='text')ctl=`<textarea id="${id}"></textarea>`;else if(f[2]==='date')ctl=`<input id="${id}" type="date">`;else ctl=`<input id="${id}" type="text">`;
   return `<div class="row" style="${f[2]==='text'?'grid-column:1/-1':''}"><label for="${id}">${esc(f[1])}</label>${ctl}</div>`}).join('')}</div>`;
- c.style.display='block';c.style.opacity=0;setTimeout(()=>{$('list').innerHTML=h;c.style.opacity=1;wire();prog()},120);
+ c.style.display='block';c.style.opacity=0;setTimeout(()=>{$('list').innerHTML=h;const sn=$('srcNote');sn&&sn.remove();c.style.opacity=1;wire();prefill();prog();updateDue();['f_StartDate','f_TargetFAPMeeting'].forEach(x=>$(x)&&$(x).addEventListener('change',updateDue))},120);
 }
-function wire(){document.querySelectorAll('#list input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{const i=cb.id.slice(1),d=$('d'+i);if(cb.checked&&!d.value)d.value=today();$('it'+i).classList.toggle('done',cb.checked);prog()}))}
+function wire(){document.querySelectorAll('#list input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{const i=cb.id.slice(1),d=$('d'+i);if(cb.checked&&!d.value)d.value=today();$('it'+i).classList.toggle('done',cb.checked);prog();updateDue()}));document.querySelectorAll('#list input[type=date]').forEach(d=>d.addEventListener('change',updateDue))}
 function prog(){const a=[...document.querySelectorAll('#list input[type=checkbox]')],n=a.filter(x=>x.checked).length;$('bar').style.width=(a.length?n/a.length*100:0)+'%';$('count').textContent=`${n} of ${a.length} ticked`}
-$('type').addEventListener('change',e=>{type=e.target.value;render()});
+$('type').addEventListener('change',e=>{type=e.target.value;render();progress()});
 
 function collect(){
  const v=TYPES[type],items={};
  v.items.forEach((it,i)=>{items[it[0]]=$('c'+i).checked?($('d'+i).value||today()):''});
  (v.fields||[]).forEach(f=>{const el=$('f_'+f[0]);items[f[0]]=el?String(el.value).trim():''});
- return {v:1,type,typeLabel:v.t,submitted:new Date().toISOString(),faculty:{id:$('fid').value.trim().toUpperCase(),first:$('fn').value.trim(),last:$('ln').value.trim(),email:$('em').value.trim(),dept:$('dept').value},items};
+ const c=ctx(),due={};v.items.forEach(it=>{const x=dueOf(type,it[0],c);if(x)due[it[0]]=x});
+ return {v:1,type,typeLabel:v.t,due,submitted:new Date().toISOString(),faculty:{id:$('fid').value.trim().toUpperCase(),first:$('fn').value.trim(),last:$('ln').value.trim(),email:$('em').value.trim(),dept:$('dept').value},items};
 }
 function validate(){
  const m=[];if(!/^F-\d{4}$/i.test($('fid').value.trim()))m.push('a Faculty ID like F-1001');if(!$('fn').value.trim()||!$('ln').value.trim())m.push('your first and last name');
@@ -160,7 +176,67 @@ function validate(){
 }
 function summaryHtml(d){const v=TYPES[d.type];const checks=v.items.map(it=>it[0]);
  return `<div class="sect" style="margin-top:0">Your details</div><table><tbody>${[['Faculty ID',d.faculty.id],['Name',d.faculty.first+' '+d.faculty.last],['Email',d.faculty.email],['Section',d.faculty.dept]].map(r=>`<tr><td style="width:34%">${r[0]}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</tbody></table>
- <div class="sect">${esc(d.typeLabel)}: ${checks.filter(k=>d.items[k]).length} of ${checks.length} ticked</div><table><tbody>${checks.map(k=>`<tr><td>${esc(k)}</td><td style="width:150px">${d.items[k]?`<span class="pill ok">Done ${esc(d.items[k])}</span>`:'<span class="pill no">Not yet</span>'}</td></tr>`).join('')}${Object.keys(d.items).filter(k=>!checks.includes(k)).map(k=>`<tr><td>${esc(LABEL[k]||k)}</td><td>${esc(d.items[k]||'-')}</td></tr>`).join('')}</tbody></table>`}
+ <div class="sect">${esc(d.typeLabel)}: ${checks.filter(k=>d.items[k]).length} of ${checks.length} ticked</div><table><tbody>${checks.map(k=>`<tr><td>${esc(k)}</td><td style="width:150px">${d.items[k]?`<span class="pill ok">Done ${esc(d.items[k])}</span>`:'<span class="pill no">Not yet</span>'+(d.due&&d.due[k]?`<div class="src">due ${esc(fmt(d.due[k]))}</div>`:'')}</td></tr>`).join('')}${Object.keys(d.items).filter(k=>!checks.includes(k)).map(k=>`<tr><td>${esc(LABEL[k]||k)}</td><td>${esc(d.items[k]||'-')}</td></tr>`).join('')}</tbody></table>`}
+
+/* ---------- deadlines, record and progress ---------- */
+const CYC={"2026-12-03":"2026-11-02","2027-01-14":"2026-12-07","2027-02-11":"2027-01-04","2027-03-11":"2027-02-01","2027-04-15":"2027-03-01"};
+const EIAR_DUE='2027-01-15',PUBS_DUE='2027-03-31';/* sample dates to confirm with the office */
+const ONB_OFF={'Offer letter signed':-30,'Appointment paperwork':-14,'Hospital credentialing':0,'ID and IT access':3,'Compliance training':14,'Mentor assigned':14,'Day 30 check-in':30,'Day 90 check-in':90};
+const DOS_OFF={'Evaluator list, internal and external':-150,'BU CV dated within three months':-14,'Personal statement (one page)':-30,'Teaching and mentoring hours':-30,'Grants and funding list':-30};
+const DAY=864e5,iso=t=>new Date(t).toISOString().slice(0,10),add=(s,n)=>iso(new Date(s+'T12:00:00').getTime()+n*DAY);
+const now=()=>{const d=new Date();d.setHours(12,0,0,0);return d.getTime()};
+const daysTo=s=>Math.round((new Date(s+'T12:00:00').getTime()-now())/DAY);
+const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+function nextRem(due){for(const n of [14,7,1]){const r=add(due,-n);if(daysTo(r)>=0)return r}return null}
+function decodeSt(){try{const s=P.get('st');return s?JSON.parse(decodeURIComponent(escape(atob(s)))):null}catch(e){return null}}
+let REC=decodeSt();
+function lookupRec(id){if(REC&&REC.id===id)return REC;try{const db=JSON.parse(store.get('domfa-db')||'null');if(!db)return null;const f=db.Faculty.find(x=>x.FacultyID===id);if(!f)return null;const o=db.Onboarding.find(x=>x.FacultyID===id),e=db.OutsideActivities.find(x=>x.FacultyID===id),p=db.Promotions.filter(x=>x.FacultyID===id).sort((a,b)=>a.Stage==='Approved'?1:-1)[0];
+ return {id,name:f.FirstName+' '+f.LastName,onbStart:o?o.StartDate:'',onb:o||null,eiar:e?{status:e.Status,date:e.SubmittedDate}:null,pubs:{confirmed:f.PubsConfirmed,total:f.Publications,rank:f.PubsAtRank},dossier:p?{stage:p.Stage,action:p.Action||'Promotion',target:p.TargetFAPMeeting,proposed:p.ProposedRank,cv:p.CVUpdated,st:p.PersonalStatement,ev:p.EvaluatorList}:null}}catch(e){return null}}
+const STG=["Readiness","Materials","Evaluator letters","Department review","Uploaded to ADAPT","FAP and Executive Committee","Final approval","Approved"];
+function ctx(){const r=lookupRec($('fid').value.trim().toUpperCase());const sd=$('f_StartDate'),fp=$('f_TargetFAPMeeting');
+ return {r,start:(sd&&sd.value)||(r&&r.onbStart)||'',fap:(fp&&fp.value)||(r&&r.dossier&&r.dossier.target)||''}}
+function dueOf(t,item,c){if(t==='onboarding')return c.start&&ONB_OFF[item]!=null?add(c.start,ONB_OFF[item]):'';
+ if(t==='dossier'){const pa=CYC[c.fap];return pa&&DOS_OFF[item]!=null?add(pa,DOS_OFF[item]):''}
+ if(t==='eiar')return EIAR_DUE;if(t==='pubs')return PUBS_DUE;return ''}
+function badge(due,done){if(done)return ['ok','Done '+fmt(done)];if(!due)return ['later','Add a date above to see the deadline'];const n=daysTo(due),r=nextRem(due);
+ if(n<0)return ['over',`Overdue by ${-n} day${n===-1?'':'s'} · was due ${fmt(due)}`];return [n<=14?'soon':'later',`Due ${fmt(due)} · in ${n} day${n===1?'':'s'}${r?' · reminder '+fmt(r):''}`]}
+function updateDue(){if(!type)return;const c=ctx(),v=TYPES[type];v.items.forEach((it,i)=>{const el=$('due'+i);if(!el)return;const done=$('c'+i).checked?($('d'+i).value||today()):'';const b=$('c'+i).checked&&!$('d'+i).value&&$('it'+i).dataset.rec?['ok','Done · on file with Faculty Affairs']:badge(dueOf(type,it[0],c),done);el.className='due '+b[0];el.textContent=b[1]});
+ if(type==='dossier'){const pa=CYC[c.fap];$('listHint').textContent=TYPES.dossier.hint+(pa?` School deadline for the ${fmt(c.fap)} meeting: ${fmt(pa)}. Upload to ADAPT is due a week earlier.`:' Choose your target FAP meeting to see each deadline.')+(pa&&daysTo(pa)<0?' This meeting’s deadline has passed; choose a later one.':'')}
+ if(type==='onboarding')$('listHint').textContent=TYPES.onboarding.hint+(c.start?` Deadlines count from your start date, ${fmt(c.start)}.`:' Add your start date to see each deadline.');
+ progress()}
+function prefill(){const r=ctx().r;if(!r)return;const v=TYPES[type],set=(i,d)=>{if(!d)return;$('c'+i).checked=true;$('d'+i).value=d;$('it'+i).classList.add('done')};
+ if(type==='onboarding'&&r.onb){v.items.forEach((it,i)=>set(i,r.onb[it[0]]));if($('f_StartDate')&&r.onbStart)$('f_StartDate').value=r.onbStart}
+ if(type==='eiar'&&r.eiar&&r.eiar.status!=='Not started')set(0,r.eiar.date);
+ if(type==='pubs'){if(r.pubs.confirmed)set(0,r.pubs.confirmed);if($('f_Publications'))$('f_Publications').value=r.pubs.total;if($('f_PubsAtRank'))$('f_PubsAtRank').value=r.pubs.rank}
+ if(type==='dossier'&&r.dossier){const m={'BU CV dated within three months':r.dossier.cv,'Personal statement (one page)':r.dossier.st,'Evaluator list, internal and external':r.dossier.ev};v.items.forEach((it,i)=>{if(m[it[0]]==='Yes'){$('c'+i).checked=true;$('it'+i).classList.add('done');$('it'+i).dataset.rec='1'}});if($('f_TargetFAPMeeting')&&r.dossier.target&&CYC[r.dossier.target])$('f_TargetFAPMeeting').value=r.dossier.target;if($('f_ProposedRank')&&r.dossier.proposed)$('f_ProposedRank').value=r.dossier.proposed}
+ $('listHint').insertAdjacentHTML('afterend','<p class="src" id="srcNote">Ticks already filled in come from your record with Faculty Affairs. Change anything that is out of date.</p>')}
+function allDue(){const c=ctx(),r=c.r,L=[];
+ Object.entries(TYPES).forEach(([k,v])=>{v.items.forEach((it,i)=>{let done='';
+  if(k===type){done=$('c'+i)&&$('c'+i).checked?($('d'+i).value||today()):''}
+  else if(r){if(k==='onboarding'&&r.onb)done=r.onb[it[0]]||'';if(k==='eiar'&&r.eiar&&r.eiar.status!=='Not started')done=r.eiar.date||'x';if(k==='pubs'&&r.pubs.confirmed&&daysTo(r.pubs.confirmed)>-365)done=r.pubs.confirmed;if(k==='dossier'&&r.dossier){const m={'BU CV dated within three months':r.dossier.cv,'Personal statement (one page)':r.dossier.st,'Evaluator list, internal and external':r.dossier.ev};if(m[it[0]]==='Yes')done='x'}}
+  if(k==='onboarding'&&!(r&&r.onb)&&k!==type)return;if(k==='dossier'&&!(r&&r.dossier&&r.dossier.stage!=='Approved')&&k!==type)return;
+  const due=dueOf(k,it[0],k===type?c:{start:r&&r.onbStart,fap:r&&r.dossier&&r.dossier.target});if(!done&&due)L.push({k,t:v.t,item:it[0],due})})});
+ return L.sort((a,b)=>a.due.localeCompare(b.due))}
+function progress(){const id=$('fid').value.trim().toUpperCase(),pc=$('progCard');if(!/^F-\d{4}$/.test(id)){pc.style.display='none';return}
+ const c=ctx(),r=c.r,T=[];
+ const curN=()=>{const a=[...document.querySelectorAll('#list input[type=checkbox]')];return [a.filter(x=>x.checked).length,a.length]};
+ const tile=(k,lab,val,p)=>`<button class="tile" type="button" data-t="${k}"><span class="l">${lab}</span><b>${esc(val)}</b><div class="mbar"><i style="width:${Math.round(p*100)}%"></i></div></button>`;
+ {const v=TYPES.onboarding,n=type==='onboarding'?curN()[0]:(r&&r.onb?v.items.filter(it=>r.onb[it[0]]).length:0);T.push(tile('onboarding','Onboarding',(type==='onboarding'||(r&&r.onb))?`${n} of ${v.items.length} steps`:'Not open',n/v.items.length))}
+ {const s=type==='eiar'?($('c0')&&$('c0').checked?'Submitted (this form)':'Not started'):(r&&r.eiar?r.eiar.status:'Not started');T.push(tile('eiar','Outside activities 2026',s,s==='Not started'?0:1))}
+ {const d=r&&r.dossier;const i=d?STG.indexOf(d.stage):-1;T.push(tile('dossier',d?`${d.action} packet`:'Promotion packet',d?d.stage:'No open case',i<0?0:(i+1)/STG.length))}
+ {const cf=type==='pubs'&&$('c0')&&$('c0').checked?$('d0').value:(r&&r.pubs.confirmed)||'';T.push(tile('pubs','Publications confirmed',cf?fmt(cf):'Not yet',cf&&daysTo(cf)>-365?1:0))}
+ $('tiles').innerHTML=T.join('');
+ const L=allDue(),over=L.filter(x=>daysTo(x.due)<0).length;
+ $('progHint').textContent=(r?`Hello ${r.name}. `:'')+(type?`${TYPES[type].t}: ${curN()[0]} of ${curN()[1]} done. `:'')+(over?`${over} item${over>1?'s are':' is'} overdue. `:'')+(L.length?(daysTo(L[0].due)<0?`Earliest open date: ${fmt(L[0].due)}.`:`Next date: ${fmt(L[0].due)}.`):'Nothing due right now.')+(r?'':' Enter dates in the checklist to see your deadlines.');
+ $('dueList').innerHTML=L.slice(0,6).map(x=>{const b=badge(x.due,'');return `<li><span>${esc(x.item)}<small>${esc(x.t)}</small></span><span class="due ${b[0]}">${esc(b[1])}</span></li>`}).join('')||'<li><span>Nothing is due. Thank you.</span></li>';
+ if(pc.style.display==='none'){pc.style.display='block';setTimeout(()=>pc.style.opacity=1,20)}}
+$('tiles').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;$('type').value=t.dataset.t;$('type').dispatchEvent(new Event('change'))});
+['fid','fn','ln','em'].forEach(i=>$(i).addEventListener('input',()=>progress()));
+$('ics').onclick=()=>{const L=allDue();if(!L.length){alertMsg('Nothing is due, so there is nothing to add.');return}
+ const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DOM Faculty Affairs//Checklist//EN','CALSCALE:GREGORIAN'];
+ L.forEach((x,i)=>{const d=x.due.replace(/-/g,''),e=add(x.due,1).replace(/-/g,'');lines.push('BEGIN:VEVENT','UID:'+d+'-'+i+'-'+($('fid').value||'f')+'@domfa','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:Due: '+x.item.replace(/[,;]/g,' '),'DESCRIPTION:'+x.t.replace(/[,;]/g,' ')+' checklist. Submit an update at the Faculty Affairs checklist page.',...[14,7,1].flatMap(n=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Reminder','TRIGGER:-P'+n+'D','END:VALARM']),'END:VEVENT')});
+ lines.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='Faculty_checklist_deadlines.ics';document.body.appendChild(a);a.click();a.remove()};
+function alertMsg(t){openDlg('Calendar reminders','',`<p>${esc(t)}</p>`)}
 
 /* ---------- review, then submit ---------- */
 $('review').addEventListener('click',()=>{
@@ -208,7 +284,7 @@ function openMail(u){const a=document.createElement('a');a.href=u;a.target='_top
 
 $('clear').addEventListener('click',()=>{const q=new URLSearchParams();['to','api','embed','id','fn','ln','em','dept'].forEach(k=>P.get(k)&&q.set(k,P.get(k)));location.href=location.pathname+(q.toString()?'?'+q:'')});
 if(P.get('form')&&TYPES[P.get('form')]){$('type').value=P.get('form');type=P.get('form');render()}
-renderHist();
+renderHist();progress();
 if(P.get('embed')){document.querySelector('header').style.display='none';document.querySelector('footer').style.display='none';const ph=()=>parent.postMessage({fh:document.documentElement.scrollHeight},'*');new ResizeObserver(ph).observe(document.body);ph()}
 window.__collect=collect;window.__makePdf=makePdf;
 })();
