@@ -879,7 +879,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <p class="sub">Each one has a named owner and a date. Select a decision to see the options and what happens if it waits.</p>
   <ul class="declist" id="declist"></ul>
  </div>
- <div class="card mt trkcard" id="ex-track"><div class="trkh"><h3>Status trackers at a glance</h3><p class="sub">Promotion and tenure, outside activities and onboarding for 500 faculty in 14 sections. Select any number for the list behind it.</p></div><iframe class="trk" id="trk-exec" data-view="exec" src="tracker.html?view=exec" title="Status trackers, executive view" style="height:980px"></iframe></div>
+ <div class="card mt trkcard" id="ex-track"><div class="trkh"><h3>Status trackers at a glance</h3><p class="sub">Promotion and tenure, outside activities, faculty searches and onboarding for 500 faculty in 14 sections. Select any number for the list behind it.</p></div><iframe class="trk" id="trk-exec" data-view="exec" src="tracker.html?view=exec" title="Status trackers, executive view" style="height:980px"></iframe></div>
  <div class="card mt" id="ex-reports">
   <div class="rs-h"><div><h3>Sample reports: one page, a tab for each audience</h3><p class="sub">Each audience gets only the rounds it needs. Select an audience, then a round.</p></div><button type="button" class="btn2 ghost" id="rs-print">Print this report</button></div>
   <div class="rs-aud" id="rs-aud" role="tablist" aria-label="Audience"></div>
@@ -1320,7 +1320,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
  </div>
 </section>
 <section class="panel" id="track" role="tabpanel" aria-labelledby="t-track">
- <div class="ph"><div><p class="eyebrow">Manager view · 7</p><h2>Status trackers: promotion and tenure, outside activities, onboarding, publications</h2></div><p>One faculty record behind every tracker. Import and export the Excel workbook, and turn faculty checklist PDFs into data without retyping.</p></div>
+ <div class="ph"><div><p class="eyebrow">Manager view · 7</p><h2>Status trackers: promotion and tenure, outside activities, faculty searches, onboarding, publications</h2></div><p>One faculty record behind every tracker. Import and export the Excel workbook, and turn faculty checklist PDFs into data without retyping.</p></div>
  <div class="card trkcard"><iframe class="trk" id="trk-mgr" data-view="mgr" src="tracker.html?view=mgr&amp;tabs=0" title="Status trackers, manager view"></iframe></div>
  <p class="note">Sample workbook with 500 faculty: <a href="DOM_Faculty_Affairs_Tracker_Sample.xlsx" download>DOM_Faculty_Affairs_Tracker_Sample.xlsx</a> · <a href="tracker.html" target="_blank" rel="noopener">Open the trackers on their own page</a></p>
 </section>
@@ -3025,7 +3025,7 @@ const SUBS = {
  develop:[['Program referrals',['programs']],['CV check and awards',['cvrules']],['Training',['training']]],
  review:[['Annual review and compliance',['annual']],['Faculty requests',['aging','paths']],['Confidential records',['acc-h']]],
  data:[['Faculty profile',['ranks','pubs']],['Faculty records',['records']],['Activity and data quality',['activity']],['Retention',['retention']],['AAMC benchmark',['aamc']]],
- track:[['How the data connects',['trk:connect']],['Faculty list',['trk:faculty']],['Promotion and tenure',['trk:promotions']],['Outside activities',['trk:outside']],['Onboarding',['trk:onboarding']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']],['Year calendar',['trk:year']],['Reports and next plan',['trk:reports']]],
+ track:[['How the data connects',['trk:connect']],['Faculty list',['trk:faculty']],['Promotion and tenure',['trk:promotions']],['Outside activities',['trk:outside']],['Faculty searches',['trk:searches']],['Onboarding',['trk:onboarding']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']],['Year calendar',['trk:year']],['Reports and next plan',['trk:reports']]],
  fview:[['My record',['trk:myrec']],['My checklists',['trk:mycheck']],['Help and contacts',['trk:myhelp']],['How to submit',['trk:myhow']]],
  ops:[['Coverage',['cov-h']],['Absences',['absence']],['Projects and portfolio',['portfolio','proj-road','intake']],['Committees',['committees']],['Workload forecast',['workload']]]
 };
