@@ -858,8 +858,8 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
    <ol class="actions" id="actions"></ol>
  </div>
  <div class="card">
-  <h3>Scorecard: how this role would measure success</h3>
-  <p class="sub">Nine measures with a target, the current value and a six-month trend. Select a measure for its definition.</p>
+  <h3>Scorecard: six measures for the problems the office named</h3>
+  <p class="sub">Promotion and tenure, outside activities, onboarding, publications, faculty requests and roster accuracy. Each has a target, the current value and a six-month trend. Select a measure for its definition.</p>
   <div class="score" id="scorecard"></div>
  </div>
  <div class="card">
@@ -911,7 +911,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <div class="road" id="rd-cards"></div>
   <h4 class="rdh">Check-ins with my supervisor</h4>
   <div class="rdck" id="rd-check"></div>
-  <p class="note">Ready before day one: this work sample. Anything that needs the Chair goes to the Associate Administrative Director first, with the facts and the options.</p>
+  <p class="note">Ready before day one: this work sample. It uses the Microsoft 365 tools BU already licenses, so there is no new software to buy. Once reminders and status questions run on their own, it should give the office back about a day a week, an estimate to check during the pilot. Anything that needs the Chair goes to the Associate Administrative Director first, with the facts and the options.</p>
  </div>
  <div class="card mt" id="ex-reports">
   <div class="rs-h"><div><h3>Sample reports: one page, a tab for each audience</h3><p class="sub">Each audience gets only the rounds it needs. Select an audience, then a round.</p></div><button type="button" class="btn2 ghost" id="rs-print">Print this report</button></div>
@@ -2018,7 +2018,7 @@ function openDlg(html, trig) { const y = scrollY; $('#dlg-body').innerHTML = htm
 function handle(t) {
  if (t.dataset.close !== undefined) { dlg.close(); return; }
  if (t.dataset.go) { if (t.dataset.go.includes('#')) { openEvidence(t); return; } if (dlg.open) dlg.close(); fade(() => { showNow(t.dataset.go); if (t.dataset.sub !== undefined) showSub(t.dataset.go, +t.dataset.sub, false); }); return; }
- if (t.dataset.def) { dlg.classList.toggle('wide', /^k\d$/.test(t.dataset.def)); openDlg(defHtml(t.dataset.def), t); return; }
+ if (t.dataset.def) { dlg.classList.toggle('wide', /^k\d+$/.test(t.dataset.def)); openDlg(defHtml(t.dataset.def), t); return; }
  const [kind, id] = t.dataset.open.split(':');
  dlg.classList.toggle('wide', kind !== 'ltr' && kind !== 'enl');
  if (kind === 'go') { if (dlg.open) dlg.close(); fade(() => showNow(id)); return; }
@@ -2054,10 +2054,13 @@ const KPI = [
  ['k6','Faculty requests closed within target',within + '%','≥ 85%',[74,70,66,64,61,within],false,'Share of open and closed requests within their path’s target days.','Request log','FA Manager, escalation ladder'],
  ['k7','Annual review meetings booked','64%','100% by 12/31',[18,30,41,52,58,64],false,'Share of faculty with a January–March review meeting booked. Reviews cover the prior calendar year.','Annual review form','Section chiefs, FA Manager tracks'],
  ['k8','Roster fields verified',dqAvg + '%','≥ 98%',[91.2,92.4,93.8,94.6,95.3,dqAvg],false,'Average share of key roster fields complete and checked against the source. Feeds IPEDS and AAMC reporting.','Faculty roster','FA Manager'],
- ['k9','New faculty retained after 3 years','88%','≥ 85%',[84,85,87,86,88,88],true,'Share of faculty hired three years ago still in the department. Departures are reported by reason only.','HR and roster','Chair, FA Manager reports']
+ ['k9','New faculty retained after 3 years','88%','≥ 85%',[84,85,87,86,88,88],true,'Share of faculty hired three years ago still in the department. Departures are reported by reason only.','HR and roster','Chair, FA Manager reports'],
+ ['k10','Outside activities reports filed by the deadline','84%','≥ 95%',[61,68,73,78,81,84],false,'Share of faculty required to file the annual External and International Activity Report who filed it by the school deadline. The tracker records the date filed only, not the report.','Outside activities tracker','FA Manager with the dean’s office'],
+ ['k11','Publication counts confirmed in the last 12 months','71%','≥ 90%',[52,56,60,64,68,71],false,'Share of faculty whose publication counts were confirmed against PubMed or ORCID in the last twelve months. Feeds promotion readiness.','Faculty profile, publications checklist','FA Manager, faculty confirm']
 ];
 KPI.forEach(k => { DEFS[k[0]] = [k[1], `${k[6]} Target ${k[3]}. Source: ${k[7]}. Owner: ${k[8]}. Synthetic values for this sample.`]; });
-$('#scorecard').innerHTML = KPI.map(k => `<button class="sc ${k[5] ? 'ok' : 'warn'}" data-def="${k[0]}"><span class="sc-n">${k[1]}</span><strong>${k[2]}</strong><span class="sc-t">Target ${k[3]}</span>${spark(k[4], k[5])}<em>${k[5] ? 'On target' : 'Below target'}</em></button>`).join('');
+const SCORE = ['k2','k10','k4','k11','k6','k8'];
+$('#scorecard').innerHTML = SCORE.map(id => KPI.find(k => k[0] === id)).map(k => `<button class="sc ${k[5] ? 'ok' : 'warn'}" data-def="${k[0]}"><span class="sc-n">${k[1]}</span><strong>${k[2]}</strong><span class="sc-t">Target ${k[3]}</span>${spark(k[4], k[5])}<em>${k[5] ? 'On target' : 'Below target'}</em></button>`).join('');
 
 /* Calendar wheel */
 const AY0 = d('2026-07-01').getTime(), AYN = d('2027-07-01').getTime();
@@ -2702,7 +2705,9 @@ const KPIX = {
  k6:['How many steps each path has and who holds the next one.', 'A daily look at open requests by age, with the owner named.', 'DR2'],
  k7:['Whether section chiefs book the meetings early in the window.', 'A completion list by section, sent every two weeks from January.', 'DR1'],
  k8:['Missing ORCID IDs, last promotion dates and annual review dates.', 'Verify each field against the source and write the correction in the change log.', 'CD2'],
- k9:['The annual review conversation, mentoring and workload.', 'Report departures by reason only, and connect the early career program to new hires.', 'DR1']
+ k9:['The annual review conversation, mentoring and workload.', 'Report departures by reason only, and connect the early career program to new hires.', 'DR1'],
+ k10:['Whether faculty know the deadline and how easy it is to tell Faculty Affairs once they have filed.', 'Reminders at 30, 14 and 3 days, and a one-tick checklist so filing is recorded the same day.', 'CD2'],
+ k11:['Whether counts are checked against PubMed or ORCID, or typed from memory.', 'A yearly confirmation before the annual review, using ORCID where faculty have it.', 'CD2']
 };
 function kpiHtml(id) {
  const k = KPI.find(v => v[0] === id), x = KPIX[id], low = /^≤/.test(k[3]);
@@ -2722,7 +2727,7 @@ function kpiHtml(id) {
  <p class="note">${pv('samp')} Synthetic values for this sample.</p>`;
 }
 function defHtml(k) {
- if (/^k\d$/.test(k)) return kpiHtml(k);
+ if (/^k\d+$/.test(k)) return kpiHtml(k);
  if (k === 'glossary') return `<p class="eyebrow">Glossary</p><h3 id="dlg-title">Terms used in this tracker</h3><dl>${Object.values(DEFS).map(v => `<dt>${v[0]}</dt><dd>${v[1]}</dd>`).join('')}</dl>`;
  const v = DEFS[k]; return `<p class="eyebrow">Definition</p><h3 id="dlg-title">${v[0]}</h3><p>${v[1]}</p>`;
 }
