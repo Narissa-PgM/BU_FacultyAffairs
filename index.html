@@ -790,6 +790,23 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
 .rdh{margin:18px 0 8px;font-size:16px}.rdck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.rdck div{border:1px solid var(--line);background:var(--paper);padding:10px 12px}.rdck b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.rdck strong{display:block;font-size:15px;margin:2px 0}.rdck p{margin:0;font-size:13.5px;color:var(--muted)}
 @media(max-width:1000px){.road,.rdck{grid-template-columns:1fr 1fr}.rdbar{flex-direction:column}.rdbar .rdseg{flex:auto!important}.rdmk{display:none}}
 @media(max-width:620px){.road,.rdck{grid-template-columns:1fr}}
+.fjour{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0 16px}
+.fjs{border:0;cursor:pointer;font:inherit;text-align:left;color:#fff;background:var(--accent-dk);padding:12px 26px 12px 22px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);min-height:84px}
+.fjs:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:14px}
+.fjs:nth-child(2){background:#8f2533}.fjs:nth-child(3){background:var(--slate)}.fjs:nth-child(4){background:#3c5664}.fjs:nth-child(5){background:var(--gold)}
+.fjs small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.fjs b{display:block;font-size:15.5px;line-height:1.25;margin-top:3px}.fjs:hover,.fjs:focus-visible{filter:brightness(1.12)}
+.fv2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center}
+.fvleg{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:fl}
+.fvleg li{counter-increment:fl}.fvleg button{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);padding:9px 12px;font:inherit;cursor:pointer}
+.fvleg button:hover{border-color:var(--accent)}.fvleg button::before{content:counter(fl);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:13px}
+.fvleg b{display:block;font-size:15px}.fvleg span{font-size:13.5px;color:var(--muted)}
+.fvnums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
+.fvnums div{border:1px solid var(--line);border-top:3px solid var(--accent-dk);background:var(--paper);padding:10px 12px}.fvnums strong{display:block;font-size:24px;color:var(--accent-dk);line-height:1.1}.fvnums span{font-size:13px;color:var(--muted)}
+.fvflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.fvflow div{position:relative;border:1px solid var(--line);background:var(--soft);padding:10px 12px}.fvflow div:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid var(--slate)}
+.fvflow b{display:block;font-size:15px}.fvflow span{font-size:13.5px;color:var(--muted)}
+@media(max-width:1000px){.fjour{grid-template-columns:1fr}.fjs,.fjs:first-child{clip-path:none;padding:12px 14px;min-height:0}.fv2{grid-template-columns:1fr}.fvnums{grid-template-columns:repeat(3,minmax(0,1fr))}.fvflow{grid-template-columns:1fr 1fr}.fvflow div::after{display:none}}
+@media(max-width:620px){.fvnums,.fvflow{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1341,7 +1358,46 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
  <p class="note">Sample workbook with 500 faculty: <a href="DOM_Faculty_Affairs_Tracker_Sample.xlsx" download>DOM_Faculty_Affairs_Tracker_Sample.xlsx</a> · <a href="tracker.html" target="_blank" rel="noopener">Open the trackers on their own page</a></p>
 </section>
 <section class="panel" id="fview" role="tabpanel" aria-labelledby="m-fac">
- <div class="ph"><div><p class="eyebrow">Faculty view</p><h2>What each faculty member sees</h2></div><p>Their own record, next steps and deadlines, where their packet is, checklists, and help: who to contact, step-by-step guides and answers to common questions. Switch faculty with the Viewing as box.</p></div>
+ <div class="ph"><div><p class="eyebrow">Faculty view</p><h2>What faculty and new hires see</h2></div><p>Their own record, next steps and deadlines, where their packet is, checklists, and help: who to contact, step-by-step guides and answers to common questions. In the live sections, switch people with the Viewing as box.</p></div>
+<div class="card" id="fv-band" data-band>
+  <h3>What faculty and new hires see: their own status, without having to ask</h3>
+  <p class="sub">Each person sees only their own record, from the day they accept an offer. Select a stage for what they see and when they hear from Faculty Affairs.</p>
+  <div class="fjour" id="fj"></div>
+  <div class="fv2">
+   <div class="fvmock" aria-hidden="true">
+    <svg viewBox="0 0 520 330" width="100%">
+     <rect x="1" y="1" width="518" height="328" rx="8" fill="#fff" stroke="#dfe1de"/>
+     <rect x="1" y="1" width="518" height="34" rx="8" fill="#7a1622"/><rect x="1" y="20" width="518" height="15" fill="#7a1622"/>
+     <text x="16" y="23" fill="#fff" font-size="13" font-family="Cambria,Georgia,serif" font-weight="700">Faculty view</text>
+     <rect x="400" y="9" width="104" height="18" rx="4" fill="#fff" opacity=".9"/><text x="452" y="22" text-anchor="middle" font-size="10.5" fill="#7a1622" font-family="Cambria,Georgia,serif">Questions? Ask here</text>
+     <rect x="16" y="48" width="488" height="58" rx="6" fill="#f7f6f3" stroke="#dfe1de"/>
+     <text x="28" y="68" font-size="13" font-weight="700" fill="#7a1622" font-family="Cambria,Georgia,serif">Sofia Wang · Assistant Professor</text>
+     <g font-family="Cambria,Georgia,serif" font-size="10.5" fill="#56626a"><rect x="28" y="76" width="104" height="22" rx="4" fill="#fff" stroke="#dfe1de"/><text x="36" y="91">Years at rank 1</text><rect x="140" y="76" width="118" height="22" rx="4" fill="#fff" stroke="#dfe1de"/><text x="148" y="91">Publications 0</text><rect x="266" y="76" width="118" height="22" rx="4" fill="#fff" stroke="#dfe1de"/><text x="274" y="91">Next review 2030</text></g>
+     <rect x="16" y="116" width="240" height="98" rx="6" fill="#fff" stroke="#dfe1de"/>
+     <text x="28" y="135" font-size="12" font-weight="700" fill="#1f2a30" font-family="Cambria,Georgia,serif">My next steps</text>
+     <g font-family="Cambria,Georgia,serif" font-size="10.5"><rect x="28" y="144" width="216" height="18" rx="3" fill="#fde8e6"/><text x="34" y="157" fill="#b42318">Personal statement · overdue</text><rect x="28" y="166" width="216" height="18" rx="3" fill="#fbf0dc"/><text x="34" y="179" fill="#9a5b0a">EIAR · due Jan 15</text><rect x="28" y="188" width="216" height="18" rx="3" fill="#e3f1e8"/><text x="34" y="201" fill="#2f6f4f">Publications · confirm by Mar 31</text></g>
+     <rect x="264" y="116" width="240" height="98" rx="6" fill="#fff" stroke="#dfe1de"/>
+     <text x="276" y="135" font-size="12" font-weight="700" fill="#1f2a30" font-family="Cambria,Georgia,serif">Where is my packet</text>
+     <g><rect x="276" y="150" width="23" height="10" rx="2" fill="#7a1622"/><rect x="303" y="150" width="23" height="10" rx="2" fill="#7a1622"/><rect x="330" y="150" width="23" height="10" rx="2" fill="#7a1622"/><rect x="357" y="150" width="23" height="10" rx="2" fill="#e3ebef"/><rect x="384" y="150" width="23" height="10" rx="2" fill="#e3ebef"/><rect x="411" y="150" width="23" height="10" rx="2" fill="#e3ebef"/><rect x="438" y="150" width="23" height="10" rx="2" fill="#e3ebef"/><rect x="465" y="150" width="23" height="10" rx="2" fill="#e3ebef"/></g>
+     <text x="276" y="178" font-size="10.5" fill="#56626a" font-family="Cambria,Georgia,serif">Stage 3 of 8: Evaluator letters</text>
+     <text x="276" y="194" font-size="10.5" fill="#56626a" font-family="Cambria,Georgia,serif">Still needed: personal statement</text>
+     <rect x="16" y="224" width="240" height="92" rx="6" fill="#fff" stroke="#dfe1de"/>
+     <text x="28" y="243" font-size="12" font-weight="700" fill="#1f2a30" font-family="Cambria,Georgia,serif">My checklists</text>
+     <g font-family="Cambria,Georgia,serif" font-size="10.5" fill="#1f2a30"><rect x="28" y="252" width="11" height="11" rx="2" fill="#2f6f4f" stroke="#2f6f4f"/><text x="46" y="262">BU CV dated within 3 months</text><rect x="28" y="272" width="11" height="11" rx="2" fill="#2f6f4f" stroke="#2f6f4f"/><text x="46" y="282">Evaluator list</text><rect x="28" y="292" width="11" height="11" rx="2" fill="#fff" stroke="#2f6f4f"/><text x="46" y="302">Personal statement</text></g>
+     <rect x="264" y="224" width="240" height="92" rx="6" fill="#fff" stroke="#dfe1de"/>
+     <text x="276" y="243" font-size="12" font-weight="700" fill="#1f2a30" font-family="Cambria,Georgia,serif">Help and contacts</text>
+     <rect x="276" y="252" width="150" height="20" rx="10" fill="#7a1622"/><text x="286" y="266" font-size="10.5" fill="#fff" font-family="Cambria,Georgia,serif">Where is my packet?</text>
+     <rect x="330" y="278" width="162" height="20" rx="10" fill="#f0f1ee"/><text x="340" y="292" font-size="10.5" fill="#1f2a30" font-family="Cambria,Georgia,serif">Stage 3 of 8. Still needed…</text>
+     <g font-family="Cambria,Georgia,serif" font-size="12" font-weight="700" fill="#fff"><circle cx="500" cy="56" r="11" fill="#a5762a"/><text x="500" y="60" text-anchor="middle">1</text><circle cx="246" cy="124" r="11" fill="#a5762a"/><text x="246" y="128" text-anchor="middle">2</text><circle cx="494" cy="124" r="11" fill="#a5762a"/><text x="494" y="128" text-anchor="middle">3</text><circle cx="246" cy="232" r="11" fill="#a5762a"/><text x="246" y="236" text-anchor="middle">4</text><circle cx="494" cy="232" r="11" fill="#a5762a"/><text x="494" y="236" text-anchor="middle">5</text></g>
+    </svg>
+   </div>
+   <ol class="fvleg" id="fv-leg"></ol>
+  </div>
+  <div class="fvnums" id="fv-nums"></div>
+  <h4 class="rdh">How a submission travels</h4>
+  <div class="fvflow" id="fv-flow"></div>
+  <p class="note">Before an offer, candidates hear from the search chair, so their application details stay with the search committee. Names in the sample are synthetic.</p>
+ </div>
  <div class="card trkcard"><iframe class="trk" id="trk-fac" data-view="fac" src="tracker.html?view=fac&amp;tabs=0" title="Faculty view"></iframe></div>
 </section>
 <section class="panel" id="report" role="tabpanel" aria-labelledby="t-report">
@@ -2804,6 +2860,20 @@ EXK.road = i => { const p = ROADD.road[+i];
  <ol class="dp-trk four"><li class="done"><i>1</i><b>Goal</b><small>${esc(p.goal)}</small></li><li class="done"><i>2</i><b>Deliverable</b><small>${esc(p.out)}</small></li><li class="on"><i>3</i><b>Measure</b><small>${esc(p.measure)}</small></li><li><i>4</i><b>Check-in</b><small>${esc(p.check)}</small></li></ol>
  <h4 style="margin:14px 0 6px">What I will do</h4><ol style="margin:0;padding-left:20px;line-height:1.6">${p.do.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
  <p class="note">Working with: ${esc(p.with)}.</p>`; };
+
+/* ---- Faculty view: at a glance ---- */
+const FJ = [{"k": "Offer accepted", "t": "New hire", "see": "A welcome email with a personal checklist link. Their record already shows rank, section and start date.", "when": "The day the search chair reports the accepted offer.", "do": "Return the signed offer letter and the appointment paperwork.", "help": "Faculty Affairs Coordinator"}, {"k": "First 90 days", "t": "Onboarding", "see": "Eight steps, each with a due date counted from the start date: offer letter, paperwork, credentialing, ID and IT access, training, mentor, and the day-30 and day-90 check-ins.", "when": "Reminders 14, 7 and 1 day before each date.", "do": "Tick each step and submit. Partly done is fine.", "help": "Faculty Affairs Coordinator and the section administrator"}, {"k": "Every year", "t": "Outside activities and publications", "see": "Whether their outside activities report (EIAR) is filed, and when their publication counts were last confirmed.", "when": "Reminders 30, 14 and 3 days before the EIAR deadline. Publications before the annual review.", "do": "File the EIAR with the dean, then tick it. Confirm publication counts.", "help": "The dean’s office and the Faculty Affairs Coordinator"}, {"k": "When ready", "t": "Promotion dossier", "see": "Where their packet is among eight stages, how long it has been there, and what is still needed from them and from the section.", "when": "Every date counts back from the school deadline for the target FAP meeting.", "do": "Send the CV, personal statement, evaluator suggestions, teaching hours and grants list.", "help": "Faculty Affairs Manager and the section chief"}, {"k": "Any time", "t": "Help and contacts", "see": "Answers to common questions, personalized from their record, the right person for each step, and a guide for each process.", "when": "Replies within one working day.", "do": "Ask a question, or send it to Faculty Affairs.", "help": "Faculty Affairs Coordinator, then the Manager"}];
+$('#fj').innerHTML = FJ.map((x, i) => `<button type="button" class="fjs" data-open="fj:${i}"><small>${esc(x.k)}</small><b>${esc(x.t)}</b></button>`).join('');
+EXK.fj = i => { const x = FJ[+i];
+ return `<p class="eyebrow">Faculty view · stage ${+i + 1} of ${FJ.length} · ${esc(x.k)}</p><h3 id="dlg-title">${esc(x.t)}</h3>
+ <ol class="dp-trk four"><li class="done"><i>1</i><b>What they see</b><small>${esc(x.see)}</small></li><li class="done"><i>2</i><b>When they hear from us</b><small>${esc(x.when)}</small></li><li class="on"><i>3</i><b>What they do</b><small>${esc(x.do)}</small></li><li><i>4</i><b>Who helps</b><small>${esc(x.help)}</small></li></ol>
+ <p class="note">Everything in this stage reads from the same faculty record the office keeps.</p>`; };
+const FVL = [['Who I am','Rank, years at rank, publications and next review',1],['My next steps','Every open item with its due date. Overdue items show in red.',1],['Where is my packet','Stage of eight, days in stage, and what is still needed',1],['My checklists','Already filled in from their record. Review before submitting.',2],['Help and contacts','Answers on the spot, and who to contact for each step',3]];
+$('#fv-leg').innerHTML = FVL.map(x => `<li><button type="button" data-go="fview" data-sub="${x[2]}"><span><b>${esc(x[0])}</b><span>${esc(x[1])}</span></span></button></li>`).join('');
+const FVN = [['5','checklists: onboarding, outside activities, dossier, publications, and search for chairs'],['14 · 7 · 1','days before each date, a reminder'],['1 day','to reply to any question'],['18','prewritten answers, personalized'],['0','retyping: every submission lands in Excel'],['1','record: their own, and no one else’s']];
+$('#fv-nums').innerHTML = FVN.map(x => `<div><strong>${esc(x[0])}</strong><span>${esc(x[1])}</span></div>`).join('');
+const FVF = [['Tick and submit','Partly done is fine, and they can submit again any time'],['Arrives at Faculty Affairs','Straight into the Google Sheet, or as a PDF by email'],['Applied to the tracker','Checked first, then applied in one step, with no retyping'],['Their view updates','Status, next steps and reminders change for them']];
+$('#fv-flow').innerHTML = FVF.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
 /* ---------- Detailed report ---------- */
 const tbl = (head, rows) => `<div class="scroll"><table class="rt"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row"${String(c).length <= 10 ? ' style="white-space:nowrap"' : ''}>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const rhead = (n, t, lab) => `<p class="rp-eyebrow">${n}</p><h3>${t}</h3>${lab ? `<p class="muted" style="font-size:13px">${lab}</p>` : ''}`;
@@ -3055,7 +3125,7 @@ const SUBS = {
  review:[['Annual review and compliance',['annual']],['Faculty requests',['aging','paths']],['Confidential records',['acc-h']]],
  data:[['Faculty profile',['ranks','pubs']],['Faculty records',['records']],['Activity and data quality',['activity']],['Retention',['retention']],['AAMC benchmark',['aamc']]],
  track:[['How the data connects',['trk:connect']],['Faculty list',['trk:faculty']],['Promotion and tenure',['trk:promotions']],['Outside activities',['trk:outside']],['Faculty searches',['trk:searches']],['Onboarding',['trk:onboarding']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']],['Year calendar',['trk:year']],['Reports and roadmap',['trk:reports']]],
- fview:[['My record',['trk:myrec']],['My checklists',['trk:mycheck']],['Help and contacts',['trk:myhelp']],['How to submit',['trk:myhow']]],
+ fview:[['At a glance',['fv-band']],['My record',['trk:myrec']],['My checklists',['trk:mycheck']],['Help and contacts',['trk:myhelp']],['How to submit',['trk:myhow']]],
  ops:[['Coverage',['cov-h']],['Absences',['absence']],['Projects and portfolio',['portfolio','proj-road','intake']],['Committees',['committees']],['Workload forecast',['workload']]]
 };
 $$('.grp').forEach(h => h.remove());
@@ -3080,9 +3150,10 @@ Object.entries(SUBS).forEach(([pid, subs]) => {
 function showSub(pid, k, user) {
  const panel = document.getElementById(pid), nav = document.querySelector(`.subnav[data-panel="${pid}"]`);
  const tk = SUBS[pid] && SUBS[pid][k] && SUBS[pid][k][1][0];
- if (tk && tk.startsWith('trk:')) { nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.sub === k)); const f = panel.querySelector('iframe.trk'); if (f && f.contentWindow) f.contentWindow.postMessage({fa:'show', page:tk.slice(4)}, '*'); return; }
+ if (tk && tk.startsWith('trk:')) { nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.sub === k)); const f = panel.querySelector('iframe.trk'); if (f && f.contentWindow) f.contentWindow.postMessage({fa:'show', page:tk.slice(4)}, '*'); panel.querySelectorAll(':scope > [data-band]').forEach(c => c.hidden = true); const tc = panel.querySelector(':scope > .trkcard'); if (tc) tc.hidden = false; return; }
  nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.sub === k));
  panel.querySelectorAll('[data-sub]').forEach(c => { if (c.parentElement === panel) c.hidden = +c.dataset.sub !== k; });
+ if (panel.querySelector(':scope > [data-band]')) panel.querySelectorAll(':scope > .trkcard').forEach(c => c.hidden = true);
  if (pid === 'hire' && k === 0) requestAnimationFrame(placeToday);
  if (user) { const ph = panel.querySelector('.ph') || panel.firstElementChild, top = ph.getBoundingClientRect().top + scrollY - stickH() - 8; if (scrollY > top) window.scrollTo({top, behavior:'instant'}); }
 }
@@ -3110,7 +3181,7 @@ const mtabs = $$('.mtab'); let lastFull = 'overview';
 const mainTo = k => k === 'exec' ? 'exec' : k === 'fac' ? 'fview' : lastFull;
 addEventListener('message', e => { const m = e.data || {}; if (!m.fa) return;
  if (m.fa === 'go') { const panel = m.view === 'exec' ? 'exec' : m.view === 'fac' ? 'fview' : 'track'; fade(() => { showNow(panel); const k = (SUBS[panel] || []).findIndex(sb => sb[1][0] === 'trk:' + m.page); if (k >= 0) showSub(panel, k, false); else { const f = document.querySelector('#' + panel + ' iframe.trk'); if (f) f.contentWindow.postMessage({fa:'show', page:m.page}, '*'); } }); }
- if (m.fa === 'at') { const f = $$('iframe.trk').find(x => x.contentWindow === e.source); if (!f) return; const pid = f.closest('.panel').id, k = (SUBS[pid] || []).findIndex(sb => sb[1][0] === 'trk:' + m.page), nav = document.querySelector(`.subnav[data-panel="${pid}"]`); if (k >= 0 && nav) nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.sub === k)); }
+ if (m.fa === 'at') { const f = $$('iframe.trk').find(x => x.contentWindow === e.source); if (!f) return; const pid = f.closest('.panel').id, k = (SUBS[pid] || []).findIndex(sb => sb[1][0] === 'trk:' + m.page), nav = document.querySelector(`.subnav[data-panel="${pid}"]`), band = f.closest('.panel').querySelector(':scope > [data-band]'); if (band && !band.hidden) return; if (k >= 0 && nav) nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.sub === k)); }
 });
 function showNow(id, push = true) {
  const isExec = id === 'exec', isFac = id === 'fview'; if (!isExec && !isFac) lastFull = id;
