@@ -1249,7 +1249,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <h3>Equity check, in groups only</h3>
   <p class="sub">Median years at rank before promotion to associate professor, sample. Groups under 10 are not shown. Never used for an individual decision.</p>
   <div class="scroll"><table><thead><tr><th>Group</th><th>Faculty</th><th>Median years at rank</th><th>Promoted in 8 years</th></tr></thead><tbody>
-   <tr><td>All assistant professors</td><td>227</td><td>6.4</td><td>58%</td></tr><tr><td>Women</td><td>121</td><td>6.8</td><td>55%</td></tr><tr><td>Men</td><td>106</td><td>6.0</td><td>61%</td></tr><tr><td>Clinical (modified) titles</td><td>142</td><td>6.9</td><td>52%</td></tr><tr><td>Unmodified titles</td><td>85</td><td>5.7</td><td>67%</td></tr>
+   <tr data-pin="top"><td>All assistant professors</td><td>227</td><td>6.4</td><td>58%</td></tr><tr><td>Women</td><td>121</td><td>6.8</td><td>55%</td></tr><tr><td>Men</td><td>106</td><td>6.0</td><td>61%</td></tr><tr><td>Clinical (modified) titles</td><td>142</td><td>6.9</td><td>52%</td></tr><tr><td>Unmodified titles</td><td>85</td><td>5.7</td><td>67%</td></tr>
   </tbody></table></div>
   <p class="note"><b>So what:</b> gaps start a conversation with Faculty Development about support, not a judgment about anyone. Sample data.</p>
  </div>
@@ -3334,6 +3334,41 @@ showNow($$('.panel').some(p => p.id === start) ? start : 'exec', false);
 window.__BU = {DOS, LET, LATE, FC, REQ};
 })();
 
+
+/* ===== Sortable tables: select a column heading to sort, again to reverse, a third time for the original order ===== */
+(function(){
+ if(window.__tsort)return;window.__tsort=1;
+ var st=document.createElement('style');
+ st.textContent='th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--accent,#a51c30)}th.srt:focus-visible{outline:2px solid var(--accent,#a51c30);outline-offset:-2px}th.srt::after{content:"\\2195";opacity:.35;margin-left:5px;font-size:.85em;letter-spacing:0}th.srt[aria-sort=ascending]::after{content:"\\25B2";opacity:.85}th.srt[aria-sort=descending]::after{content:"\\25BC";opacity:.85}@media print{th.srt::after{content:none}}';
+ document.head.appendChild(st);
+ var MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+ function key(t){t=(t||'').replace(/\s+/g,' ').trim();if(!t||/^(-|—|–|n\/a|none|not set yet)$/i.test(t))return null;var m;
+  if(m=t.match(/^(\d{4})-(\d\d)-(\d\d)/))return {k:'d',v:Date.UTC(+m[1],+m[2]-1,+m[3])};
+  if(m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/)){var y=+m[3];if(y<100)y+=2000;return {k:'d',v:Date.UTC(y,+m[1]-1,+m[2])}}
+  if(m=t.match(/^([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})/)){var mo=MON[m[1].toLowerCase()];if(mo!=null)return {k:'d',v:Date.UTC(+m[3],mo,+m[2])}}
+  if(m=t.match(/^\(?([-+−]?)\$?\s?([\d,]*\.?\d+)\s?([KMB])?/i)){var n=parseFloat(m[2].replace(/,/g,''));if(!isNaN(n)){var s=(m[3]||'').toUpperCase();n*=s==='K'?1e3:s==='M'?1e6:s==='B'?1e9:1;if(m[1]==='-'||m[1]==='−'||t.charAt(0)==='(')n=-n;return {k:'n',v:n,t:t}}}
+  return {k:'s',v:t.toLowerCase()}}
+ function headRow(tb){var th=tb.tHead;if(!th||!th.rows.length)return null;return th.rows[th.rows.length-1]}
+ function ok(tb){if(tb.classList.contains('nosort')||!tb.tBodies.length)return false;var b=tb.tBodies[0],R=b.rows;if(R.length<2)return false;var hr=headRow(tb);if(!hr)return false;var w=0;for(var i=0;i<hr.cells.length;i++)w+=hr.cells[i].colSpan||1;for(var j=0;j<R.length;j++){var c=R[j].cells,cw=0;for(var k=0;k<c.length;k++){if(c[k].rowSpan>1)return false;cw+=c[k].colSpan||1}if(c.length<2&&cw>1)return false;if(cw!==w)return false}return true}
+ function colIndex(hr,th){var i=0;for(var k=0;k<hr.cells.length;k++){if(hr.cells[k]===th)return i;i+=hr.cells[k].colSpan||1}return -1}
+ function cellAt(row,ci){var i=0;for(var k=0;k<row.cells.length;k++){if(i===ci)return row.cells[k];i+=row.cells[k].colSpan||1}return null}
+ function mark(){var T=document.querySelectorAll('table');for(var i=0;i<T.length;i++){var tb=T[i];var hr=headRow(tb);if(!hr)continue;var on=ok(tb)||!!tb.closest('[data-sorthook]');for(var k=0;k<hr.cells.length;k++){var h=hr.cells[k];if(h.dataset.nosort!=null||h.querySelector('input,button,select,a'))continue;if(on&&h.textContent.trim()){if(!h.classList.contains('srt')){h.classList.add('srt');h.tabIndex=0;if(!h.hasAttribute('aria-sort'))h.setAttribute('aria-sort','none')}}else if(h.classList.contains('srt')){h.classList.remove('srt');h.removeAttribute('tabindex');h.removeAttribute('aria-sort')}}}}
+ function sortBy(th){var tb=th.closest('table'),hr=headRow(tb),ci=colIndex(hr,th);if(ci<0)return;var was=th.getAttribute('aria-sort'),dir=was==='ascending'?-1:was==='descending'?0:1;
+  for(var k=0;k<hr.cells.length;k++)if(hr.cells[k].classList.contains('srt'))hr.cells[k].setAttribute('aria-sort','none');
+  if(window.SORT_HOOK&&window.SORT_HOOK(tb,ci,dir||1,th)){return}
+  var b=tb.tBodies[0],R=Array.prototype.slice.call(b.rows);R.forEach(function(r,i){if(r.dataset.oi==null)r.dataset.oi=i});
+  var top=R.filter(function(r){return r.dataset.pin==='top'}),bot=R.filter(function(r){return r.dataset.pin==='bottom'});R=R.filter(function(r){return !r.dataset.pin});
+  if(!dir){R.sort(function(a,b){return a.dataset.oi-b.dataset.oi});var g=document.createDocumentFragment();top.concat(R,bot).forEach(function(r){g.appendChild(r)});b.appendChild(g);return}
+  th.setAttribute('aria-sort',dir>0?'ascending':'descending');
+  var K=R.map(function(r,i){var c=cellAt(r,ci);return {r:r,i:i,k:key(c?(c.dataset.sort!=null?c.dataset.sort:c.textContent):'')}});
+  var kinds={};K.forEach(function(x){if(x.k)kinds[x.k.k]=1});var only=Object.keys(kinds);var mode=only.length===1?only[0]:'s';
+  K.sort(function(a,b){if(!a.k&&!b.k)return a.i-b.i;if(!a.k)return 1;if(!b.k)return -1;var r;if(mode==='s'){var av=a.k.k==='s'?a.k.v:(a.k.t||String(a.k.v)),bv=b.k.k==='s'?b.k.v:(b.k.t||String(b.k.v));r=String(av).localeCompare(String(bv),undefined,{numeric:true,sensitivity:'base'})}else r=a.k.v-b.k.v;return r*dir||a.i-b.i});
+  var f=document.createDocumentFragment();top.forEach(function(r){f.appendChild(r)});K.forEach(function(x){f.appendChild(x.r)});bot.forEach(function(r){f.appendChild(r)});b.appendChild(f)}
+ document.addEventListener('click',function(e){var th=e.target.closest&&e.target.closest('th.srt');if(th&&!e.target.closest('input,button,select,a')){e.preventDefault();e.stopPropagation();sortBy(th)}},true);
+ document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('th.srt')){e.preventDefault();sortBy(e.target)}});
+ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(mark,60)}).observe(document.documentElement,{childList:true,subtree:true});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
+})();
 </script>
 </body>
 </html>
