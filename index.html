@@ -807,6 +807,12 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
 .fvflow b{display:block;font-size:15px}.fvflow span{font-size:13.5px;color:var(--muted)}
 @media(max-width:1000px){.fjour{grid-template-columns:1fr}.fjs,.fjs:first-child{clip-path:none;padding:12px 14px;min-height:0}.fv2{grid-template-columns:1fr}.fvnums{grid-template-columns:repeat(3,minmax(0,1fr))}.fvflow{grid-template-columns:1fr 1fr}.fvflow div::after{display:none}}
 @media(max-width:620px){.fvnums,.fvflow{grid-template-columns:1fr 1fr}}
+
+.st-ok{color:var(--green);font-weight:700}.st-warn{color:var(--amber);font-weight:700}.st-no{color:var(--accent);font-weight:700}
+.hb{display:flex;align-items:center;gap:8px}.hb i{display:block;height:10px;border-radius:0 3px 3px 0;background:var(--slate)}.hb i.lo{background:var(--amber)}
+.raci{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 6px;border-radius:12px;font-size:12px;font-weight:700}
+.raci.L{background:var(--accent);color:#fff}.raci.S{background:var(--slate-pale);color:var(--slate)}.raci.I{background:var(--soft);color:var(--muted)}
+.decs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.decs div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}.decs b{display:block;font-size:24px;color:var(--accent-dk)}
 </style>
 </head>
 <body>
@@ -903,7 +909,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <p class="sub">Each one has a named owner and a date. Select a decision to see the options and what happens if it waits.</p>
   <ul class="declist" id="declist"></ul>
  </div>
- <div class="card mt trkcard" id="ex-track"><div class="trkh"><h3>Status trackers at a glance</h3><p class="sub">Promotion and tenure, outside activities, faculty searches and onboarding for 500 faculty in 14 sections. Select any number for the list behind it.</p></div><iframe class="trk" id="trk-exec" data-view="exec" src="tracker.html?view=exec" title="Status trackers, executive view" style="height:980px"></iframe></div>
+ <div class="card mt trkcard" id="ex-track"><div class="trkh"><h3>Status trackers at a glance</h3><p class="sub">Appointments and promotions, reappointments, leaves, annual reviews, outside activities, faculty searches, onboarding, late career and separations for 500 faculty in 14 sections. Select any number for the list behind it.</p></div><iframe class="trk" id="trk-exec" data-view="exec" src="tracker.html?view=exec" title="Status trackers, executive view" style="height:980px"></iframe></div>
 <div class="card mt" id="ex-road">
   <h3>30-60-90 day roadmap: learn first, then pilot, review and roll out</h3>
   <p class="sub">Each phase ends with a check-in with my supervisor, the Associate Administrative Director, before the next one starts. Select a phase for what I will do, the deliverable and the measure.</p>
@@ -1057,7 +1063,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <h3>Two lanes, one promotion workflow: ladder and non-ladder</h3>
   <p class="sub">Every promotion follows one path, with different letter rules and timing by lane. BU’s own words are unmodified and modified. Terms are in the <button class="linkbtn" data-def="ladder">glossary</button>.</p>
   <div class="scroll"><table class="lanes"><thead><tr><th></th><th><span class="lt lad">Ladder</span> BU: unmodified</th><th><span class="lt non">Non-ladder</span> BU: modified</th><th>Secondary appointments</th></tr></thead><tbody id="lanes"></tbody></table></div>
-  <p class="note">Sources: <a href="https://www.bumc.bu.edu/camed/offices-services/faculty-affairs-office/criteria-guidelines-and-forms/" target="_blank" rel="noopener">Criteria, Guidelines and Forms</a> and the <a href="https://www.bumc.bu.edu/facdev-medicine/files/2026/07/BU-CAMed-Promotions_FAQs_2026.07.27.V4.pdf" target="_blank" rel="noopener">FAP FAQs</a> (checked December 2026). BU’s page does not say which tracks are tenure-eligible, so this sample does not assume it. Median days are synthetic.</p>
+  <p class="note">Sources: <a href="https://www.bumc.bu.edu/camed/offices-services/faculty-affairs-office/criteria-guidelines-and-forms/" target="_blank" rel="noopener">Criteria, Guidelines and Forms</a> and the <a href="https://www.bumc.bu.edu/facdev-medicine/files/2026/07/BU-CAMed-Promotions_FAQs_2026.07.27.V4.pdf" target="_blank" rel="noopener">FAP FAQs</a> (checked December 2026). BU’s Faculty Handbook states that tenure is not awarded at the School of Medicine, so this sample tracks appointments, promotions and reappointments, not tenure. Median days are synthetic.</p>
  </div>
  <div class="g2 mt">
   <div class="card">
@@ -1143,6 +1149,38 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
  </div>
  <p class="note">Source: <a href="https://www.bumc.bu.edu/camed/offices-services/faculty-affairs-office/criteria-guidelines-and-forms/" target="_blank" rel="noopener">Faculty Appointments &amp; Promotions: Criteria, Guidelines and Forms</a>, Boston University Chobanian &amp; Avedisian School of Medicine (checked November 2026).</p>
 
+ <div class="card mt" id="apc">
+  <h3>Supporting the Department A&amp;P Committee</h3>
+  <p class="sub">What I prepare for each meeting, so the co-chairs and members spend their time on substance. The merit decisions stay with the committee.</p>
+  <div class="scroll"><table><thead><tr><th>When</th><th>What I do</th><th>Check</th></tr></thead><tbody>
+   <tr><td><b>3 weeks before</b></td><td>Completeness check against the CAMed checklist for each title; CV format check; letter count and independence; conflict-of-interest screen of reviewers.</td><td>Every dossier marked ready, or a dated fix sent to the section</td></tr>
+   <tr><td><b>1 week before</b></td><td>Agenda, a one-page summary per dossier, and a secure link to the full packet for members only.</td><td>Packet out 7 days ahead</td></tr>
+   <tr><td><b>Meeting</b></td><td>Attendance, recusals and each decision recorded in the committee’s own words.</td><td>Decision log complete the same day</td></tr>
+   <tr><td><b>3 business days after</b></td><td>Draft decision notes for the co-chairs; feedback to the faculty member through the section chief; forward approved dossiers on the School calendar.</td><td>No dossier waits for paperwork</td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="card mt">
+  <h3>Next committee meeting · packet status</h3>
+  <p class="sub">Sample dossiers for one meeting, including an initial senior appointment.</p>
+  <div class="scroll"><table><thead><tr><th>Dossier</th><th>Rank sought</th><th>Title</th><th>CV check</th><th>Letters</th><th>Conflict screen</th><th>Status</th></tr></thead><tbody>
+   <tr><td>D-14</td><td>Associate Professor</td><td>Unmodified</td><td><span class="st-ok">Pass</span></td><td><span class="st-ok">5 of 5</span></td><td><span class="st-ok">Clear</span></td><td><span class="st-ok">Ready</span></td></tr><tr><td>D-22</td><td>Professor</td><td>Unmodified</td><td><span class="st-ok">Pass</span></td><td><span class="st-warn">4 of 6</span></td><td><span class="st-ok">Clear</span></td><td><span class="st-warn">Letters due Jan 9</span></td></tr><tr><td>D-31</td><td>Clinical Associate Professor</td><td>Modified</td><td><span class="st-ok">Pass</span></td><td><span class="st-ok">3 of 3</span></td><td><span class=st-warn>1 recusal</span></td><td><span class="st-ok">Ready</span></td></tr><tr><td>D-08</td><td>Associate Professor</td><td>Unmodified</td><td><span class="st-ok">2 fixes</span></td><td><span class="st-ok">5 of 5</span></td><td><span class="st-ok">Clear</span></td><td><span class="st-warn">CV fixes due Jan 6</span></td></tr><tr><td>D-40</td><td>Clinical Professor</td><td>Modified</td><td><span class="st-ok">Pass</span></td><td><span class="st-warn">3 of 4</span></td><td><span class="st-ok">Clear</span></td><td><span class="st-warn">Letter due Jan 12</span></td></tr><tr><td>D-19</td><td>Initial appointment · Professor</td><td>Unmodified</td><td><span class="st-ok">Pass</span></td><td><span class="st-ok">6 of 6</span></td><td><span class="st-ok">Clear</span></td><td><span class="st-ok">Ready</span></td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="g2 mt">
+  <div class="card">
+   <h3>Decisions and feedback</h3>
+   <p class="sub">Last cycle, sample. Every “return” and “defer” has a feedback note and a next date.</p>
+   <div class="decs"><div><b>14</b>Forwarded to the School</div><div><b>2</b>Returned for revision</div><div><b>1</b>Deferred to next cycle</div></div>
+   <ul class="mini"><li>Feedback reaches the faculty member within 10 business days, through the section chief.</li><li>Returned dossiers get a revision checklist and a target meeting.</li></ul>
+  </div>
+  <div class="card">
+   <h3>Conflict of interest and recusals</h3>
+   <p class="sub">Screened before the packet goes out, recorded at the meeting.</p>
+   <ul class="mini"><li>Reviewer screen: co-authors, mentors, same lab, or financial ties, per BU policy.</li><li>Committee members recuse from dossiers in their own section when the co-chairs ask.</li><li>Recusals noted in the decision log, never discussed outside it.</li></ul>
+  </div>
+ </div>
+ <p class="note">Meeting steps and decision words are a proposal to confirm with the co-chairs. Sample data, not BU cases.</p>
+
 </section>
 <section class="panel" id="develop" role="tabpanel" aria-labelledby="t-develop">
  <div class="ph"><div><p class="eyebrow">Develop &amp; recognize</p><h2>Ready for promotion before the dossier opens</h2></div><p>CV consultation, program referrals, training and awards.</p></div>
@@ -1187,6 +1225,33 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <h3>Guidance and training I run</h3>
   <p class="sub">So section administrators, search committees and faculty get the same answer every time.</p>
   <div class="scroll"><table><thead><tr><th>Session</th><th>For</th><th>When</th><th>Next</th><th>Materials</th></tr></thead><tbody id="training"></tbody></table></div>
+ </div>
+
+ <div class="card mt" id="mentor-cov">
+  <h3>Mentoring coverage for assistant professors, by section</h3>
+  <p class="sub">Share with a named mentor or mentoring committee on file. Target: every assistant professor. Amber is below 80%.</p>
+  <div class="scroll"><table><thead><tr><th>Section</th><th>Assistant professors</th><th>With a mentor</th></tr></thead><tbody>
+   <tr><td>Cardiovascular Medicine</td><td>38</td><td><div class="hb"><i class="" style="width:147px"></i>92%</div></td></tr><tr><td>General Internal Medicine</td><td>64</td><td><div class="hb"><i class="" style="width:130px"></i>81%</div></td></tr><tr><td>Endocrinology, Diabetes, Nutrition & Weight Management</td><td>17</td><td><div class="hb"><i class="" style="width:150px"></i>94%</div></td></tr><tr><td>Hematology & Medical Oncology</td><td>29</td><td><div class="hb"><i class="" style="width:138px"></i>86%</div></td></tr><tr><td>Infectious Diseases</td><td>21</td><td><div class="hb"><i class="" style="width:144px"></i>90%</div></td></tr><tr><td>Pulmonary, Allergy, Sleep & Critical Care</td><td>26</td><td><div class="hb"><i class="lo" style="width:117px"></i>73%</div></td></tr><tr><td>Gastroenterology</td><td>18</td><td><div class="hb"><i class="" style="width:142px"></i>89%</div></td></tr><tr><td>Nephrology</td><td>14</td><td><div class="hb"><i class="lo" style="width:126px"></i>79%</div></td></tr>
+  </tbody></table></div>
+  <p class="note"><b>So what:</b> share with Faculty Development and section chiefs each fall, so new faculty are matched before their first annual review.</p>
+ </div>
+ <div class="card mt">
+  <h3>One calendar with Faculty Development</h3>
+  <p class="sub">Promotion support timed to the dossier calendar, so faculty hear the same message at the right moment.</p>
+  <div class="scroll"><table><thead><tr><th>When</th><th>Faculty Affairs</th><th>Faculty Development</th><th>Together</th></tr></thead><tbody>
+   <tr><td><b>July–August</b></td><td>List faculty eligible next cycle</td><td>Promotion information session</td><td>Invite eligible faculty personally</td></tr>
+   <tr><td><b>September–October</b></td><td>CV check and letter-request start</td><td>CV clinics and mentor check-ins</td><td>Shared list of who needs help</td></tr>
+   <tr><td><b>January–March</b></td><td>Annual review scheduling</td><td>Career conversations at review</td><td>Flag faculty past typical time at rank</td></tr>
+   <tr><td><b>Spring</b></td><td>Promotion results and new appointments</td><td>Leadership program cohorts and seminars</td><td>Welcome and refer new faculty</td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="card mt">
+  <h3>Equity check, in groups only</h3>
+  <p class="sub">Median years at rank before promotion to associate professor, sample. Groups under 10 are not shown. Never used for an individual decision.</p>
+  <div class="scroll"><table><thead><tr><th>Group</th><th>Faculty</th><th>Median years at rank</th><th>Promoted in 8 years</th></tr></thead><tbody>
+   <tr><td>All assistant professors</td><td>227</td><td>6.4</td><td>58%</td></tr><tr><td>Women</td><td>121</td><td>6.8</td><td>55%</td></tr><tr><td>Men</td><td>106</td><td>6.0</td><td>61%</td></tr><tr><td>Clinical (modified) titles</td><td>142</td><td>6.9</td><td>52%</td></tr><tr><td>Unmodified titles</td><td>85</td><td>5.7</td><td>67%</td></tr>
+  </tbody></table></div>
+  <p class="note"><b>So what:</b> gaps start a conversation with Faculty Development about support, not a judgment about anyone. Sample data.</p>
  </div>
 </section>
 <section class="panel" id="review" role="tabpanel" aria-labelledby="t-review">
@@ -1351,9 +1416,29 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <p class="note" id="workload-sowhat"></p>
   <div class="modelcard"><b>Model card.</b> Seasonal baseline from the same month last year, plus trend. The 80% range comes from 12 months of past forecast errors. Capacity of 12 a month is a planning assumption to confirm with the team.</div>
  </div>
+ <div class="card mt" id="team-raci">
+  <h3>Working with the Chair’s Office team</h3>
+  <p class="sub">A proposed split of shared work between the Faculty Affairs Manager, the Executive Assistant and the Office Manager, to agree together in my first month.</p>
+  <div class="scroll"><table><thead><tr><th>Shared work</th><th>Faculty Affairs Manager</th><th>Executive Assistant</th><th>Office Manager</th></tr></thead><tbody>
+   <tr><td>Candidate visit itinerary and search meetings</td><td><span class="raci L">Lead</span></td><td><span class="raci S">Support</span></td><td><span class="raci S">Support</span></td></tr><tr><td>Chair’s time for candidates and faculty matters</td><td><span class="raci S">Support</span></td><td><span class="raci L">Lead</span></td><td><span class="raci I">Informed</span></td></tr><tr><td>Rooms, video links, travel and meals for visits</td><td><span class="raci S">Support</span></td><td><span class="raci S">Support</span></td><td><span class="raci L">Lead</span></td></tr><tr><td>Visit reimbursements</td><td><span class="raci S">Support</span></td><td><span class="raci I">Informed</span></td><td><span class="raci L">Lead</span></td></tr><tr><td>New faculty arrival: office, keys, equipment</td><td><span class="raci S">Support</span></td><td><span class="raci I">Informed</span></td><td><span class="raci L">Lead</span></td></tr><tr><td>Onboarding checklist and 90-day check-in</td><td><span class="raci L">Lead</span></td><td><span class="raci I">Informed</span></td><td><span class="raci S">Support</span></td></tr><tr><td>A&P Committee meetings and packets</td><td><span class="raci L">Lead</span></td><td><span class="raci S">Support</span></td><td><span class="raci I">Informed</span></td></tr><tr><td>Faculty meetings, awards and events</td><td><span class="raci S">Support</span></td><td><span class="raci L">Lead</span></td><td><span class="raci S">Support</span></td></tr><tr><td>Coverage when one of us is out</td><td><span class="raci S">Support</span></td><td><span class="raci S">Support</span></td><td><span class="raci S">Support</span></td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="g2 mt">
+  <div class="card">
+   <h3>Team rhythm</h3>
+   <p class="sub">Light, so it helps on busy weeks.</p>
+   <ul class="mini"><li>Monday: 15-minute huddle on visits, arrivals, meetings and deadlines.</li><li>One shared calendar for candidate visits, new faculty arrivals and committee meetings.</li><li>Friday: a short note on what is coming next week.</li><li>Before time off: a handover note in the shared folder.</li></ul>
+  </div>
+  <div class="card">
+   <h3>Questions I would ask the team first</h3>
+   <p class="sub">Their answers shape the split above.</p>
+   <ul class="mini"><li>What takes the most time in a busy week?</li><li>Where do hand-offs between us get stuck?</li><li>What would make your days easier?</li><li>How do you like to communicate day to day?</li></ul>
+  </div>
+ </div>
+
 </section>
 <section class="panel" id="track" role="tabpanel" aria-labelledby="t-track">
- <div class="ph"><div><p class="eyebrow">Manager view · 7</p><h2>Status trackers: promotion and tenure, outside activities, faculty searches, onboarding, publications</h2></div><p>One faculty record behind every tracker. Import and export the Excel workbook, and turn faculty checklist PDFs into data without retyping.</p></div>
+ <div class="ph"><div><p class="eyebrow">Manager view · 7</p><h2>Status trackers: appointments and promotions, reappointments, leaves, reviews, searches, onboarding, late career and separations</h2></div><p>One faculty record behind every tracker. Import and export the Excel workbook, and turn faculty checklist PDFs into data without retyping.</p></div>
  <div class="card trkcard"><iframe class="trk" id="trk-mgr" data-view="mgr" src="tracker.html?view=mgr&amp;tabs=0" title="Status trackers, manager view"></iframe></div>
  <p class="note">Sample workbook with 500 faculty: <a href="DOM_Faculty_Affairs_Tracker_Sample.xlsx" download>DOM_Faculty_Affairs_Tracker_Sample.xlsx</a> · <a href="tracker.html" target="_blank" rel="noopener">Open the trackers on their own page</a></p>
 </section>
@@ -1532,7 +1617,7 @@ const ONB = [
 const PATHS = {
  cv:{n:'CV and promotion advice', c:'var(--slate)', steps:[['CV received','Faculty',0],['Format and content check','FA Manager',3],['Written feedback','FA Manager',2],['Follow-up if needed','Faculty',2]]},
  leave:{n:'Leave of absence', c:'var(--accent)', steps:[['Request','Faculty',0],['Section chief review','Section chief',5],['Chair approval','Chair',5],['Coverage plan','Section',7],['HR and benefits handoff','HR',4]]},
- emer:{n:'Emeritus request', c:'var(--gold)', steps:[['Faculty request','Faculty',0],['Chair letter of support','Chair',14],['Dean approval','Dean',21],['Notice and records update','FA Manager',10]]},
+ emer:{n:'Emeritus request', c:'var(--gold)', steps:[['Faculty request','Faculty',0],['Chair letter of support','Chair',14],['Department faculty vote','Department',14],['Dean grants emeritus','Dean',21],['Provost form filed and records updated','FA Manager',10]]},
  outside:{n:'Outside activity review', c:'#7c5a9e', steps:[['Disclosure filed','Faculty',0],['Conflict screen','FA Manager',7],['Chair review','Chair',10],['Management plan if needed','Chair',13]]},
  data:{n:'Faculty data correction', c:'#5f8a6e', steps:[['Request','Faculty or section',0],['Verify against source','FA Manager',4],['Correct and confirm','FA Manager',3],['Note in the change log','FA Manager',3]]},
  other:{n:'Title change or retirement', c:'#8aa3b0', steps:[['Request','Faculty',0],['Chair discussion','Chair',10],['Paperwork and approvals','FA Manager',20],['Records update','FA Manager',5]]}
@@ -2107,7 +2192,7 @@ function arc(a0, a1, r1, r2) { const [x0, y0] = P2(a0, r2), [x1, y1] = P2(a1, r2
 })();
 
 /* Lifecycle */
-const LIFE = [['Recruit','FA Manager with search chairs','Search path, outreach, visits','hire#gantt,funnels','Recruit & hire'],['Offer and onboard','Chair signs, FA Manager checks','Offer check, day-one setup','hire#offer,onbest','Recruit & hire'],['Annual review','Section chief','Prior calendar year, Jan–Mar','review#annual,compliance','Annual review & compliance'],['Develop','FDD programs, FA Manager refers','BU programs, CV clinic','develop#programs,cvrules','Develop & recognize'],['Appoint and promote','Department A&P, school FAP','ADAPT, nine cycles a year','promote#board','Appoint & promote'],['Recognize','Chair, award committees','Nominations pipeline','develop#awards','Develop & recognize'],['Leaves and support','Chair, HR, FA Manager','Request paths and targets','review#aging,paths','Annual review & compliance'],['Retire or emeritus','Chair letter, Dean approves emeritus','Transition and records','review#paths','Annual review & compliance']];
+const LIFE = [['Recruit','FA Manager with search chairs','Search path, outreach, visits','hire#gantt,funnels','Recruit & hire'],['Offer and onboard','Chair signs, FA Manager checks','Offer check, day-one setup','hire#offer,onbest','Recruit & hire'],['Annual review','Section chief','Prior calendar year, Jan–Mar','review#annual,compliance','Annual review & compliance'],['Develop','FDD programs, FA Manager refers','BU programs, CV clinic','develop#programs,cvrules','Develop & recognize'],['Appoint and promote','Department A&P, school FAP','ADAPT, nine cycles a year','promote#board','Appoint & promote'],['Recognize','Chair, award committees','Nominations pipeline','develop#awards','Develop & recognize'],['Leaves and support','Chair, HR, FA Manager','Request paths and targets','review#aging,paths','Annual review & compliance'],['Retire or emeritus','Career conversation, department vote, Dean grants emeritus','Transition, offboarding and records','review#paths','Annual review & compliance']];
 $('#life').innerHTML = LIFE.map((s, i) => `<button class="lstep" data-go="${s[3]}" data-title="${esc(s[0])}" data-group="${esc(s[4])}"><b>${i + 1}</b><strong>${s[0]}</strong><span>${s[1]}</span><small>${s[2]}</small></button>`).join('');
 
 /* Department profile */
@@ -2401,12 +2486,12 @@ const RACI = [
   sla:['Annual review window', null], esc:'Section chief, then the Chair', wait:'A review without a meeting leaves no record of promotion progress.',
   bring:'A completion list by section, so the chiefs see who is left.', go:['review', 0], src:['review', 'evalp'], live:() => `${COMP[0][2]} meetings not yet booked`},
  {id:'DR2', g:2, n:'Decide a sabbatical or leave of absence', m:'R C - I R A C R', p:'doc',
-  rule:'For a sabbatical, the faculty member applies to the Chair, who reviews the merits, consults the department and forwards the application with a recommendation to the Dean. The Dean decides. Personal and family leave is filed on the Provost’s form and processed by the University’s Leave Administrator.',
+  rule:'For a sabbatical, the faculty member applies to the Chair, who reviews the merits, consults the department and forwards the application with a recommendation to the Dean. The Dean decides. For BU-payroll faculty, personal and family leave starts with the Faculty Notice of Request for Non-Academic Leave of Absence, given to the Chair, then goes to the University’s Leave Administrator, with 30 days’ notice when the leave can be foreseen. Faculty employed through BUMG follow BUMG policy. Whether sabbatical applies to medical-campus faculty is to be confirmed with CAMed Faculty Affairs.',
   d:{0:'Reviews the request and recommends to the Dean', 1:'Confirms who covers clinical, teaching and section duties', 4:'Tracks the request and the coverage plan', 5:'The Dean approves or denies a sabbatical', 6:'Processes personal and family leave and benefits', 7:'Applies, with a plan for coverage and the purpose of the leave'},
   sla:['Leave request path', 21], esc:'Chair, then the Dean', wait:'Coverage is arranged after the leave has started.',
   bring:'A coverage plan template and a view of who else is away in the same weeks.', go:['review', 1], src:['sabb', 'leave'], live:() => `${pl(nReq('leave'), 'leave request')} open`},
  {id:'DR3', g:2, n:'Recognize emeritus status or retirement', m:'R C - I R A C R', p:'doc',
-  rule:'The faculty member requests emeritus status and the department approves. The Dean approves Faculty Emeritus appointments and extensions of service, and sends copies of completed paperwork to the Provost’s office. Emeritus faculty may not chair a department or sit on policy-making committees.',
+  rule:'The faculty member requests emeritus status, and the department faculty votes. The Dean grants it, and the Emeritus Appointment/Extension of Service Form and completed paperwork go to the Provost’s office. Emeritus faculty may not chair a department or sit on policy-making committees.',
   d:{0:'Writes the letter of support', 4:'Prepares the paperwork and updates the records after approval', 5:'The Dean approves the appointment', 7:'Requests emeritus status', 1:'Told, for section coverage', 6:'Updates employment and benefits records'},
   sla:['Emeritus request path', 45], esc:'Chair, then the Dean', wait:'Records and directories show the wrong status.',
   bring:'The paperwork filled in from the record, with the date of service checked.', go:['review', 1], src:['emer', 'retire'], live:() => `${pl(nReq('emer'), 'emeritus request')} open`},
@@ -3125,13 +3210,13 @@ const SUBS = {
  report:[['Summary',['rp-sum']],['Recruit & hire',['rp-hire']],['Appoint & promote',['rp-prom']],['Develop & recognize',['rp-dev']],['Review & compliance',['rp-rev']],['Faculty data',['rp-data']],['Chair’s Office ops',['rp-ops']],['Risks and decisions',['rp-risk']],['Reporting cadence',['rp-cad']],['Playbook',['rp-play']],['Method and sources',['rp-meth']]],
  overview:[['At a glance',['quad','actions']],['Scorecard',['scorecard']],['Year wheel',['wheel']],['Faculty lifecycle',['life']],['Department profile',['facts']],['Duties in the posting',['dutymap']],['BU and peers',['peers']],['Reporting cadence',['rpt-cat']]],
  hire:[['Searches',['gantt','funnels']],['Process and change',['rproc']],['Outreach and meetings',['sources']],['Visits and letters',['itin']],['Offers',['offer']],['Onboarding',['onb-h','onbest']]],
- promote:[['Dossier board',['board']],['Ladder and non-ladder',['lanes','rankladder','wfl','register']],['Escalation and judgment',['ladder','drafts']],['Readiness checks',['checks']],['Deadline forecast',['probs']],['Letter forecast',['letters']],['FAP calendar',['cycles','workback']]],
- develop:[['Program referrals',['programs']],['CV check and awards',['cvrules']],['Training',['training']]],
+ promote:[['Dossier board',['board']],['Ladder and non-ladder',['lanes','rankladder','wfl','register']],['Escalation and judgment',['ladder','drafts']],['Readiness checks',['checks']],['Deadline forecast',['probs']],['Letter forecast',['letters']],['FAP calendar',['cycles','workback']],['A&P Committee support',['apc']]],
+ develop:[['Program referrals',['programs']],['CV check and awards',['cvrules']],['Training',['training']],['Mentoring and partnership',['mentor-cov']]],
  review:[['Annual review and compliance',['annual']],['Faculty requests',['aging','paths']],['Confidential records',['acc-h']]],
  data:[['Faculty profile',['ranks','pubs']],['Faculty records',['records']],['Activity and data quality',['activity']],['Retention',['retention']],['AAMC benchmark',['aamc']]],
- track:[['How the data connects',['trk:connect']],['Faculty list',['trk:faculty']],['Promotion and tenure',['trk:promotions']],['Outside activities',['trk:outside']],['Faculty searches',['trk:searches']],['Onboarding',['trk:onboarding']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']],['Year calendar',['trk:year']],['Reports and roadmap',['trk:reports']]],
+ track:[['How the data connects',['trk:connect']],['Faculty list',['trk:faculty']],['Appointments and promotions (FAP)',['trk:promotions']],['Reappointments',['trk:reappt']],['Leaves and requests',['trk:leaves']],['Annual reviews',['trk:reviews']],['Outside activities',['trk:outside']],['Faculty searches',['trk:searches']],['Onboarding',['trk:onboarding']],['Late career and retirement',['trk:late']],['Separations and offboarding',['trk:offboard']],['Retention and exits',['trk:retention']],['Workforce and succession',['trk:workforce']],['Checklist submissions',['trk:submissions']],['Excel in and out',['trk:data']],['Procedures',['trk:guide']],['Year calendar',['trk:year']],['Reports and roadmap',['trk:reports']]],
  fview:[['Faculty profile',['trk:profile']],['Find faculty',['trk:roster']],['What they see',['fv-band']],['Their record',['trk:myrec']],['Their checklists',['trk:mycheck']],['Their help page',['trk:myhelp']],['How they submit',['trk:myhow']]],
- ops:[['Coverage',['cov-h']],['Absences',['absence']],['Projects and portfolio',['portfolio','proj-road','intake']],['Committees',['committees']],['Workload forecast',['workload']]]
+ ops:[['Coverage',['cov-h']],['Absences',['absence']],['Projects and portfolio',['portfolio','proj-road','intake']],['Committees',['committees']],['Workload forecast',['workload']],['Working with the team',['team-raci']]]
 };
 $$('.grp').forEach(h => h.remove());
 Object.entries(SUBS).forEach(([pid, subs]) => {
