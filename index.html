@@ -601,8 +601,8 @@ table.rx{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 @media print{.subbar,.index-btn{display:none}}
 
 .sbw{display:flex;align-items:center;gap:10px}#subbar{flex:1;min-width:0}
-.sbw .index-btn{margin-left:0;flex-shrink:0}
-@media(max-width:700px){.sbw .index-btn{padding:5px 8px;font-size:12.5px}}
+.mains .index-btn{margin-left:auto;flex-shrink:0;align-self:center}
+@media(max-width:700px){.mains .index-btn{padding:5px 9px;font-size:15px}.mains .index-btn .ixl{display:none}.mains .mtab{padding:9px 6px 8px;font-size:13px;white-space:nowrap}.mains{gap:2px!important}}@media(max-width:375px){.mains .mtab{padding:9px 4px 8px;font-size:12px}}
 
 
 /* ---- v12 two main tabs ---- */
@@ -821,12 +821,12 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <p class="eyebrow">Work sample · Faculty Affairs Manager, Department of Medicine</p>
   <h1>Faculty Affairs Operations Tracker</h1>
   <p class="for">One view of every dossier, search, offer and faculty request, in three views: the Executive view for the Chair, the Manager view for the Faculty Affairs office, and the Faculty profile: one page per faculty member for the Chair, the Associate Administrative Director and Faculty Affairs.</p>
-  <span class="asof">Synthetic data · as of November 20, 2026</span>
+  <span class="asof">Synthetic data · as of December 10, 2026</span>
  </div>
  <div class="who"><strong>Narissara Khomkhai</strong><a href="mailto:sawatdee@me.com">sawatdee@me.com</a><br>617-852-9805</div>
 </div></header>
 
-<nav class="tabs" aria-label="Tracker sections"><div class="wrap mains" role="tablist" aria-label="Main views"><button class="mtab" role="tab" id="m-exec" data-main="exec" aria-controls="exec" aria-selected="true">Executive view</button><button class="mtab" role="tab" id="m-full" data-main="full" aria-selected="false" tabindex="-1">Manager view</button><button class="mtab" role="tab" id="m-fac" data-main="fac" aria-controls="fview" aria-selected="false" tabindex="-1">Faculty profile</button></div><div class="areas" id="areas" hidden><div class="wrap" role="tablist" aria-label="Areas in the full report">
+<nav class="tabs" aria-label="Tracker sections"><div class="wrap mains" role="tablist" aria-label="Main views"><button class="mtab" role="tab" id="m-exec" data-main="exec" aria-controls="exec" aria-selected="true">Executive view</button><button class="mtab" role="tab" id="m-full" data-main="full" aria-selected="false" tabindex="-1">Manager view</button><button class="mtab" role="tab" id="m-fac" data-main="fac" aria-controls="fview" aria-selected="false" tabindex="-1">Faculty profile</button><button class="index-btn" id="index-btn" aria-haspopup="dialog" aria-label="Full index">☰<span class="ixl"> Full index</span></button></div><div class="areas" id="areas" hidden><div class="wrap" role="tablist" aria-label="Areas in the full report">
  <button class="tab" role="tab" id="t-overview" aria-controls="overview" aria-selected="false" tabindex="-1">Overview</button>
  <button class="tab" role="tab" id="t-hire" aria-controls="hire" aria-selected="false" tabindex="-1"><b class="gn">1</b>Recruit &amp; hire<small id="n-searches"></small></button>
  <button class="tab" role="tab" id="t-promote" aria-controls="promote" aria-selected="false" tabindex="-1"><b class="gn">2</b>Appoint &amp; promote<small id="n-dossiers"></small></button>
@@ -835,7 +835,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
  <button class="tab" role="tab" id="t-data" aria-controls="data" aria-selected="false" tabindex="-1"><b class="gn">5</b>Faculty data</button>
  <button class="tab" role="tab" id="t-ops" aria-controls="ops" aria-selected="false" tabindex="-1"><b class="gn">6</b>Chair’s Office ops</button>
  <button class="tab" role="tab" id="t-track" aria-controls="track" aria-selected="false" tabindex="-1"><b class="gn">7</b>Status trackers</button> <button class="tab" role="tab" id="t-report" aria-controls="report" aria-selected="false" tabindex="-1">Printable report</button>
-</div></div><div class="subbar"><div class="wrap sbw"><div id="subbar"></div><button class="index-btn" id="index-btn" aria-haspopup="dialog">☰ Full index</button></div></div></nav>
+</div></div><div class="subbar"><div class="wrap sbw"><div id="subbar"></div></div></div></nav>
 
 <main class="wrap">
 <section class="panel" id="overview" role="tabpanel" aria-labelledby="t-overview">
@@ -1010,8 +1010,8 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
  </div>
  <div class="g2 mt">
   <div class="card">
-   <h3>Candidate visit itinerary · S-01, visit 3</h3>
-   <p class="sub">Wednesday 12/2. Confirmed with the candidate, search chair and every host.</p>
+   <h3>Candidate visit itinerary · S-01, visit 4</h3>
+   <p class="sub">Friday 12/11. Confirmed with the candidate, search chair and every host.</p>
    <div class="itin" id="itin"></div>
   </div>
   <div class="card">
@@ -1513,7 +1513,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const TODAY = new Date('2026-11-20T12:00:00');
+const TODAY = new Date('2026-12-10T12:00:00');
 const DAY = 864e5;
 const d = s => new Date(s + 'T12:00:00');
 const iso = x => new Date(x).toISOString().slice(0, 10);
@@ -1534,6 +1534,7 @@ const CYCLES = [
  {n:9, pa:'2027-03-01', oth:'2027-03-08', fap:'2027-04-15', ec:'2027-04-28', dist:'2027-05-05'}
 ];
 const cyc = n => CYCLES.find(c => c.n === n);
+const c6 = CYCLES.find(c => d(c.pa).getTime() - 7 * 864e5 >= TODAY.getTime());
 
 /* Stages, owners and service targets (BU roles) */
 const STAGES = [
@@ -1558,18 +1559,18 @@ const DOCS_STD = ['FAP checklist','Log sheet with department vote','Chair’s co
 
 /* Synthetic dossiers. inStage = days in current stage. Letter fields drive the forecasts. */
 const DOS = [
- {id:'F-1789', sec:'Biomedical Genetics', act:'Promotion', rank:'Associate Professor', type:'U', cycle:4, stage:6, inStage:2, need:6, got:7, req:12, open:[], next:'Executive Committee approved 11/18. Unmodified rank, so the package goes to the BU President. Track the decision and prepare the faculty notice.'},
- {id:'F-2266', sec:'General Internal Medicine', act:'Appointment', rank:'Assistant Professor', type:'U', bumg:true, cycle:4, stage:6, inStage:2, need:1, got:1, open:[], next:'Approved. The school distributes letters on 11/23. Send to the faculty member, update the roster and set the first annual review.'},
- {id:'F-1932', sec:'Pulmonary, Allergy, Sleep & Critical Care', act:'Promotion', rank:'Clinical Professor', type:'C', cycle:5, stage:5, inStage:18, need:6, got:6, open:[], next:'On the FAP agenda for 12/3. Hold the chair’s calendar for any committee questions.'},
- {id:'F-2405', sec:'Hematology & Medical Oncology', act:'Appointment', rank:'Instructor', type:'U', cycle:5, stage:5, inStage:11, need:0, got:0, open:[], next:'On the FAP agenda for 12/3. No evaluator letters are required for Instructor.'},
- {id:'F-1877', sec:'General Internal Medicine', act:'Promotion', rank:'Clinical Associate Professor', type:'C', cycle:6, stage:3, inStage:16, need:6, got:6, open:[], next:'Department A&P vote 11/24. Chair signs the cover letter by 11/25. Upload to ADAPT by the 11/30 internal deadline, a week ahead of the school deadline.'},
- {id:'F-2302', sec:'Preventive Medicine & Epidemiology', act:'Appointment', rank:'Research Assistant Professor', type:'R', cycle:6, stage:4, inStage:3, need:3, got:3, open:[], next:'Uploaded to ADAPT 11/17. Complete. Goes to FAP on 1/14/27.'},
- {id:'F-2210', sec:'Infectious Diseases', act:'Appointment', rank:'Assistant Professor', type:'U', cycle:6, stage:2, inStage:52, need:3, got:2, req:3, out:1, asked:'2026-09-29', q:.78, med:28, open:['Personal statement not received','One evaluator letter outstanding'], next:'Request the personal statement today and remind the third evaluator. If either is missing on 12/7, move the dossier to Cycle 7 rather than submit it incomplete.'},
- {id:'F-2118', sec:'Nephrology', act:'Secondary appointment', rank:'Secondary appointment', type:'S', cycle:6, stage:3, inStage:29, need:0, got:0, open:['Secondary department vote missing from the log sheet'], next:'Ask the secondary department administrator for the vote count, then route the chair letter and log sheet for signature.'},
- {id:'F-2433', sec:'Cardiovascular Medicine', act:'Appointment', rank:'Clinical Assistant Professor', type:'C', bumg:true, cycle:7, stage:1, inStage:9, need:1, got:0, open:[], next:'CV in the school format received 11/18. Personal statement due 11/30. Chair solicits the evaluator letter by 12/4.'},
- {id:'F-2041', sec:'Cardiovascular Medicine', act:'Promotion', rank:'Associate Professor', type:'U', cycle:7, stage:2, inStage:71, need:6, got:4, req:12, out:6, asked:'2026-09-10', q:.62, med:38, cvDate:'2026-09-15', open:['BU CV dated 9/15/26 will be more than three months old at the 1/4/27 deadline','Two arm’s-length letters still needed'], next:'Send reminders to the six evaluators who have not replied. Ask the candidate for a CV dated after 10/4/26.'},
- {id:'F-1650', sec:'Endocrinology, Diabetes, Nutrition & Weight Management', act:'Promotion', rank:'Professor', type:'U', cycle:8, stage:2, inStage:48, need:6, got:5, req:12, out:5, asked:'2026-10-03', q:.62, med:38, open:['One letter is from an active collaborator and does not count toward the six'], next:'Solicit two more arm’s-length evaluators from the backup list now, to allow for slow replies.'},
- {id:'F-1590', sec:'Gastroenterology', act:'Promotion', rank:'Clinical Associate Professor', type:'C', cycle:8, stage:0, inStage:24, need:6, got:0, req:12, out:12, plan:'2026-12-07', q:.78, med:28, open:[], next:'Chair agreed at the October annual review. Request a CV in the school format and the evaluator list by 12/1, so letters go out by 12/7.'}
+ {id:'F-1789', sec:'Biomedical Genetics', act:'Promotion', rank:'Associate Professor', type:'U', cycle:4, stage:6, inStage:22, need:6, got:7, req:12, open:[], next:'Executive Committee approved 11/18. Unmodified rank, so the package is with the BU President. The faculty notice is drafted and ready to send on the decision.'},
+ {id:'F-2266', sec:'General Internal Medicine', act:'Appointment', rank:'Assistant Professor', type:'U', bumg:true, cycle:4, stage:6, inStage:22, need:1, got:1, open:[], next:'Approved. The school distributed letters on 11/23. Letter sent to the faculty member, roster updated and the first annual review set.'},
+ {id:'F-1932', sec:'Pulmonary, Allergy, Sleep & Critical Care', act:'Promotion', rank:'Clinical Professor', type:'C', cycle:5, stage:5, inStage:24, need:6, got:6, open:[], next:'FAP Committee reviewed it on 12/3. Executive Committee meets 12/16. Hold the chair’s calendar for any questions.'},
+ {id:'F-2405', sec:'Hematology & Medical Oncology', act:'Appointment', rank:'Instructor', type:'U', cycle:5, stage:5, inStage:20, need:0, got:0, open:[], next:'FAP Committee reviewed it on 12/3. Executive Committee meets 12/16. No evaluator letters are required for Instructor.'},
+ {id:'F-1877', sec:'General Internal Medicine', act:'Promotion', rank:'Clinical Associate Professor', type:'C', cycle:6, stage:4, inStage:10, need:6, got:6, open:[], next:'Department A&P vote 11/24 and Chair’s cover letter signed 11/25. Uploaded to ADAPT 11/30, a week ahead of the school deadline. Goes to FAP on 1/14/27.'},
+ {id:'F-2302', sec:'Preventive Medicine & Epidemiology', act:'Appointment', rank:'Research Assistant Professor', type:'R', cycle:6, stage:4, inStage:23, need:3, got:3, open:[], next:'Uploaded to ADAPT 11/17. Complete. Goes to FAP on 1/14/27.'},
+ {id:'F-2118', sec:'Nephrology', act:'Secondary appointment', rank:'Secondary appointment', type:'S', cycle:6, stage:4, inStage:5, need:0, got:0, open:[], next:'Secondary department vote added to the log sheet 12/3. Uploaded to ADAPT 12/5 for the 12/7 school deadline. Goes to FAP on 1/14/27.'},
+ {id:'F-2210', sec:'Infectious Diseases', act:'Appointment', rank:'Assistant Professor', type:'U', cycle:7, stage:2, inStage:72, need:3, got:2, req:3, out:1, asked:'2026-09-29', q:.78, med:28, open:['Personal statement not received','One evaluator letter outstanding'], next:'Not complete on 12/7, so it moved to Cycle 7 as agreed. Ask the section chief to call the third evaluator, and request the personal statement by 12/18.'},
+ {id:'F-2433', sec:'Cardiovascular Medicine', act:'Appointment', rank:'Clinical Assistant Professor', type:'C', bumg:true, cycle:7, stage:1, inStage:10, need:1, got:0, open:[], next:'Personal statement received 11/30. The Chair solicits the evaluator letter this week, in time for the 12/28 department deadline.'},
+ {id:'F-2041', sec:'Cardiovascular Medicine', act:'Promotion', rank:'Associate Professor', type:'U', cycle:7, stage:2, inStage:91, need:6, got:4, req:12, out:6, asked:'2026-09-10', q:.62, med:38, cvDate:'2026-09-15', open:['BU CV dated 9/15/26 will be more than three months old at the 1/4/27 deadline','Two arm’s-length letters still needed'], next:'Reminders went to the six evaluators on 12/1. Approve the backup evaluators this week and ask the candidate for a CV dated after 10/4/26.'},
+ {id:'F-1650', sec:'Endocrinology, Diabetes, Nutrition & Weight Management', act:'Promotion', rank:'Professor', type:'U', cycle:8, stage:2, inStage:68, need:6, got:5, req:12, out:5, asked:'2026-10-03', q:.62, med:38, open:['One letter is from an active collaborator and does not count toward the six'], next:'Solicit two more arm’s-length evaluators from the backup list now, to allow for slow replies.'},
+ {id:'F-1590', sec:'Gastroenterology', act:'Promotion', rank:'Clinical Associate Professor', type:'C', cycle:8, stage:0, inStage:44, need:6, got:0, req:12, out:12, plan:'2026-12-21', q:.78, med:28, open:[], next:'Chair agreed at the October annual review. The CV in the school format and the evaluator list are due 12/14, so letters go out by 12/21.'}
 ];
 const typeName = {U:'Unmodified', C:'Modified · Clinical', R:'Modified · Research', S:'Secondary'};
 const typeCls = {U:'u', C:'', R:'', S:'s'};
@@ -1584,14 +1585,14 @@ DOS.forEach(x => {
 
 /* Synthetic searches */
 const SEARCH = [
- {id:'S-01', title:'Section Chief', sub:'Leadership search', status:'Campus visits, 2 of 4 complete', color:'var(--accent)', start:'2026-09-01', end:'2027-01-15',
+ {id:'S-01', title:'Section Chief', sub:'Leadership search', status:'Campus visits, 3 of 4 complete', color:'var(--accent)', start:'2026-09-01', end:'2027-01-15',
   ms:[['2026-09-08','Committee charged'],['2026-10-13','Long list approved'],['2026-11-06','First-round interviews done'],['2026-12-11','Campus visits complete'],['2026-12-18','Committee recommendation'],['2027-01-15','Offer target']],
-  funnel:[['Applicants',46],['Long list',14],['First round',8],['Finalists',4],['Offer',0]], next:'Visit 3 on 12/2: confirm itinerary, chair dinner and the faculty feedback form. Feedback summary to the search chair within 48 hours.'},
- {id:'S-02', title:'Physician-scientist', sub:'Assistant or Associate Professor · Cardiovascular Medicine', status:'Long list review', color:'var(--slate)', start:'2026-10-15', end:'2027-02-26',
+  funnel:[['Applicants',46],['Long list',14],['First round',8],['Finalists',4],['Offer',0]], next:'Visit 4 on 12/11: confirm itinerary, chair dinner and the faculty feedback form. Feedback summary to the search chair within 48 hours.'},
+ {id:'S-02', title:'Physician-scientist', sub:'Assistant or Associate Professor · Cardiovascular Medicine', status:'Long list approved', color:'var(--slate)', start:'2026-10-15', end:'2027-02-26',
   ms:[['2026-10-15','Posted'],['2026-11-24','Long list meeting'],['2026-12-18','First-round interviews'],['2027-01-29','Campus visits'],['2027-02-26','Offer target']],
-  funnel:[['Applicants',38],['Long list',0],['First round',0],['Finalists',0],['Offer',0]], next:'Send the 38 applications to the committee with the scoring rubric by 11/23 for the 11/24 long-list meeting.'},
- {id:'S-03', title:'Clinician-educator', sub:'Clinical Assistant Professor · General Internal Medicine', status:'Offer in review', color:'var(--gold)', start:'2026-08-03', end:'2026-12-04',
-  ms:[['2026-08-03','Posted'],['2026-09-04','Long list approved'],['2026-09-25','First-round interviews'],['2026-10-23','Campus visits complete'],['2026-11-20','Offer drafted'],['2026-12-04','Offer signed target']],
+  funnel:[['Applicants',38],['Long list',12],['First round',0],['Finalists',0],['Offer',0]], next:'Invite the eight first-round candidates for 12/18 and send the committee the interview guide by 12/14.'},
+ {id:'S-03', title:'Clinician-educator', sub:'Clinical Assistant Professor · General Internal Medicine', status:'Offer in review', color:'var(--gold)', start:'2026-08-03', end:'2026-12-18',
+  ms:[['2026-08-03','Posted'],['2026-09-04','Long list approved'],['2026-09-25','First-round interviews'],['2026-10-23','Campus visits complete'],['2026-11-20','Offer drafted'],['2026-12-18','Offer signed target']],
   funnel:[['Applicants',29],['Long list',10],['First round',6],['Finalists',3],['Offer',1]], next:'Offer letter has two open findings. See Offers & onboarding. After signature, open the appointment dossier.'}
 ];
 
@@ -1624,16 +1625,16 @@ const PATHS = {
 };
 const PT = k => PATHS[k].steps.reduce((a, s) => a + s[2], 0);
 const REQ = [
- {id:'R-288', k:'outside', sec:'Endocrinology', rec:'2026-10-01', st:'With the Chair', own:'Chair'},
- {id:'R-290', k:'emer', sec:'Nephrology', rec:'2026-10-06', st:'Dean approval pending', own:'Dean'},
- {id:'R-295', k:'leave', sec:'Biomedical Genetics', rec:'2026-10-27', st:'Coverage plan', own:'Section'},
- {id:'R-297', k:'data', sec:'Pulmonary', rec:'2026-11-05', st:'Verifying against source', own:'FA Manager'},
- {id:'R-298', k:'leave', sec:'General Internal Medicine', rec:'2026-11-09', st:'Chair approval', own:'Chair'},
- {id:'R-299', k:'other', sec:'Hematology & Medical Oncology', rec:'2026-11-10', st:'Chair discussion', own:'Chair'},
- {id:'R-300', k:'data', sec:'Cardiovascular Medicine', rec:'2026-11-16', st:'Correct and confirm', own:'FA Manager'},
- {id:'R-301', k:'cv', sec:'Cardiovascular Medicine', rec:'2026-11-17', st:'Format and content check', own:'FA Manager'},
- {id:'R-302', k:'other', sec:'Preventive Medicine & Epidemiology', rec:'2026-11-18', st:'Request received', own:'Chair'},
- {id:'R-303', k:'cv', sec:'Infectious Diseases', rec:'2026-11-19', st:'CV received', own:'FA Manager'}
+ {id:'R-288', k:'outside', sec:'Endocrinology', rec:'2026-10-21', st:'With the Chair', own:'Chair'},
+ {id:'R-290', k:'emer', sec:'Nephrology', rec:'2026-10-26', st:'Dean approval pending', own:'Dean'},
+ {id:'R-295', k:'leave', sec:'Biomedical Genetics', rec:'2026-11-16', st:'Coverage plan', own:'Section'},
+ {id:'R-297', k:'data', sec:'Pulmonary', rec:'2026-11-25', st:'Verifying against source', own:'FA Manager'},
+ {id:'R-298', k:'leave', sec:'General Internal Medicine', rec:'2026-11-29', st:'Chair approval', own:'Chair'},
+ {id:'R-299', k:'other', sec:'Hematology & Medical Oncology', rec:'2026-11-30', st:'Chair discussion', own:'Chair'},
+ {id:'R-300', k:'data', sec:'Cardiovascular Medicine', rec:'2026-12-06', st:'Correct and confirm', own:'FA Manager'},
+ {id:'R-301', k:'cv', sec:'Cardiovascular Medicine', rec:'2026-12-07', st:'Format and content check', own:'FA Manager'},
+ {id:'R-302', k:'other', sec:'Preventive Medicine & Epidemiology', rec:'2026-12-08', st:'Request received', own:'Chair'},
+ {id:'R-303', k:'cv', sec:'Infectious Diseases', rec:'2026-12-09', st:'CV received', own:'FA Manager'}
 ];
 REQ.forEach(r => { r.age = -days(r.rec); r.target = PT(r.k); r.ratio = r.age / r.target; r.tier = tierOf(r.ratio); });
 
@@ -1718,7 +1719,7 @@ $('#takeaways').innerHTML = [
 
 const kpis = [
  [DOS.length, 'Dossiers in tracker', building.length + ' still being assembled', 'promote'],
- [DOS.filter(x => x.cycle === 6).length, 'Due for Cycle 6', 'School deadlines 12/7 and 12/14', 'promote'],
+ [DOS.filter(x => x.cycle === c6.n).length, 'Due for Cycle ' + c6.n, 'School deadlines ' + fmt(c6.pa) + ' and ' + fmt(c6.oth), 'promote'],
  [atRisk.length, 'At risk of missing cycle', 'Model probability under 50%', 'promote#probs', 'warn'],
  [pastTarget, 'Items past stage target', 'Dossiers and requests on the ladder', 'promote#ladder', 'warn'],
  [SEARCH.length, 'Open searches', '1 offer in review', 'hire'],
@@ -1749,13 +1750,13 @@ $('#n-dossiers').textContent = DOS.length; $('#n-searches').textContent = SEARCH
  $('#quad').innerHTML = s + '<div class="legend"><span>Dot size grows with letters still needed</span><span><i style="background:var(--red)"></i>Under 50%</span><span><i style="background:var(--amber)"></i>50–75%</span><span><i style="background:var(--green)"></i>Over 75%</span></div>';
 })();
 
-const dl = [['Cycle 4','Letters distributed','2026-11-23'],['Cycle 6','Department internal deadline','2026-11-30'],['Cycle 5','FAP Committee meets','2026-12-03'],['Cycle 6','Professor & Associate due','2026-12-07'],['Cycle 6','All other dossiers due','2026-12-14']];
+const dl = [['Cycle 6','All other dossiers due','2026-12-14'],['Cycle 5','Executive Committee','2026-12-16'],['Cycle 5','Letters distributed','2026-12-23'],['Cycle 7','Department internal deadline','2026-12-28'],['Cycle 7','Professor & Associate due','2027-01-04']];
 $('#deadlines').innerHTML = dl.map(x => `<div class="${/due|internal/.test(x[1]) && days(x[2]) <= 17 ? 'hot' : ''}"><b>${x[0]}</b><strong>${x[1]}</strong><span>${fmt(x[2])}</span><em>in ${days(x[2])} days</em></div>`).join('');
 
 const acts = [];
 building.filter(x => x.open.length || x.p < .5).sort((a, b) => a.p - b.p).forEach(x => acts.push([x.id + ' · ' + x.rank, (x.open[0] || 'Below 50% chance of making its cycle') + '.', pct(x.p) + ' on time', 'dos:' + x.id]));
 REQ.filter(r => r.tier >= 1).forEach(r => acts.push([r.id + ' · ' + PATHS[r.k].n, `${r.age} days open against a ${r.target}-day target. ${TIERS[r.tier].who} follows up.`, TIERS[r.tier].k, 'req:' + r.id]));
-acts.push(['Offer · Candidate C-3', 'Two findings to fix before the Chair signs.', 'Target 12/4', 'go:hire']);
+acts.push(['Offer · Candidate C-3', 'Two findings to fix before the Chair signs.', 'Target 12/14', 'go:hire']);
 $('#actions').innerHTML = acts.slice(0, 7).map(a => `<li><button class="linkbtn" data-open="${a[3]}">${esc(a[0])}</button><span>${esc(a[1])}</span><span class="due">${a[2]}</span></li>`).join('');
 
 /* ================= DOSSIERS ================= */
@@ -1820,10 +1821,10 @@ $('#weights').innerHTML = FEAT.map(([k, n]) => { const w = W[k], half = Math.abs
   s += `<line x1="${by}" x2="${by}" y1="${y - 13}" y2="${y + 13}" stroke="var(--red)" stroke-width="3"/>`;
   s += `<text x="${Wd - R + 8}" y="${y + 5}" font-size="15" font-weight="700" fill="${pcol(r.s.p)}">${pct(r.s.p)}</text></g>`;
  });
- s += `<text class="lbl" x="${L}" y="${H - 6}">Today 11/20</text></svg>`;
+ s += `<text class="lbl" x="${L}" y="${H - 6}">Today 12/10</text></svg>`;
  $('#letters').innerHTML = s;
  const base = LET.find(r => r.x.id === 'F-1590');
- $('#letters-sowhat').innerHTML = `Starting F-1590’s letters on 12/7 instead of 1/4 lifts its chance of having six letters in time from <b>${LATE.s.p < .01 ? 'almost none' : pct(LATE.s.p)}</b> to <b>${pct(base.s.p)}</b>. For F-2041, ${pct(LET.find(r => r.x.id === 'F-2041').s.p)} is too low to wait: add two backup arm’s-length evaluators this week.`;
+ $('#letters-sowhat').innerHTML = `Starting F-1590’s letters on 12/21 instead of 1/4 lifts its chance of having six letters in time from <b>${LATE.s.p < .01 ? 'almost none' : pct(LATE.s.p)}</b> to <b>${pct(base.s.p)}</b>. For F-2041, ${pct(LET.find(r => r.x.id === 'F-2041').s.p)} is too low to wait: add two backup arm’s-length evaluators this week.`;
 })();
 
 (function survival() {
@@ -1864,7 +1865,7 @@ const pos = s => ((d(s) - G0) / span * 100).toFixed(2) + '%';
 $('#gantt').innerHTML = `<div class="gmonths"><span></span><div>${['Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'].map(m => `<span>${m}</span>`).join('')}</div></div>` +
  SEARCH.map(s => `<div class="grow"><button class="lab" data-open="srch:${s.id}"><strong>${s.id} · ${esc(s.title)}</strong><small>${esc(s.status)}</small></button><div class="gtr"><i class="ph1" style="left:${pos(s.start)};width:calc(${pos(s.end)} - ${pos(s.start)});background:${s.color};opacity:.35"></i>${s.ms.map(m => `<i class="ms ${d(m[0]) <= TODAY ? 'done' : ''}" style="left:${pos(m[0])}" title="${esc(m[1])} · ${fmt(m[0])}"></i>`).join('')}</div></div>`).join('');
 const gl = document.createElement('div'); gl.style.cssText = 'position:absolute;inset:0;pointer-events:none'; $('#gantt').appendChild(gl);
-function placeToday() { const row = $('#gantt .gtr'); if (!row || !row.offsetWidth) return; const g = $('#gantt').getBoundingClientRect(), r = row.getBoundingClientRect(); gl.innerHTML = `<i class="today" style="left:${r.left - g.left + r.width * ((TODAY - G0) / span)}px;top:22px"><span>Today 11/20</span></i>`; }
+function placeToday() { const row = $('#gantt .gtr'); if (!row || !row.offsetWidth) return; const g = $('#gantt').getBoundingClientRect(), r = row.getBoundingClientRect(); gl.innerHTML = `<i class="today" style="left:${r.left - g.left + r.width * ((TODAY - G0) / span)}px;top:22px"><span>Today 12/10</span></i>`; }
 $('#funnels').innerHTML = SEARCH.map(s => { const top = s.funnel[0][1];
  return `<div class="card"><h3>${s.id} · ${esc(s.title)}</h3><p class="sub">${esc(s.sub)}</p><div class="funnel">${s.funnel.map(f => `<div class="frow"><span>${f[0]}</span><i style="width:${Math.max(f[1] / top * 100, f[1] ? 3 : 0)}%;background:${s.color}"></i><b>${f[1] || '–'}</b></div>`).join('')}</div><p class="note"><button class="linkbtn" data-open="srch:${s.id}">Milestones and next step</button></p></div>`; }).join('');
 
@@ -1954,14 +1955,14 @@ const SRC = [['Specialty society job boards',31],['Academic job sites',24],['Dir
 const srcTot = SRC.reduce((a, s) => a + s[1], 0), srcMax = SRC[0][1];
 $('#sources').innerHTML = SRC.map((s, i) => `<div class="gauge"><span>${s[0]}</span><div class="t"><i style="width:${s[1] / srcMax * 100}%;background:${i === 2 || i === 3 ? 'var(--accent)' : 'var(--slate)'}"></i></div><b>${s[1]}</b></div>`).join('');
 $('#sources-note').innerHTML = `<b>So what:</b> direct outreach and professional networks bring in ${Math.round((22 + 17) / srcTot * 100)}% of ${srcTot} applicants. Tracking yield by source shows where to put ad spend for the next search.`;
-const MEET = [['S-02 long-list meeting','11/24','Zoom','ok','ok','FA Manager'],['S-02 first-round scheduling','12/1','Zoom','ok','—','FA Manager'],['S-01 visit 3 debrief','12/3','Conference room','ok','ok','Search chair'],['S-01 visit 4 debrief','12/10','Hybrid','Due 12/7','ok','FA Manager'],['S-01 final recommendation','12/18','Chair’s conference room','Due 12/15','ok','FA Manager']];
+const MEET = [['S-01 visit 4 debrief','12/14','Hybrid','ok','ok','FA Manager'],['S-02 interview guide to committee','12/14','Email','ok','—','FA Manager'],['S-01 final recommendation','12/18','Chair’s conference room','Due 12/15','ok','FA Manager'],['S-02 first-round interviews','12/18','Zoom','Due 12/14','ok','FA Manager'],['S-02 first-round debrief','12/21','Zoom','Due 12/18','—','Search chair']];
 $('#meetings').innerHTML = MEET.map(m => `<tr><th scope="row">${m[0]}</th><td>${m[1]}</td><td>${m[2]}</td><td class="${m[3] === 'ok' ? 'ok' : 'no'}">${m[3] === 'ok' ? '✓' : m[3]}</td><td class="${m[4] === 'ok' ? 'ok' : ''}">${m[4] === 'ok' ? '✓' : m[4]}</td><td>${m[5]}</td></tr>`).join('');
 const ITIN = [['7:45','Breakfast with the search chair','Hotel restaurant'],['9:00','Meeting with the Department Chair','Chair’s office','key'],['10:00','Section faculty, three small groups','Rotating, 25 minutes each'],['11:30','Lunch with fellows and residents','No faculty present, so trainees speak freely'],['12:45','Tour of clinical and research space','Guided by the section administrator'],['14:00','Research presentation','Open to the department','key'],['15:30','Vice chairs and research center directors','Two 30-minute meetings'],['16:30','Search committee wrap-up','Questions from the candidate'],['18:30','Dinner with the Chair and two committee members','Reservation confirmed']];
-$('#itin').innerHTML = ITIN.map(r => `<div class="${r[3] || ''}"><b>${r[0]}</b><span>${r[1]}<small>${r[2]}</small></span></div>`).join('') + '<p class="note">Feedback form sent to every host by 6 pm. Summary to the search chair by 12/4.</p>';
+$('#itin').innerHTML = ITIN.map(r => `<div class="${r[3] || ''}"><b>${r[0]}</b><span>${r[1]}<small>${r[2]}</small></span></div>`).join('') + '<p class="note">Feedback form sent to every host by 6 pm. Summary to the search chair by 12/14.</p>';
 const LTRS = [
  ['Outreach to potential candidates','From the search chair','Dear Dr. [Name],\n\nThe Department of Medicine is searching for a Section Chief, and colleagues have suggested you as someone who could lead the section’s clinical, research and education programs. I would welcome a short conversation about the role, whether for yourself or for colleagues you would recommend.\n\nThe full position description is attached. I will follow up next week to find a time that suits you.\n\nWith best regards,\n[Search chair], on behalf of the search committee'],
  ['Invitation to a first-round interview','From the search chair','Dear Dr. [Name],\n\nThank you for your application. The committee would like to invite you to a 45-minute video interview. Please choose a time from the options in the link below by [date].\n\nYou will meet five committee members. There is nothing to prepare beyond your application. If you need any accommodation, reply to this message and we will arrange it.\n\nSincerely,\n[Search chair]'],
- ['Campus visit confirmation and itinerary','From the Faculty Affairs Manager','Dear Dr. [Name],\n\nWe look forward to welcoming you on Wednesday, December 2. Your itinerary is attached, with host names, rooms and travel details. Your hotel is booked for December 1 and 2, and a car will collect you at 7:30 am.\n\nIf anything changes, please call me directly at [number]. I will be your contact throughout the visit.\n\nBest wishes,\nNarissara Khomkhai, Faculty Affairs Manager'],
+ ['Campus visit confirmation and itinerary','From the Faculty Affairs Manager','Dear Dr. [Name],\n\nWe look forward to welcoming you on Friday, December 11. Your itinerary is attached, with host names, rooms and travel details. Your hotel is booked for December 10 and 11, and a car will collect you at 7:30 am.\n\nIf anything changes, please call me directly at [number]. I will be your contact throughout the visit.\n\nBest wishes,\nNarissara Khomkhai, Faculty Affairs Manager'],
  ['Update to applicants not advancing','From the search chair','Dear Dr. [Name],\n\nThank you for your interest in the position and for the time you put into your application. The committee received a strong pool, and after careful review we will not be moving your application forward.\n\nWe appreciate your interest in the Department of Medicine and wish you every success.\n\nSincerely,\n[Search chair]'],
  ['Request for nominations','From the Department Chair','Dear Colleague,\n\nWe are recruiting a physician-scientist in Cardiovascular Medicine at the rank of Assistant or Associate Professor. I would be grateful for the names of promising candidates you know, especially those whose path may not bring them to our usual channels.\n\nThe position description is attached. Nominations can be sent to me or to our Faculty Affairs Manager.\n\nWith thanks,\n[Department Chair]']
 ];
@@ -1971,7 +1972,7 @@ $('#letters-list').innerHTML = LTRS.map((l, i) => `<div class="letterrow"><span>
 const AMEND = [['A-14 · F-2266','Start date moved from 1/4/27 to 1/18/27','pass','Matches the amendment template. Credentialing timeline confirmed.'],['A-15 · F-2302','Effort increased from 80% to 100%','flag','Funding source for the added effort is missing. Returned to the section administrator.']];
 $('#amend').innerHTML = AMEND.map(a => `<tr><th scope="row">${a[0]}</th><td>${a[1]}<br><span class="muted" style="font-size:13px">${a[3]}</span></td><td><span class="st ${a[2]}">${a[2] === 'pass' ? 'Pass' : 'Fix'}</span></td></tr>`).join('');
 $('#onbest').innerHTML = [['60 days before','Welcome letter from the Chair. One named onboarding contact. Credentialing started.'],['30 days before','IT, EHR and badge requests. Workspace and first-month schedule set.'],['Day 1','Section welcome, the Chair’s welcome and a one-page contacts sheet.'],['Week 1','Key policies, CV in the school format, the annual review timeline.'],['Day 30','Mentor matched. First check-in.'],['Day 90','Short check-in survey, issues fixed. Promotion criteria walk-through.'],['Month 12','First annual review and a promotion-readiness conversation.']].map(w => `<div><b>${w[0]}</b>${w[1]}</div>`).join('');
-$('#training').innerHTML = [['Search committee orientation','Search committee members','At each search kickoff · 45 min','12/8 · S-02','Process, scoring rubric, confidentiality, fair evaluation'],['Dossiers and ADAPT upload','Section administrators','Before each FAP cycle · 30 min','12/1 · Cycle 7','Checklist, CV rules, upload steps'],['CV and promotion clinic','Faculty considering promotion','Quarterly · 60 min','1/13/27','School CV format, personal statement, timelines'],['New faculty orientation','New faculty','Monthly · 90 min','12/9','Policies, annual review, promotion paths, contacts'],['Offer letter template refresher','Section administrators','Each July · 30 min','7/27','Template, approvals, common errors']].map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+$('#training').innerHTML = [['Search committee orientation','Search committee members','At each search kickoff · 45 min','1/12/27 · next search','Process, scoring rubric, confidentiality, fair evaluation'],['Dossiers and ADAPT upload','Section administrators','Before each FAP cycle · 30 min','12/14 · Cycle 7','Checklist, CV rules, upload steps'],['CV and promotion clinic','Faculty considering promotion','Quarterly · 60 min','1/13/27','School CV format, personal statement, timelines'],['New faculty orientation','New faculty','Monthly · 90 min','1/13/27','Policies, annual review, promotion paths, contacts'],['Offer letter template refresher','Section administrators','Each July · 30 min','7/27','Template, approvals, common errors']].map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
 
 /* Support: sensitive matters */
 const ACC_COLS = ['Chair','Section chief','FA Manager','Section administrator','Search committee'];
@@ -1994,8 +1995,8 @@ const COV = [['Chair’s calendar and meeting prep','B P - -'],['Chair’s corre
 $('#cov-h').innerHTML = `<tr><th>Task</th>${COV_COLS.map(c => `<th>${c}</th>`).join('')}</tr>`;
 $('#cov-b').innerHTML = COV.map(r => `<tr><th scope="row">${r[0]}</th>${r[1].split(' ').map(k => `<td>${k === 'P' ? '<span class="pill-p">P</span>' : k === 'B' ? '<span class="pill-b">B</span>' : ''}</td>`).join('')}</tr>`).join('');
 (function absence() {
- const A = [['Department administrator','2026-11-25','2026-11-27','FA Manager covers dossier uploads'],['Cardiology section administrator','2026-12-14','2026-12-18','FA Manager covers onboarding for F-2433'],['Chair’s executive assistant','2026-12-21','2026-12-31','FA Manager covers calendar and signatures'],['FA Manager','2026-12-28','2027-01-01','Department administrator covers. F-2041 uploaded by 12/22, before the Cycle 7 internal deadline']];
- const s0 = d('2026-11-23').getTime(), s1 = d('2027-01-04').getTime(), P = t => ((t - s0) / (s1 - s0) * 100).toFixed(2) + '%';
+ const A = [['Department administrator','2027-01-11','2027-01-13','FA Manager covers dossier uploads'],['Cardiology section administrator','2026-12-14','2026-12-18','FA Manager covers onboarding for F-2433'],['Chair’s executive assistant','2026-12-21','2026-12-31','FA Manager covers calendar and signatures'],['FA Manager','2026-12-28','2027-01-01','Department administrator covers. F-2041 uploaded by 12/22, before the Cycle 7 internal deadline']];
+ const s0 = d('2026-12-14').getTime(), s1 = d('2027-01-25').getTime(), P = t => ((t - s0) / (s1 - s0) * 100).toFixed(2) + '%';
  const weeks = Array.from({length: 6}, (_, w) => s0 + w * 7 * DAY);
  const dl7 = P(d('2026-12-28').getTime());
  let h = `<div class="abs-row abs-head"><span></span><div class="abs-t">${weeks.map(t => `<span style="left:${P(t)}">${fmt(iso(t)).slice(0, -3)}</span>`).join('')}<span style="left:${dl7};color:var(--accent);font-weight:700;top:16px">Cycle 7 deadline</span></div></div>`;
@@ -2008,14 +2009,14 @@ const PRG = [
  {k:'C', n:'Faculty data, annual review and Chair’s Office', sub:'Roster, reviews, awards and events', c:'var(--gold)'}
 ];
 const PRJ = [
- {id:'P-01', g:'A', n:'Standard search path rollout', own:'FA Manager with search chairs', start:'2026-10-19', due:'2027-04-30', pct:25, rag:'g', why:'On plan. Search S-02 is the pilot.', ms:['2026-12-08','Committee orientation for S-02'], goal:'One search path, with shared templates, for every faculty search.', ben:'Time to fill at or under 196 days', dep:'Search chairs agree to use the template library.', risk:'Search chairs may keep their own habits. Run the pilot first and share what it saves.'},
- {id:'P-02', g:'A', n:'Offer letter checklist in the template', own:'FA Manager with the department administrator', start:'2026-10-19', due:'2027-03-31', pct:50, rag:'g', why:'On plan. The eight checks are in use on every offer.', ms:['2026-12-04','Candidate C-3 offer corrected and signed'], goal:'Move the eight-point offer check into the template, so errors are caught before the Chair signs.', ben:'Offers checked before signature stay at 100%', dep:'School template version stays current.', risk:'A template change by the school would need the checks to be reviewed again.'},
- {id:'P-03', g:'B', n:'Letter reminder cadence and backup evaluators', own:'FA Manager', start:'2026-11-02', due:'2026-12-18', pct:70, rag:'a', why:'F-2041 and F-1650 still need backup evaluators.', ms:['2026-12-04','Backup evaluators requested'], goal:'Reminders every two weeks and a backup list ready, so late letters do not hold a dossier.', ben:'Dossiers making their first target cycle at 85% or more', dep:'The Chair approves each backup evaluator.', risk:'Slow replies from evaluators outside BU, which the letter forecast shows.'},
+ {id:'P-01', g:'A', n:'Standard search path rollout', own:'FA Manager with search chairs', start:'2026-10-19', due:'2027-04-30', pct:30, rag:'g', why:'On plan. S-02 committee orientation held 12/8.', ms:['2026-12-18','First-round interviews with the shared rubric'], goal:'One search path, with shared templates, for every faculty search.', ben:'Time to fill at or under 196 days', dep:'Search chairs agree to use the template library.', risk:'Search chairs may keep their own habits. Run the pilot first and share what it saves.'},
+ {id:'P-02', g:'A', n:'Offer letter checklist in the template', own:'FA Manager with the department administrator', start:'2026-10-19', due:'2027-03-31', pct:50, rag:'g', why:'On plan. The eight checks are in use on every offer.', ms:['2026-12-14','Candidate C-3 offer corrected and signed'], goal:'Move the eight-point offer check into the template, so errors are caught before the Chair signs.', ben:'Offers checked before signature stay at 100%', dep:'School template version stays current.', risk:'A template change by the school would need the checks to be reviewed again.'},
+ {id:'P-03', g:'B', n:'Letter reminder cadence and backup evaluators', own:'FA Manager', start:'2026-11-02', due:'2026-12-18', pct:75, rag:'a', why:'F-2041 and F-1650 still need backup evaluators.', ms:['2026-12-16','Backup evaluators approved by the Chair'], goal:'Reminders every two weeks and a backup list ready, so late letters do not hold a dossier.', ben:'Dossiers making their first target cycle at 85% or more', dep:'The Chair approves each backup evaluator.', risk:'Slow replies from evaluators outside BU, which the letter forecast shows.'},
  {id:'P-04', g:'B', n:'CV and promotion clinic series', own:'FA Manager with BU Faculty Development', start:'2026-10-05', due:'2027-04-14', pct:35, rag:'g', why:'On plan. Quarterly sessions are booked.', ms:['2027-01-13','Winter clinic'], goal:'One round of CV feedback, so faculty do not rework a CV three times.', ben:'CV feedback within five days, and CVs dated within three months at upload', dep:'School CV format stays unchanged.', risk:'Low turnout. Section chiefs invite faculty named on the readiness list.'},
  {id:'P-05', g:'B', n:'ADAPT upload backup, cross-trained', own:'Department administrator and FA Manager', start:'2026-11-09', due:'2027-01-08', pct:40, rag:'a', why:'The FA Manager is away 12/28 to 1/1, so training must finish by 12/22.', ms:['2026-12-22','Backup completes a practice upload'], goal:'A trained backup for every dossier upload.', ben:'Every recurring task has a primary and a trained backup', dep:'The department administrator has time before the 12/14 deadline.', risk:'An upload falls on a day the primary is out.'},
- {id:'P-06', g:'C', n:'Annual review form refresh', own:'FA Manager with section chiefs', start:'2026-11-16', due:'2027-02-01', pct:40, rag:'g', why:'On plan. Section chiefs meet 12/2.', ms:['2026-12-02','Section chiefs meeting'], goal:'One short form that covers the prior calendar year and the readiness conversation.', ben:'Annual review meetings booked at 100% by 12/31', dep:'Section chiefs agree on the final form.', risk:'Form changes after the January window opens.'},
+ {id:'P-06', g:'C', n:'Annual review form refresh', own:'FA Manager with section chiefs', start:'2026-11-16', due:'2027-02-01', pct:55, rag:'g', why:'On plan. Section chiefs agreed the draft on 12/2.', ms:['2027-01-05','Final form shared with section chiefs'], goal:'One short form that covers the prior calendar year and the readiness conversation.', ben:'Annual review meetings booked at 100% by 12/31', dep:'Section chiefs agree on the final form.', risk:'Form changes after the January window opens.'},
  {id:'P-07', g:'C', n:'Roster clean-up before annual reviews', own:'FA Manager with section administrators', start:'2026-11-01', due:'2027-01-31', pct:25, rag:'g', why:'On plan. Section administrators have their lists.', ms:['2026-12-18','Half of the 67 missing ORCID IDs collected'], goal:'Complete, verified roster fields before reviews begin.', ben:'Roster fields verified at 98% or more', dep:'Faculty reply to ORCID requests.', risk:'Replies slow down over the holidays.'},
- {id:'P-08', g:'C', n:'Annual awards nominations', own:'FA Manager', start:'2026-11-02', due:'2027-01-15', pct:60, rag:'a', why:'Four packets are checked and wait on chair letters.', ms:['2026-12-09','FDD Committee review'], goal:'Collect, check and route every department nomination to the school.', ben:'More packets submitted than last year', dep:'Chair letters for the four checked packets.', risk:'The school deadline of 1/15/27 falls just after the holidays.'},
+ {id:'P-08', g:'C', n:'Annual awards nominations', own:'FA Manager', start:'2026-11-02', due:'2027-01-15', pct:75, rag:'a', why:'FDD Committee reviewed the packets on 12/9. Two chair letters are still due.', ms:['2027-01-08','Nominations sent to the school'], goal:'Collect, check and route every department nomination to the school.', ben:'More packets submitted than last year', dep:'Chair letters for the four checked packets.', risk:'The school deadline of 1/15/27 falls just after the holidays.'},
  {id:'P-09', g:'C', n:'Department research day', own:'FA Manager with the Chair’s executive assistant', start:'2026-10-26', due:'2027-01-29', pct:35, rag:'g', why:'On plan. Speaker is confirmed.', ms:['2026-12-15','Travel, rooms and program booked'], goal:'Speaker logistics, rooms and program ready two weeks ahead.', ben:'No open logistics items one week before', dep:'Chair’s calendar date holds.', risk:'Speaker travel changes close to the date.'}
 ];
 PRJ.forEach(p => { p.g = PRG.find(x => x.k === p.g); p.left = Math.max(0, Math.round((d(p.due) - TODAY) / DAY)); });
@@ -2038,7 +2039,7 @@ $('#pf-done').innerHTML = '<b>Delivered:</b> faculty headcount by section for th
   s += `<text x="${b + 8}" y="${y + 11}" font-size="12.5" ${p.rag === 'a' ? 'font-weight="700" style="fill:var(--amber)"' : 'style="fill:var(--muted)"'}>${p.pct}% done${p.rag === 'a' ? ' · needs attention' : ''}</text>`;
   s += '</g>'; });
  const tx = X(TODAY.getTime());
- s += `<line x1="${tx}" x2="${tx}" y1="${T - 8}" y2="${T + PRJ.length * rowH}" stroke="var(--accent)" stroke-width="2"/><text x="${tx + 5}" y="${T - 14}" font-size="12" font-weight="700" fill="var(--accent)">Today 11/20</text></svg>`;
+ s += `<line x1="${tx}" x2="${tx}" y1="${T - 8}" y2="${T + PRJ.length * rowH}" stroke="var(--accent)" stroke-width="2"/><text x="${tx + 5}" y="${T - 14}" font-size="12" font-weight="700" fill="var(--accent)">Today 12/10</text></svg>`;
  $('#proj-road').innerHTML = s;
  const thru = PRJ.filter(p => Math.min(d(p.due).getTime(), d('2027-04-01').getTime()) - Math.max(d(p.start).getTime(), d('2027-02-01').getTime()) >= 14 * DAY);
  $('#road-sowhat').innerHTML = `<b>So what:</b> ${PRJ.length - thru.length} of ${PRJ.length} projects finish by early February, before the peak. The other ${thru.length} (${thru.map(p => p.id).join(', ')}) run through it, so each keeps one milestone in February and March, set in January.`;
@@ -2094,7 +2095,7 @@ $('#compliance').innerHTML = COMP.map(c => `<div class="prog"><div class="top"><
  $('#aamc-note').innerHTML = '<b>So what:</b> clinical-title faculty sit below the AAMC median at every rank. Worth a closer look with the Chair before next year’s offers. Synthetic figures. AAMC salary data is licensed and stays within approved users.';
 })();
 
-const COMM = [['11/24','Department A&P committee','Vote on F-1877. I prepare the packet and the log sheet.'],['12/2','Section chiefs meeting','Annual review bookings and promotion readiness lists.'],['12/9','FDD Committee','Program referrals and the awards pipeline.'],['12/15','Department A&P committee','Cycle 7 dossiers. Packets out 12/10.'],['12/18','S-01 search committee','Final recommendation to the Chair.'],['1/6/27','Department faculty meeting','Promotions and new faculty announcements.'],['1/12/27','Department A&P committee','Cycle 8 dossiers. Letter forecasts reviewed first.']];
+const COMM = [['12/15','Department A&P committee','Cycle 7 dossiers. Packets go out today.'],['12/18','S-01 search committee','Final recommendation to the Chair.'],['1/6/27','Department faculty meeting','Promotions and new faculty announcements.'],['1/12/27','Department A&P committee','Cycle 8 dossiers. Letter forecasts reviewed first.'],['1/13/27','CV and promotion clinic','Winter session with Faculty Development.'],['1/20/27','Section chiefs meeting','Annual review bookings and readiness lists.']];
 $('#committees').innerHTML = '<div class="comm">' + COMM.map(c => `<div><b>${c[0]}</b><strong>${c[1]}</strong><span>${c[2]}</span></div>`).join('') + '</div>';
 
 /* ================= DIALOG ================= */
@@ -2181,7 +2182,7 @@ function arc(a0, a1, r1, r2) { const [x0, y0] = P2(a0, r2), [x1, y1] = P2(a1, r2
   else { const [cx, cy] = P2(ang(d(ev.s).getTime()), (r1 + r2) / 2); s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="var(--paper)" stroke="${R.c}" stroke-width="3" data-open="cal:${i}" tabindex="0" role="button" aria-label="${esc(ev.n)}"><title>${esc(ev.n)}</title></circle>`; } });
  const at = ang(TODAY.getTime()), [hx, hy] = P2(at, 300), [bx, by] = P2(at, 130);
  s += `<line x1="${bx}" y1="${by}" x2="${hx}" y2="${hy}" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${hx}" cy="${hy}" r="5" fill="var(--ink)"/>`;
- s += `<circle cx="320" cy="320" r="128" fill="var(--paper)"/><text x="320" y="292" font-size="13" text-anchor="middle" fill="var(--muted)" font-weight="700">ACADEMIC YEAR</text><text x="320" y="318" font-size="22" text-anchor="middle" font-weight="700">2026–27</text><text x="320" y="344" font-size="13" text-anchor="middle" fill="var(--muted)">Line marks today, 11/20</text>`;
+ s += `<circle cx="320" cy="320" r="128" fill="var(--paper)"/><text x="320" y="292" font-size="13" text-anchor="middle" fill="var(--muted)" font-weight="700">ACADEMIC YEAR</text><text x="320" y="318" font-size="22" text-anchor="middle" font-weight="700">2026–27</text><text x="320" y="344" font-size="13" text-anchor="middle" fill="var(--muted)">Line marks today, 12/10</text>`;
  RING.forEach((R, i) => s += `<rect x="252" y="${362 + i * 20}" width="12" height="12" rx="2" fill="${R.c}"/><text x="270" y="${372 + i * 20}" font-size="12">${['University, national','School FA Office','Department'][i]}</text>`);
  $('#wheel').innerHTML = s + '</svg>';
  const end = TODAY.getTime() + 90 * DAY, items = [];
@@ -2269,7 +2270,7 @@ const EXTRA = {overview:['Overview', ''], exec:['Executive view', 'E'], report:[
 const subNo = (pid, i) => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return g ? g + '.' + (i + 1) : (EXTRA[pid][1] || '') + (i + 1); };
 const grpLab = pid => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return g ? g + ' · ' + GROUPS[g - 1][1] : EXTRA[pid][0]; };
 const store = {get(k, dflt) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
-const nextFap = CYCLES.find(c => d(c.fap) >= TODAY), c6 = cyc(6);
+const nextFap = CYCLES.find(c => d(c.fap) >= TODAY);
 const fo = id => DOS.find(x => x.id === id);
 const lt = id => LET.find(r => r.x.id === id);
 const dueIn = s => { const n = days(s); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; };
@@ -2295,26 +2296,26 @@ const solved0 = wiSolve(0, CAP);
 /* Decisions */
 const peakNames = peak.map(p => p[1]).join(' and ');
 const DEC = [
- {id:'D1', t:'Approve backup evaluators for F-2041', who:'Chair', by:'2026-11-25', go:['promote', 5],
+ {id:'D1', t:'Approve backup evaluators for F-2041', who:'Chair', by:'2026-12-14', go:['promote', 5],
   why:`${pct(lt('F-2041').s.p)} chance the last ${lt('F-2041').s.m} letters arrive by ${fmt(fo('F-2041').lettersBy)}. The BU CV will also be over three months old on ${fmt(cyc(7).pa)}.`,
-  opts:[['Approve the backup list now', 'Letters can still land before the department deadline. It costs the Chair a short note to each evaluator.'], ['Wait for the reminders', 'Nothing to do today. If fewer than two letters arrive by 12/4, the dossier moves to Cycle 8.'], ['Move to Cycle 8 today', 'Protects the package. The faculty member waits a month longer.']], rec:0,
-  no:'The dossier follows the reminder path. I report again on 12/4 with the letter count.'},
- {id:'D2', t:'Name two arm’s-length evaluators for F-1650', who:'Chair', by:'2026-12-04', go:['promote', 3],
+  opts:[['Approve the backup list now', 'Letters can still land before the department deadline. It costs the Chair a short note to each evaluator.'], ['Wait for the reminders', 'Nothing to do today. If fewer than two letters arrive by 12/21, the dossier moves to Cycle 8.'], ['Move to Cycle 8 today', 'Protects the package. The faculty member waits a month longer.']], rec:0,
+  no:'The dossier follows the reminder path. I report again on 12/21 with the letter count.'},
+ {id:'D2', t:'Name two arm’s-length evaluators for F-1650', who:'Chair', by:'2026-12-16', go:['promote', 3],
   why:`One of its five letters is from an active collaborator and does not count toward the six. Two arm’s-length letters are still needed before ${fmt(fo('F-1650').lettersBy)}.`,
   opts:[['Choose two from the backup list', 'Requests go out the same day, which leaves about nine weeks for slow replies.'], ['Ask the section chief for names', 'Adds a week, and the section chief may know evaluators the list misses.']], rec:0,
   no:'Cycle 8 stays on plan, and the probability falls each week the requests wait.'},
- {id:'D3', t:'Agree the hold rule for F-2210 in advance', who:'Chair', by:'2026-12-04', go:['promote', 0],
-  why:`The personal statement and one evaluator letter are outstanding. The department deadline is ${fmt(fo('F-2210').internal)}.`,
-  opts:[['If incomplete on 12/7, move to Cycle 7', 'I act on 12/7 without another call. The faculty member hears the rule today.'], ['Decide on 12/7', 'Keeps the option to submit with a note, though the school may hold an incomplete package anyway.'], ['Ask the school for extra time', 'Only works if the Faculty Affairs Office agrees to a late package.']], rec:0,
-  no:'I follow the stage checklist and bring the question to the Chair on 12/7, the day of the deadline.'},
+ {id:'D3', t:'Set the Cycle 7 rule for F-2210', who:'Chair', by:'2026-12-17', go:['promote', 0],
+  why:`F-2210 moved to Cycle 7 on 12/7 because the personal statement and one evaluator letter were missing. The new department deadline is ${fmt(fo('F-2210').internal)}.`,
+  opts:[['Hold firm: both items by 12/18 or move to Cycle 8', 'Clear for the faculty member and the section. I act on 12/18 without another call.'], ['Name a backup evaluator now', 'Protects Cycle 7 if the third evaluator does not reply.'], ['Decide at the 12/28 deadline', 'Keeps options open, but leaves little time to fix anything.']], rec:1,
+  no:'I keep the reminders going and bring the question back on 12/21.'},
  {id:'D4', t:'Move Cycle 7 and 8 department reviews into January', who:'Chair with the A&P committee chair', by:'2026-12-15', go:['exec', 5],
   why:`The forecast tops ${CAP} a month in ${peakNames}. ${solved0 && !solved0.needsCap ? `In the capacity what-if, moving ${solved0.shift}% of those reviews earlier clears both months.` : 'The capacity what-if shows what it would take.'}`,
   opts:[['Move the reviews earlier', 'Uses the room in December and January. Packets for the 12/15 committee meeting go out 12/10.'], ['Add a trained ADAPT backup', 'Project P-05 covers this if training finishes by 12/22.'], ['Accept the peak', 'The team works over its comfortable load in two months.']], rec:0,
   no:'February and March stay over capacity, and each dossier gets less review time.'},
- {id:'D5', t:'Correct and sign the offer for Candidate C-3', who:'Chair', by:'2026-12-04', go:['hire', 4],
+ {id:'D5', t:'Correct and sign the offer for Candidate C-3', who:'Chair', by:'2026-12-14', go:['hire', 4],
   why:'Two findings: the compensation components differ from the stated total by $2,500, and a 1/4/27 start leaves less time than the credentialing checklist needs.',
   opts:[['Correct the total and keep 1/4/27', 'Fastest. Credentialing may run past the first day.'], ['Correct the total and move the start date', 'Gives credentialing room. Needs the candidate’s agreement.'], ['Sign as drafted', 'Not advised. The offer would carry a known error.']], rec:1,
-  no:'The offer cannot go out. The search target of 12/4 slips.'}
+  no:'The offer cannot go out. The search target of 12/18 slips.'}
 ];
 
 /* Readiness gates */
@@ -2866,8 +2867,8 @@ const NUMS = [
 $('#ex-nums').innerHTML = NUMS.map(n => `<button class="exn ${n[6]}" data-go="${n[4]}" data-sub="${n[5]}"><strong>${n[0]}</strong><span>${n[1]}</span><small>${esc(n[2])} ${pvs(n[3])}</small></button>`).join('');
 $('#ex-brief').innerHTML = `<p class="eyebrow">My read, week of ${fmt(iso(TODAY))}</p>
  <h3>${DOS.length - building.length} dossiers are uploaded or approved. Of the ${building.length} still being assembled, ${atRisk.length} ${atRisk.length === 1 ? 'is' : 'are'} unlikely to make ${atRisk.length === 1 ? 'its' : 'their'} cycle.</h3>
- <ul><li><b>This fortnight</b><span>The FAP Committee meets ${fmt(nextFap.fap)} on Cycle ${nextFap.n}, with ${DOS.filter(x => x.cycle === nextFap.n).length} of our dossiers. Cycle 6 is due in the department on ${fmt(addDays(c6.pa, -7))} and at the school on ${fmt(c6.pa)} and ${fmt(c6.oth)}.</span></li>
- <li><b>Where I need you</b><span>${DEC.length} decisions below, the first by ${fmt(DEC[0].by)}. The first three decide whether F-2041, F-1650 and F-2210 keep their cycles.</span></li>
+ <ul><li><b>This fortnight</b><span>The FAP Committee meets ${fmt(nextFap.fap)} on Cycle ${nextFap.n}, with ${DOS.filter(x => x.cycle === nextFap.n).length} of our dossiers. Cycle ${c6.n} is due in the department on ${fmt(addDays(c6.pa, -7))} and at the school on ${fmt(c6.pa)} and ${fmt(c6.oth)}.</span></li>
+ <li><b>Where I need you</b><span>${DEC.length} decisions below, the first by ${fmt(DEC[0].by)}. The first three decide whether F-2041 and F-1650 keep their cycles and when F-2210 goes forward.</span></li>
  <li><b>What I am watching</b><span>Letters for ${worstLet.x.id}, the three-month CV rule, the ${peakNames} workload peak and the open findings on the C-3 offer. Every figure here carries a label: ${pv('doc')} ${pv('samp')} ${pv('mod')} ${pv('asm')}</span></li></ul>`;
 
 /* Capacity what-if view */
@@ -2897,7 +2898,9 @@ wiDraw();
 /* Decision log */
 const SEEDLOG = [
  {d:'2026-11-18', t:'Executive Committee approved F-1789 for promotion to Associate Professor. Goes to the BU President.', w:'School FAP Committee', s:'Sample'},
- {d:'2026-10-28', t:'Chair agreed F-1590 is ready for promotion and set letters to go out by 12/7.', w:'Department Chair', s:'Sample'},
+ {d:'2026-12-07', t:'F-2210 moved to Cycle 7: the personal statement and one evaluator letter were not in by the deadline.', w:'Department Chair', s:'Sample'},
+ {d:'2026-12-03', t:'FAP Committee reviewed F-1932 and F-2405 (Cycle 5). Executive Committee meets 12/16.', w:'School FAP Committee', s:'Sample'},
+ {d:'2026-10-28', t:'Chair agreed F-1590 is ready for promotion and set letters to go out by 12/21.', w:'Department Chair', s:'Sample'},
  {d:'2026-11-16', t:'A letter from an active collaborator does not count toward the six for F-1650.', w:'Department Chair', s:'Sample'}
 ];
 let LOG = store.get('bu-fa-dlog', SEEDLOG);
@@ -3055,7 +3058,7 @@ const RS_AUDS = [
 ];
 const RS_CADS = ['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly'];
 const RS_SUB = {Daily:'Start of day', Weekly:'Monday triage · Friday close', Monthly:'After the monthly close', Quarterly:'Quarter-end reset', Yearly:'Fiscal year, July to June'};
-const RS_PER = {Daily:'Friday, November 20, 2026 · data as of 8:00 a.m.', Weekly:'Week of November 16 to 20, 2026 · data as of Friday 5:00 p.m.', Monthly:'November 2026 · month to date, as of 11/20/26', Quarterly:'Q2 FY27 to date · October 1 to November 20, 2026', Yearly:'FY26 · July 1, 2025 to June 30, 2026'};
+const RS_PER = {Daily:'Thursday, December 10, 2026 · data as of 8:00 a.m.', Weekly:'Week of December 7 to 11, 2026 · data as of Thursday 8:00 a.m.', Monthly:'December 2026 · month to date, as of 12/10/26', Quarterly:'Q2 FY27 to date · October 1 to December 10, 2026', Yearly:'FY26 · July 1, 2025 to June 30, 2026'};
 const RS_STL = {good:'On track', warn:'Review', bad:'Hold', doc:'Document'};
 const RS_G = '#2b6a4b', RS_A = '#a36a12', RS_R = '#9c1f2e', RS_S = '#4a6675';
 let RSA = 'chair', RSC = 'Weekly';
@@ -3107,9 +3110,9 @@ function buildReports() {
 
  R_['chiefs|Weekly'] = {t:'Weekly section chief brief', pu:'Where each dossier stands, what is open on it and what the section chief or the candidate does next.', src:'Dossier tracker, evaluator letter log, search tracker', del:'Monday by email, before the Tuesday section chiefs check-in',
   bl:`${building.length} dossiers are still being assembled and ${openF} items are open across them. ${letOut} evaluator ${letOut === 1 ? 'letter is' : 'letters are'} still out. The next FAP meeting is ${fmt(nextFap.fap)}.`,
-  k:[rsK('Dossiers in assembly', building.length, `${upD} already uploaded or approved`, 'warn'), rsK('Open items', openF, 'Across all dossiers', openF ? 'warn' : 'good'), rsK('Letters still out', letOut, 'Needed but not received', letOut ? 'warn' : 'good'), rsK('Search visit', fmt(addDays(iso(TODAY), 12)), 'S-01 visit 3, itinerary and feedback form', 'doc')],
+  k:[rsK('Dossiers in assembly', building.length, `${upD} already uploaded or approved`, 'warn'), rsK('Open items', openF, 'Across all dossiers', openF ? 'warn' : 'good'), rsK('Letters still out', letOut, 'Needed but not received', letOut ? 'warn' : 'good'), rsK('Search visit', fmt(addDays(iso(TODAY), 1)), 'S-01 visit 4, itinerary and feedback form', 'doc')],
   b:[['Open items by dossier', rsBars(DOS.filter(x => x.open.length).map(x => [x.id, x.open.length, x.open.length, RS_A]))], ['Chance letters arrive in time', rsBars(letBars)]],
-  tb:['Next step for each open dossier', ['Dossier', 'Owner', 'Status', 'Next step'], building.map(x => [`${x.id} · ${x.sec}`, rsOwner(x), rsSt(x.p), rsFirst(x.next)])], up:comm.slice(0, 3), dec:['Confirm which evaluators are available for F-2210 and F-1650.', 'Hold the 11/24 A&P vote slot for F-1877.']};
+  tb:['Next step for each open dossier', ['Dossier', 'Owner', 'Status', 'Next step'], building.map(x => [`${x.id} · ${x.sec}`, rsOwner(x), rsSt(x.p), rsFirst(x.next)])], up:comm.slice(0, 3), dec:['Confirm which evaluators are available for F-2210 and F-1650.', 'Confirm the 12/15 A&P agenda for Cycle 7.']};
 
  R_['chiefs|Monthly'] = {t:'Monthly section readiness brief', pu:'Annual review bookings, CV updates and disclosures by section, so each chief can close gaps before the window opens.', src:'Annual review form, CV log, outside activity disclosures', del:'Working day 5, followed by a note to each section chief',
   bl:`${COMP[0][2]} faculty still have no annual review meeting booked for January to March. ${ANN.filter(a => a[1] < 80).map(a => a[0]).join(' and ')} ${ANN.filter(a => a[1] < 80).length === 1 ? 'is' : 'are'} below 80%.`,
@@ -3119,12 +3122,12 @@ function buildReports() {
 
  R_['team|Daily'] = {t:'Daily Chair’s Office list', pu:'What has to happen today so no deadline, signature or visit is missed.', src:'Dossier tracker, request log, offer review log, Chair’s calendar', del:'8:00 a.m. in the team channel, one screen',
   bl:`Today is ${fmt(iso(TODAY))}. ${reqLate.length} faculty requests are past target, the C-3 offer has ${flags} open findings, and F-2210 still needs its personal statement.`,
-  k:[rsK('Requests past target', reqLate.length, `Of ${REQ.length} open`, reqLate.length ? 'warn' : 'good'), rsK('Offer findings', flags, 'C-3 draft, before the Chair signs', flags ? 'warn' : 'good'), rsK('Next A&P vote', COMM[0][0], COMM[0][2].split('.')[0], 'doc'), rsK('Chair signs by', '11/25', 'F-1877 cover letter, before the 11/30 upload', 'doc')],
+  k:[rsK('Requests past target', reqLate.length, `Of ${REQ.length} open`, reqLate.length ? 'warn' : 'good'), rsK('Offer findings', flags, 'C-3 draft, before the Chair signs', flags ? 'warn' : 'good'), rsK('Next A&P vote', COMM[0][0], COMM[0][2].split('.')[0], 'doc'), rsK('Chair decides by', '12/14', 'Backup evaluators for F-2041', 'doc')],
   b:[['Open requests, days against target', rsBars([...REQ].sort((a, b) => b.ratio - a.ratio).slice(0, 5).map(r => [r.id, r.ratio, Math.round(r.ratio * 100) + '%', r.ratio >= 1 ? RS_R : RS_G, 1]))], ['Onboarding steps done', rsBars(ONB.map(r => [r[0].split(' · ')[0], rsSteps(r), rsSteps(r) + ' of ' + ONB_STEPS.length, RS_S, ONB_STEPS.length]))]],
-  tb:['Today’s list', ['Task', 'Owner', 'Status', 'Note'], [['Request the personal statement for F-2210', 'FA Manager', 'Hold', 'Open item on the dossier'], ['Correct the C-3 compensation total and start date', 'FA Manager', 'Review', 'Before the Chair signs'], ...reqLate.slice(0, 2).map(r => [`${r.id} · ${PATHS[r.k].n}`, r.own, 'Review', `${r.sec}, ${r.st.toLowerCase()}`]), ['Hold the Chair’s calendar for the 11/24 A&P vote', 'Chair’s executive assistant', 'On track', 'Cover letter signature by 11/25']]], up:comm.slice(0, 3), dec:['None today. Anything that needs the Chair goes in Monday’s brief.']};
+  tb:['Today’s list', ['Task', 'Owner', 'Status', 'Note'], [['Request the personal statement for F-2210', 'FA Manager', 'Hold', 'Open item on the dossier'], ['Correct the C-3 compensation total and start date', 'FA Manager', 'Review', 'Before the Chair signs'], ...reqLate.slice(0, 2).map(r => [`${r.id} · ${PATHS[r.k].n}`, r.own, 'Review', `${r.sec}, ${r.st.toLowerCase()}`]), ['Send packets for the 12/15 A&P committee', 'FA Manager', 'On track', 'Cycle 7 dossiers, out today']]], up:comm.slice(0, 3), dec:['None today. Anything that needs the Chair goes in Monday’s brief.']};
 
  R_['team|Weekly'] = {t:'Weekly Chair’s Office plan', pu:'The week’s meetings, deadlines and open requests, with who does what.', src:'Chair’s calendar, school FAP calendar, request log, onboarding tracker', del:'Monday after the Chair’s brief, shared in the team folder',
-  bl:`The week ahead has ${comm.length} committee dates and the department deadline for Cycle 6 on ${fmt(addDays(c6.pa, -7))}. ${REQ.length} requests are open, ${reqLate.length} past target.`,
+  bl:`The week ahead has ${comm.length} committee dates and the department deadline for Cycle ${c6.n} on ${fmt(addDays(c6.pa, -7))}. ${REQ.length} requests are open, ${reqLate.length} past target.`,
   k:[rsK('Requests open', REQ.length, `${within}% within target`, within >= 85 ? 'good' : 'warn'), rsK('Past target', reqLate.length, 'Escalate by the ladder', reqLate.length ? 'warn' : 'good'), rsK('Onboarding steps done', `${onbDone} of ${onbAll}`, `${ONB.length} new faculty and C-3`, 'warn'), rsK('Next department deadline', fmt(addDays(c6.pa, -7)), 'Cycle 6 uploads', 'doc')],
   b:[['Request status', rsBars(Object.keys(PATHS).map(k => { const n = REQ.filter(r => r.k === k); return [PATHS[k].n, n.length, n.length, RS_S]; }).filter(r => r[1]))], ['Onboarding steps done', rsBars(ONB.map(r => [r[0].split(' · ')[0], rsSteps(r), rsSteps(r) + ' of ' + ONB_STEPS.length, RS_S, ONB_STEPS.length]))]],
   tb:['Committee and school dates', ['Date', 'Meeting', 'Owner', 'Status'], comm], up:cycUp.slice(0, 3), dec:['Agree who covers the Chair’s calendar during the A&P week.']};
@@ -3151,7 +3154,7 @@ function buildReports() {
   bl:`${SEARCH.length} searches are open. The C-3 offer has ${flags} open findings. ${onbDone} of ${onbAll} onboarding steps are done across ${ONB.length} new faculty.`,
   k:[rsK('Open searches', SEARCH.length, SEARCH.map(s => s.id).join(', '), 'doc'), rsK('Offer findings', flags, 'C-3, before signature', flags ? 'warn' : 'good'), rsK('Onboarding steps done', `${onbDone} of ${onbAll}`, 'New faculty and C-3', 'warn'), rsK('Time to fill', kp('k1')[2], 'Target ' + kp('k1')[3], 'good')],
   b:[['Offer check', rsBars([['Passed', OFFER.filter(o => o[2] === 'pass').length, OFFER.filter(o => o[2] === 'pass').length, RS_G, OFFER.length], ['Open findings', flags, flags, RS_A, OFFER.length]])], ['Onboarding steps done', rsBars(ONB.map(r => [r[0].split(' · ')[0], rsSteps(r), rsSteps(r) + ' of ' + ONB_STEPS.length, RS_S, ONB_STEPS.length]))]],
-  tb:['Searches', ['Search', 'Status', 'Applicants to finalists', 'Owner'], srch], up:[[fmt(addDays(iso(TODAY), 12)), 'S-01 campus visit 3', 'Search chair', 'Scheduled'], ['11/24', 'S-02 long-list meeting', 'FA Manager', 'Scheduled'], ['12/4', 'C-3 offer corrected and signed', 'Chair', 'Scheduled']], dec:[DEC[4].t + `, by ${fmt(DEC[4].by)}.`]};
+  tb:['Searches', ['Search', 'Status', 'Applicants to finalists', 'Owner'], srch], up:[[fmt(addDays(iso(TODAY), 1)), 'S-01 campus visit 4', 'Search chair', 'Scheduled'], ['12/14', 'C-3 offer corrected and signed', 'Chair', 'Scheduled'], ['12/18', 'S-02 first-round interviews', 'FA Manager', 'Scheduled']], dec:[DEC[4].t + `, by ${fmt(DEC[4].by)}.`]};
 
  R_['hr|Quarterly'] = {t:'Quarterly hiring and retention report', pu:'How long hiring takes, how well new faculty are set up and who is leaving, so HR and Finance can plan.', src:'Search tracker, onboarding tracker, HR roster, exit reasons', del:'First week after quarter end, to HR and Finance partners',
   bl:`Time to fill is ${kp('k1')[2]} against a target of ${kp('k1')[3]}. ${kp('k4')[2]} of new faculty were fully set up on day one against ${kp('k4')[3]}. ${left} faculty left in the year.`,
