@@ -606,7 +606,7 @@ table.rx{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 
 
 /* ---- v12 two main tabs ---- */
-.ixmain{grid-column:1/-1;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--accent);padding:4px 0;margin-top:6px}
+.ixmain{grid-column:1/-1;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--accent);padding:4px 0;margin-top:6px}.ixtop{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:16px}.ixcol{display:grid;gap:8px;align-content:start;min-width:0}.ixcol .ixmain{grid-column:auto;margin-top:0}
 .mains{gap:6px!important;padding-top:6px}
 .mtab{border:0;background:none;padding:10px 22px 9px;font-size:16px;font-weight:700;font-family:inherit;color:var(--muted);border-bottom:3px solid transparent;border-radius:4px 4px 0 0}
 .mtab:hover{color:var(--accent)}
@@ -3266,7 +3266,7 @@ function openEvidence(t) {
  openDlg(`<p class="eyebrow">${esc(grp)} · evidence</p><h3 id="dlg-title">${esc(title)}</h3><div class="evidence">${html}</div><p style="margin-top:14px"><button class="linkbtn" data-go="${tab}" data-sub="${subIdx < 0 ? 0 : subIdx}">Open this in the ${esc(grp)} tab</button></p>`, t);
 }
 dlg.addEventListener('close', () => dlg.classList.remove('wide'));
-$('#index-btn').addEventListener('click', e => { e.stopPropagation(); const mk = list => list.map(([pid, name]) => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return `<div class="ixg"><button class="ixh" data-go="${pid}" data-sub="0">${g ? '<b>' + g + '</b>' : ''}${esc(name)}</button><ol>${SUBS[pid].map((sb, k) => `<li><button data-go="${pid}" data-sub="${k}"><span>${subNo(pid, k)}</span>${esc(sb[0])}</button></li>`).join('')}</ol></div>`; }).join(''); const blocks = `<div class="ixmain">Executive view</div>` + mk([['exec','Executive view']]) + `<div class="ixmain">Manager view</div>` + mk([['overview','Overview']].concat(GROUPS, [['track','7 · Status trackers'],['report','Printable report']])) + `<div class="ixmain">Faculty profile</div>` + mk([['fview','Faculty profile']]); dlg.classList.add('wide'); openDlg(`<p class="eyebrow">Index</p><h3 id="dlg-title">Every tab and section</h3><div class="ixgrid">${blocks}</div>`, e.currentTarget); });
+$('#index-btn').addEventListener('click', e => { e.stopPropagation(); const mk = list => list.map(([pid, name]) => { const g = GROUPS.findIndex(x => x[0] === pid) + 1; return `<div class="ixg"><button class="ixh" data-go="${pid}" data-sub="0">${g ? '<b>' + g + '</b>' : ''}${esc(name)}</button><ol>${SUBS[pid].map((sb, k) => `<li><button data-go="${pid}" data-sub="${k}"><span>${subNo(pid, k)}</span>${esc(sb[0])}</button></li>`).join('')}</ol></div>`; }).join(''); const blocks = `<div class="ixtop"><div class="ixcol"><div class="ixmain">Executive view</div>${mk([['exec','Executive view']])}</div><div class="ixcol"><div class="ixmain">Faculty profile</div>${mk([['fview','Faculty profile']])}</div></div>` + `<div class="ixmain">Manager view</div>` + mk([['overview','Overview']].concat(GROUPS, [['track','7 · Status trackers'],['report','Printable report']])); dlg.classList.add('wide'); openDlg(`<p class="eyebrow">Index</p><h3 id="dlg-title">Every tab and section</h3><div class="ixgrid">${blocks}</div>`, e.currentTarget); });
 
 /* ================= TABS ================= */
 const tabs = $$('.tab');
