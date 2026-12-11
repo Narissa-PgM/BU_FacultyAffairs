@@ -290,7 +290,7 @@ function vSummary(){const act=DB.Promotions.filter(p=>p.Stage!=='Approved'),nf=n
 
 /* ----- faculty view ----- */
 let ME=store.get('domfa-me')||'F-2041';
-function meBar(){return `<div class="card" style="background:var(--pale)"><div class="toolbar" style="margin:0"><label for="meIn" class="hint" style="font-size:14px"><b style="color:var(--navy)">Viewing as</b></label><input id="meIn" list="meList" value="${esc(ME)}" aria-label="Faculty ID or name" style="min-width:260px"><datalist id="meList">${DB.Faculty.map(f=>`<option value="${f.FacultyID}">${esc(f.FirstName+' '+f.LastName)} · ${esc(f.Section)}</option>`).join('')}</datalist><button class="btn ghost" id="meGo" type="button">Show</button><span class="hint">Phase 2 preview: what this faculty member would see after signing in with their BU login.</span><button class="key" type="button" data-go="myhelp" style="margin-left:auto">Questions? Ask here</button></div></div>`}
+function meBar(){return `<div class="card" style="background:var(--pale)"><div class="toolbar" style="margin:0"><label for="meIn" class="hint" style="font-size:14px"><b style="color:var(--navy)">Viewing as</b></label><input id="meIn" list="meList" value="${esc(ME)}" aria-label="Faculty ID or name" style="min-width:260px"><datalist id="meList">${DB.Faculty.map(f=>`<option value="${f.FacultyID}">${esc(f.FirstName+' '+f.LastName)} · ${esc(f.Section)}</option>`).join('')}</datalist><button class="btn ghost" id="meGo" type="button">Show</button><span class="hint">Phase 2 preview: what this faculty member would see after signing in with their BU login.</span><button class="btn" type="button" data-fu="${esc(ME)}">✉ Send an update</button><a class="btn ghost" href="${fLink(ME)}" target="_blank" rel="noopener">Open their page ↗</a><button class="key" type="button" data-go="myhelp" style="margin-left:auto">Questions? Ask here</button></div></div>`}
 function nextSteps(f){const id=f.FacultyID,L=[],p=DB.Promotions.find(x=>x.FacultyID===id&&x.Stage!=='Approved'),e=DB.OutsideActivities.find(x=>x.FacultyID===id),o=DB.Onboarding.find(x=>x.FacultyID===id);
  if(e&&e.Status==='Not started')L.push(['bad','Submit your 2026 outside activities report (EIAR) to your dean, then tell us here','eiar']);
  if(e&&e.Status==='Follow-up needed')L.push(['warn','Your dean asked a follow-up question on your EIAR','eiar']);
@@ -307,7 +307,7 @@ function vMyRec(){const f=FI[ME];if(!f)return meBar()+card('my-who','No record f
  card('my-next',`My next steps (${ns.length})`,ns.length?'Select a step to open the right checklist, already filled in with your details.':'',ns.length?ns.map((s,i)=>`<button class="rk" data-go="mycheck" data-form="${s[2]}" type="button"><span class="no" style="background:${s[0]==='bad'?'var(--red)':s[0]==='warn'?'var(--amber)':'var(--teal)'}">${i+1}</span><span><span class="tt">${esc(s[1])}</span><br><span class="ss">Open the checklist</span></span></button>`).join(''):'<div class="msg ok">You are all caught up. Thank you.</div>')+
  (myChair(f.FacultyID).length?card('my-search','Searches I chair','Date each step on the search checklist after each committee step. Select a search for its steps.',`${myChair(f.FacultyID).map(s=>`<button class="rk" data-x="se-${s.SearchID}" type="button"><span class="no" style="background:${seFlags(s).some(x=>x[1]==='bad')?'var(--red)':'var(--teal)'}">${sDone(s)}</span><span><span class="tt">${esc(s.Position)}</span><br><span class="ss">${esc(s.SearchID)} · ${esc(seStage(s))} · ${sDone(s)} of 13 steps${seLate(s).length?' · past due: '+esc(seLate(s)[0]):''}</span></span></button>`).join('')}<div class="toolbar" style="margin-top:10px"><button class="btn" type="button" data-go="mycheck" data-form="search">Open the search checklist</button><button class="btn ghost" type="button" data-x="gd-search">How a search works</button></div>`):'')+
  card('my-help','Need help?','The people for your steps. You can also ask a question and get an answer right away.',`<div class="grid g3">${contacts(f).slice(0,3).map(c=>cCard(c,true)).join('')}</div><div class="toolbar" style="margin-top:10px"><button class="btn" type="button" data-go="myhelp">Ask a question</button><button class="btn ghost" type="button" data-go="myhelp" data-sub="mh-guides">Step-by-step guides</button></div>`)+
- card('my-packet','Where is my packet',p?`Case ${p.CaseID}: ${esc(p.Action||'Promotion')}, ${p.Action&&p.Action!=='Promotion'?esc(p.ProposedRank):esc(p.CurrentRank)+' to '+esc(p.ProposedRank)}`:'No promotion case is open for you.',p?`${packet(p)}<div class="meta"><div><span>Current stage</span>${esc(p.Stage)}, for ${days(p.StageStartDate)} days</div><div><span>Target committee meeting</span>${esc(p.TargetFAPMeeting||'Not set yet')}</div></div>${p.Stage==='Approved'?'<div class="msg ok">Approved. Congratulations.</div>':`<div class="box ${dossier(p)==='Incomplete'?'b-risk':'b-fix'}"><b>${dossier(p)==='Incomplete'?'Still needed before the meeting':'Your dossier is complete'}</b>${dossier(p)==='Incomplete'?esc(missing(p).join(', '))+'. Some items come from your section, such as the vote log and chair letter.':'Nothing more is needed from you for now.'}</div>`}`:(th?`<p class="hint" style="margin-top:0">How you compare with the sample thresholds for your rank:</p><div class="grid g2"><div class="tile"><div class="l">Years at rank</div><div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,yrs(f.RankStartDate)/th[0]*100)}%;background:var(--teal)"></i></div><div class="s">${yrs(f.RankStartDate)} of ${th[0]} years</div></div><div class="tile"><div class="l">Publications at rank</div><div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,f.PubsAtRank/th[1]*100)}%;background:var(--teal)"></i></div><div class="s">${f.PubsAtRank} of ${th[1]}</div></div></div>`:'<p class="hint">Professor is the highest rank.</p>'))+
+ card('my-packet','Where is my packet',p?`Case ${p.CaseID}: ${esc(p.Action||'Promotion')}, ${p.Action&&p.Action!=='Promotion'?esc(p.ProposedRank):esc(p.CurrentRank)+' to '+esc(p.ProposedRank)}`:'No promotion case is open for you.',p?`${packet(p)}<div class="meta"><div><span>Current stage</span>${esc(p.Stage)}, for ${days(p.StageStartDate)} days</div><div><span>Target committee meeting</span>${esc(p.TargetFAPMeeting||'Not set yet')}</div></div>${p.Stage==='Approved'?'<div class="msg ok">Approved. Congratulations.</div>':`${dossierHtml(p)}`}`:(th?`<p class="hint" style="margin-top:0">How you compare with the sample thresholds for your rank:</p><div class="grid g2"><div class="tile"><div class="l">Years at rank</div><div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,yrs(f.RankStartDate)/th[0]*100)}%;background:var(--teal)"></i></div><div class="s">${yrs(f.RankStartDate)} of ${th[0]} years</div></div><div class="tile"><div class="l">Publications at rank</div><div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,f.PubsAtRank/th[1]*100)}%;background:var(--teal)"></i></div><div class="s">${f.PubsAtRank} of ${th[1]}</div></div></div>`:'<p class="hint">Professor is the highest rank.</p>'))+
  card('my-more','My other records',null,`<div class="grid g3"><div class="tile"><div class="l">Outside activities 2026</div><div class="v" style="font-size:19px">${e?esc(e.Status):'Not required'}</div><div class="s">${e&&e.SubmittedDate?'Submitted '+e.SubmittedDate:''}${e&&e.ExternalEffortPct!==''?', effort '+e.ExternalEffortPct+'%':''}</div></div><div class="tile"><div class="l">Onboarding</div><div class="v" style="font-size:19px">${o?onbDone(o)+' of '+ONB.length+' steps':'Complete'}</div><div class="s">${o?'Started '+o.StartDate:'No open onboarding'}</div></div><div class="tile"><div class="l">Publications confirmed</div><div class="v" style="font-size:19px">${f.PubsConfirmed||'Not yet'}</div><div class="s">${f.Publications} on file</div></div></div>${o?`<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Onboarding step</th><th>Done</th></tr></thead><tbody>${ONB.map(k=>`<tr><td>${esc(k)}</td><td>${o[k]?pill(o[k],'ok'):onbLate(o).includes(k)?pill('Past due','bad'):pill('Not yet','')}</td></tr>`).join('')}</tbody></table></div>`:''}`)}
 let MYFORM='';
 function stFor(f){const id=f.FacultyID,o=DB.Onboarding.find(x=>x.FacultyID===id),e=DB.OutsideActivities.find(x=>x.FacultyID===id),p=DB.Promotions.filter(x=>x.FacultyID===id).sort((a,b)=>a.Stage==='Approved'?1:-1)[0];const onb=o?Object.fromEntries(ONB.map(k=>[k,o[k]])):null;const r={id,name:f.FirstName+' '+f.LastName,onbStart:o?o.StartDate:'',onb,eiar:e?{status:e.Status,date:e.SubmittedDate}:null,pubs:{confirmed:f.PubsConfirmed,total:f.Publications,rank:f.PubsAtRank},dossier:p?{stage:p.Stage,action:p.Action||'Promotion',target:p.TargetFAPMeeting,proposed:p.ProposedRank,cv:p.CVUpdated,st:p.PersonalStatement,ev:p.EvaluatorList}:null,searches:myChair(id).filter(x=>seStage(x)!=='Closed').sort((a,b)=>String(b.LastUpdate).localeCompare(a.LastUpdate))};return btoa(unescape(encodeURIComponent(JSON.stringify(r))))}
@@ -1133,6 +1133,102 @@ function wire(id){
   document.getElementById('saveEl').onclick=()=>{document.querySelectorAll('[data-ey]').forEach(i=>{DB.Settings.Elig[i.dataset.ey][0]=+i.value});document.querySelectorAll('[data-ep]').forEach(i=>{DB.Settings.Elig[i.dataset.ep][1]=+i.value});save();msg('Thresholds saved. The eligibility list uses them now.','ok')}}
 }
 if(typeof pdfjsLib!=='undefined')pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+/* ===== Faculty member's own page (?me=F-0000) and the staff "send an update" popup ===== */
+const FME = QS.get('me') || '';
+const fLink = id => `${location.href.split('#')[0].split('?')[0]}?me=${encodeURIComponent(id)}`;
+const fLong = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+const fShort = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
+const TODAYS = TODAY.toISOString().slice(0, 10);
+/* dossier items, who provides each, and whether it is in */
+function dossierItems(p) {
+  return [['CVUpdated', 'BU CV, updated', 'you'], ['PersonalStatement', 'Personal statement', 'you'], ['EvaluatorList', 'Evaluator list', 'you'], ['VoteLog', 'Log sheet with the department vote', 'section'], ['ChairLetter', 'Chair’s cover letter', 'chair']]
+    .map(([k, d, w]) => ({d, w, got: p[k] === 'Yes'}))
+    .concat([{d: `Evaluator letters: ${p.LettersReceived} of ${p.LettersRequired} received`, w: 'evaluators', got: +p.LettersReceived >= +p.LettersRequired}]);
+}
+const FW = {you: 'please send it', section: 'your section prepares it', chair: 'your chair writes it', evaluators: 'we follow up with evaluators'};
+function dossierHtml(p) {
+  const L = dossierItems(p), by = p.TargetFAPMeeting && p.TargetFAPMeeting >= TODAYS ? `before the committee meeting on <b>${fShort(p.TargetFAPMeeting)}</b>` : '<b>as soon as you can</b>';
+  return `<div class="fd-box"><div class="fd-h"><b>Dossier checklist</b><span>${L.filter(x => x.got).length} of ${L.length} in</span></div><ul class="fd-list">${L.map(x => `<li class="${x.got ? 'ok' : x.w === 'you' ? 'miss' : 'wait'}"><i aria-hidden="true">${x.got ? '✓' : x.w === 'you' ? '!' : '…'}</i><span><b>${esc(x.d)}</b><small>${x.got ? 'Received' : x.w === 'you' ? `<b>Missing</b> · please send it ${by}` : `Missing · ${FW[x.w]}`}</small></span></li>`).join('')}</ul>
+  <p class="fd-how">Send your items through <b>My checklists</b>, or email the Faculty Affairs Manager. Items marked … are not yours to send.</p></div>`;
+}
+/* ---- designed summary (PDF and email) ---- */
+function fSummary(f, forPdf) {
+  const F = "font-family:Cambria,Georgia,'Times New Roman',serif;", id = f.FacultyID, ns = nextSteps(f), p = DB.Promotions.filter(x => x.FacultyID === id && x.Stage !== 'Approved')[0], e = DB.OutsideActivities.find(x => x.FacultyID === id), o = DB.Onboarding.find(x => x.FacultyID === id);
+  const B = t => `<b style="color:#7a1622">${t}</b>`;
+  const steps = ns.length ? ns.map((s, i) => `<tr><td width="28" style="padding:6px 0 6px 12px;vertical-align:top"><div style="width:20px;height:20px;line-height:20px;text-align:center;border-radius:10px;color:#fff;font-size:12px;font-weight:bold;background:${s[0] === 'bad' ? '#b42318' : s[0] === 'warn' ? '#9a5b0a' : '#2f6f4f'}">${i + 1}</div></td><td style="padding:6px 12px 6px 6px;${F}font-size:15px">${esc(s[1])}</td></tr>`).join('') : `<tr><td style="padding:10px 12px;${F}font-size:15px">${B('You are all caught up.')} Thank you.</td></tr>`;
+  const pk = p ? `<tr><td style="padding:8px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #dfe1de;border-left:5px solid #7a1622;border-radius:8px"><tr><td style="padding:12px 14px;${F}"><div style="font-size:17px;font-weight:bold;color:#7a1622">${esc(p.Action || 'Promotion')}: ${esc(p.CurrentRank)} to ${esc(p.ProposedRank)}</div><div style="font-size:13px;color:#56626a">Case ${esc(p.CaseID)} · now at ${B(esc(p.Stage))}${p.TargetFAPMeeting ? ' · committee meeting ' + B(esc(fShort(p.TargetFAPMeeting))) : ''}</div>
+   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 6px"><tr>${STAGES.map((s, j) => { const i = STAGES.indexOf(p.Stage); return `<td style="padding:0 2px;vertical-align:top"><div style="height:6px;border-radius:3px;background:${j < i ? '#2f6f4f' : j === i ? '#7a1622' : '#e2e8ef'}"></div><div style="${F}font-size:10.5px;margin-top:4px;text-align:center;color:${j === i ? '#7a1622' : '#56626a'};${j === i ? 'font-weight:bold' : ''}">${esc(s)}</div></td>`; }).join('')}</tr></table>
+   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e6e8e5;border-radius:6px">${dossierItems(p).map(x => `<tr><td width="26" style="padding:5px 0 5px 10px;vertical-align:top"><div style="width:18px;height:18px;line-height:18px;text-align:center;border-radius:9px;color:#fff;font-size:12px;font-weight:bold;background:${x.got ? '#2f6f4f' : x.w === 'you' ? '#b42318' : '#8a96a3'}">${x.got ? '&#10003;' : x.w === 'you' ? '!' : '&hellip;'}</div></td><td style="padding:5px 10px 5px 6px;${F}font-size:14px">${x.got ? esc(x.d) : `<b style="color:${x.w === 'you' ? '#b42318' : '#1f2a30'}">${esc(x.d)}</b>`}<br><span style="font-size:12.5px;color:#56626a">${x.got ? 'Received' : x.w === 'you' ? '<b style="color:#b42318">Missing</b> · please send it' : 'Missing · ' + FW[x.w]}</span></td></tr>`).join('')}</table></td></tr></table></td></tr>` : '';
+  const other = `<tr><td style="padding:8px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${[['Outside activities 2026', e ? e.Status : 'Not required', e && (e.Status === 'Not started' || e.Status === 'Follow-up needed')], ['Onboarding', o ? `${onbDone(o)} of ${ONB.length} steps` : 'Complete', o && onbLate(o).length], ['Publications confirmed', f.PubsConfirmed || 'Not yet', !f.PubsConfirmed || days(f.PubsConfirmed) > 365]].map(c => `<td width="33%" style="padding:3px;vertical-align:top"><div style="background:${c[2] ? '#fde8e6' : '#f6f7f6'};border:1px solid ${c[2] ? '#f1c0ba' : '#e6e8e5'};border-radius:6px;padding:8px 10px;${F}"><div style="font-size:12px;color:#56626a">${c[0]}</div><div style="font-size:15px;font-weight:bold;color:${c[2] ? '#b42318' : '#1f2a30'}">${esc(c[1])}</div></div></td>`).join('')}</tr></table></td></tr>`;
+  const title = `Faculty Affairs status - ${f.FirstName} ${f.LastName} - ${TODAYS}`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>${forPdf ? '<style>@page{size:letter;margin:0.4in}body{background:#fff!important}</style>' : ''}</head><body style="margin:0;padding:0;background:#f3f1ef"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3f1ef"><tr><td align="center" style="padding:${forPdf ? 0 : 24}px 12px"><table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background:#fff;border:1px solid #dfe1de;border-radius:10px;${F}color:#1f2a30">
+  <tr><td style="background:#7a1622;padding:18px 24px;${F}"><div style="color:#fff;font-size:19px;font-weight:bold">Department of Medicine · Faculty Affairs</div><div style="color:#f1d5d9;font-size:13px;margin-top:2px">Status for ${esc(f.FirstName + ' ' + f.LastName)} · ${esc(fLong(TODAYS))}</div></td></tr>
+  <tr><td style="padding:18px 24px 6px;${F}font-size:15px;line-height:1.5">${esc(f.Rank)} · ${esc(f.Section)} · Faculty ID ${esc(id)}<br>You have ${B(ns.length ? ns.length + ' next step' + (ns.length > 1 ? 's' : '') : 'no open steps')}.</td></tr>
+  <tr><td style="padding:6px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #dfe1de;border-radius:8px"><tr><td colspan="2" style="padding:8px 12px;background:#f7e9eb;${F}font-size:14px;font-weight:bold;color:#7a1622">My next steps</td></tr>${steps}</table></td></tr>
+  ${pk}${other}
+  <tr><td style="padding:14px 24px 18px;border-top:1px solid #e6e8e5;${F}font-size:13px;color:#56626a">${forPdf ? '<b style="color:#b42318">Personnel record. Please do not forward.</b><br>' : ''}Questions? Contact the Faculty Affairs Manager or the Faculty Affairs Coordinator. Work sample by Narissara Khomkhai with invented data.</td></tr>
+  </table></td></tr></table></body></html>`;
+}
+function fPdf(id) {
+  const f = FI[id], w = window.open('', '_blank'); if (!f || !w) return false;
+  w.document.open(); w.document.write(fSummary(f, true)); w.document.close();
+  setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 700); return true;
+}
+/* ---- emails: plain link email, Outlook draft that keeps bold ---- */
+const fMailto = (to, subj, body) => `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+function fEml(to, subj, html) {
+  const b64 = s => btoa(unescape(encodeURIComponent(s)));
+  return new Blob([['X-Unsent: 1', `To: ${to}`, `Subject: =?UTF-8?B?${b64(subj)}?=`, 'MIME-Version: 1.0', 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(html).replace(/.{76}/g, '$&\r\n')].join('\r\n')], {type: 'message/rfc822'});
+}
+function fLinkMail(f) {
+  const link = fLink(f.FacultyID), subj = 'There is an update on your faculty record';
+  const body = `Dear Dr. ${f.LastName},\n\nThere is an update on your faculty record with Department of Medicine Faculty Affairs.\n\nPlease sign in with your BU login to see it on your Faculty Affairs page:\n${link}\n\nYour page shows your next steps, where your packet is, and any item still needed, and it answers common questions about your own record.\n\nFor your privacy, this email does not include the details.\n\nDepartment of Medicine Faculty Affairs`;
+  const F = "font-family:Cambria,Georgia,'Times New Roman',serif;";
+  const html = `<html><body style="margin:0;padding:0;background:#f3f1ef"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#fff;border:1px solid #dfe1de;${F}"><tr><td style="background:#7a1622;padding:16px 24px;color:#fff;font-size:19px;font-weight:bold;${F}">Department of Medicine · Faculty Affairs</td></tr><tr><td style="padding:22px 24px;font-size:16px;line-height:1.55;${F}">Dear Dr. ${esc(f.LastName)},<br><br>There is <b style="color:#7a1622">an update on your faculty record</b>.<br><br>Your page shows <b style="color:#7a1622">your next steps</b>, <b style="color:#7a1622">where your packet is</b> and <b style="color:#7a1622">any item still needed</b>. Sign in with your <b>BU login</b>.</td></tr><tr><td style="padding:0 24px 22px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#7a1622;border-radius:6px"><a href="${link}" style="display:inline-block;padding:11px 22px;${F}font-size:16px;font-weight:bold;color:#fff;text-decoration:none">Open my Faculty Affairs page</a></td></tr></table><div style="${F}font-size:13px;color:#56626a;margin-top:10px">For your privacy, this email does not include the details.</div></td></tr></table></td></tr></table></body></html>`;
+  return {to: f.Email, subj, body, html};
+}
+const FU_KEY = 'domfa-updates'; let FU = {}; try { FU = JSON.parse(store.get(FU_KEY) || '{}') || {}; } catch (e) { FU = {}; }
+function fUpdatePop(id) {
+  const f = FI[id]; if (!f) return; const m = fLinkMail(f), last = (FU[id] || [])[0];
+  const pdfMail = {subj: `Your Faculty Affairs status of ${TODAYS}`, body: `Dear Dr. ${f.LastName},\n\nYour Faculty Affairs status summary is attached as a PDF. It shows your next steps, where your packet is and any item still needed, as of ${fLong(TODAYS)}.\n\nYou can also see it, and ask questions about your own record, on your Faculty Affairs page:\n${fLink(id)}\n\nDepartment of Medicine Faculty Affairs`};
+  openDlg({t: `Send ${f.FirstName} ${f.LastName} an update`, s: `${f.FacultyID} · ${f.Rank} · ${f.Section}`, b: `<div class="fu">
+  <p>Email cannot run the questions page, and Outlook drops much of a pasted design. So the email stays short, and the detail lives on <b>their own Faculty Affairs page</b> or in a <b>PDF</b>.</p>
+  <div class="fu-opt rec"><div class="fu-h"><span class="fu-tag">Recommended</span><b>1 · Send a link to their own page</b></div>
+   <p>No private details in the email. After the BU login, Dr. ${esc(f.LastName)} sees <b>their next steps</b>, <b>their packet and dossier checklist</b>, and <b>answers about their own record</b>. Always current.</p>
+   <p class="fu-to">To: <b>${esc(f.FirstName + ' ' + f.LastName)}</b> &lt;${esc(f.Email)}&gt; · Subject: <b>${esc(m.subj)}</b></p>
+   <div class="toolbar"><a class="btn" href="${fMailto(m.to, m.subj, m.body)}">✉ Open in email</a><button type="button" class="btn ghost" data-fu-eml="${id}">⬇ Outlook draft, designed</button><a class="btn ghost" href="${fLink(id)}" target="_blank" rel="noopener">Preview their page ↗</a></div></div>
+  <div class="fu-opt"><div class="fu-h"><b>2 · For someone who cannot sign in: a PDF summary</b></div>
+   <p>Same content as their page, as a PDF that looks right anywhere. <b>Attach it to an encrypted email.</b> It is a snapshot of today.</p>
+   <div class="toolbar"><button type="button" class="btn" data-fu-pdf="${id}">⬇ Make the PDF</button><a class="btn ghost" href="${fMailto(f.Email, pdfMail.subj, pdfMail.body)}">✉ Email to attach it to</a></div>
+   <p class="hint">Choose <b>Save as PDF</b> in the print window. The file is named <b>Faculty Affairs status - ${esc(f.FirstName + ' ' + f.LastName)} - ${TODAYS}</b>.</p></div>
+  <div class="toolbar"><button type="button" class="btn ghost" data-fu-sent="${id}" data-k="link">Mark link email as sent</button><button type="button" class="btn ghost" data-fu-sent="${id}" data-k="pdf">Mark PDF email as sent</button><span class="hint">${last ? `Last update sent <b>${last.d}</b>: ${last.k === 'link' ? 'link to their page' : 'PDF summary'}` : 'No update sent yet.'}</span></div></div>`});
+}
+document.addEventListener('click', e => {
+  const u = e.target.closest('[data-fu]'); if (u) { fUpdatePop(u.dataset.fu || ME); return; }
+  const p = e.target.closest('[data-fu-pdf]'); if (p) { if (!fPdf(p.dataset.fuPdf)) p.textContent = 'Allow pop-ups to make the PDF'; return; }
+  const d = e.target.closest('[data-fu-eml]'); if (d) { const f = FI[d.dataset.fuEml], m = fLinkMail(f), a = document.createElement('a'); a.href = URL.createObjectURL(fEml(`${f.FirstName} ${f.LastName} <${f.Email}>`, m.subj, m.html)); a.download = `Draft - ${m.subj}.eml`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); d.textContent = 'Downloaded ✓ open it in Outlook'; return; }
+  const s = e.target.closest('[data-fu-sent]'); if (s) { const id = s.dataset.fuSent; (FU[id] = FU[id] || []).unshift({d: TODAYS, k: s.dataset.k}); store.set(FU_KEY, JSON.stringify(FU)); fUpdatePop(id); }
+});
+/* ---- the faculty member's own page ---- */
+if (FME) {
+  document.body.classList.add('fme');
+  const f0 = FI[FME]; ME = FME;
+  const bar = document.createElement('div'); bar.id = 'fme-top'; document.body.prepend(bar);
+  let signed = false; try { signed = sessionStorage.getItem('fme-in') === FME; } catch (e) {}
+  const showOrig = show;
+  show = (id, sub, inst) => { if (grpOf(id) !== 'fac') id = 'myrec'; showOrig(id, sub, inst); fTabs(); };
+  const fTabs = () => { const t = document.getElementById('fme-tabs'); if (t) t.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.go === cur)); };
+  const draw = () => {
+    if (!f0) { bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b></div><div class="fme-gate"><h1>We could not find this page</h1><p>Please use the link in your latest email from Faculty Affairs.</p></div>`; return; }
+    if (!signed) { document.body.classList.add('fme-out'); bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b><span>Your Faculty Affairs page</span></div><div class="fme-gate"><h1>Sign in to see your record</h1><p>Your page shows <b>your next steps</b>, <b>where your packet is</b>, <b>any item still needed</b>, and answers questions about <b>your own</b> record.</p><button type="button" class="btn" id="fme-in">Sign in with your BU login</button><p class="hint">Work sample: this button only shows the step. At BU it is the real BU login, and each person sees only their own record.</p></div>`;
+      bar.querySelector('#fme-in').onclick = () => { signed = true; try { sessionStorage.setItem('fme-in', FME); } catch (e) {} document.body.classList.remove('fme-out'); draw(); show('myrec', null, true); }; return; }
+    bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b><span>Your Faculty Affairs page</span><span class="fme-who">Dr. ${esc(f0.FirstName + ' ' + f0.LastName)} · ${esc(f0.Rank)}<button type="button" id="fme-out">Sign out</button></span></div>
+    <div class="fme-tabs" id="fme-tabs">${[['myrec', 'My record'], ['mycheck', 'My checklists'], ['myhelp', 'Questions and contacts']].map(t => `<button type="button" data-go="${t[0]}" class="${cur === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}<button type="button" class="fme-pdf" data-fu-pdf="${FME}">⬇ Save my summary as PDF</button></div>`;
+    bar.querySelector('#fme-out').onclick = () => { signed = false; try { sessionStorage.removeItem('fme-in'); } catch (e) {} document.body.classList.add('fme-out'); draw(); };
+  };
+  draw(); if (signed) show('myrec', null, true); else document.body.classList.add('fme-out');
+}
+
 const h=(location.hash||'').slice(1);show(RENDER[h]&&(!VIEW||grpOf(h)===VIEW)?h:(VIEW?PAGES.find(p=>p.g===VIEW).id:'overview'),null,true);
 window.__DB=()=>DB;
 })();
@@ -1172,5 +1268,36 @@ window.__DB=()=>DB;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
 })();
 </script>
+<style id="fme-css">
+.fd-box{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;margin-top:8px}
+.fd-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.fd-h b{color:var(--navy)}.fd-h span{font-size:13px;color:var(--muted)}
+.fd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fd-list li{display:flex;gap:9px;align-items:flex-start}
+.fd-list i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;color:#fff;background:var(--teal);margin-top:1px}
+.fd-list li.miss i{background:var(--red)}.fd-list li.wait i{background:#8a96a3}
+.fd-list span{display:flex;flex-direction:column}.fd-list small{font-size:12.5px;color:var(--muted)}
+.fd-list li.miss>span>b{color:var(--red)}.fd-list li.ok>span>b{font-weight:400}
+.fd-how{margin:8px 0 0;font-size:13px;color:var(--muted);background:#f6f7f6;border-radius:6px;padding:6px 9px}
+.fu{display:flex;flex-direction:column;gap:10px;font-size:15px}.fu p{margin:0}
+.fu-opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}.fu-opt.rec{border-left:5px solid var(--teal);background:#f6fbf8}
+.fu-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fu-h b{color:var(--navy);font-size:16px}
+.fu-tag{font-size:12px;font-weight:700;background:var(--teal);color:#fff;border-radius:999px;padding:2px 10px}
+.fu-to{font-size:14px;color:var(--muted)}
+body.fme header.top,body.fme nav.tabs,body.fme #vtabs,body.fme .vbar,body.fme #dd{display:none!important}
+body.fme .card:has(#meIn){display:none!important}
+body.fme-out main,body.fme-out footer{display:none!important}
+#fme-top{display:none}body.fme #fme-top{display:block}
+.fme-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--navy);color:#fff;padding:12px 20px}
+.fme-h>b{font-size:18px}.fme-h>span{color:#f1d5d9;font-size:14px}
+.fme-who{margin-left:auto;display:flex;gap:10px;align-items:center;color:#fff!important}
+.fme-who button{font:inherit;font-size:13px;background:transparent;color:#fff;border:1px solid #d9a3ab;border-radius:6px;padding:3px 10px;cursor:pointer}
+.fme-tabs{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;border-bottom:2px solid var(--line)}
+.fme-tabs button{font:inherit;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 12px;cursor:pointer;color:var(--muted)}
+.fme-tabs button.on{color:var(--navy);font-weight:700;border-bottom-color:var(--accent)}
+.fme-tabs .fme-pdf{margin-left:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;color:var(--navy);font-size:14px}
+.fme-gate{max-width:540px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}.fme-gate h1{margin:0 0 8px;color:var(--navy);font-size:24px}
+@media(max-width:600px){.fme-who{margin-left:0}.fme-tabs .fme-pdf{margin-left:0}}
+#my-packet div[style*="grid-template-columns:repeat"]>div{min-width:0}@media(max-width:600px){#my-packet div[style*="grid-template-columns:repeat"]>div>div:last-child{overflow-wrap:anywhere;hyphens:auto;font-size:10px!important}}
+</style>
 </body>
 </html>
