@@ -842,8 +842,8 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
  <div class="takeaways" id="takeaways"></div>
  <div class="kpis" id="kpis"></div>
  <div class="card" style="margin-bottom:16px">
-  <h3>Every duty in the posting, grouped the way BU organizes faculty affairs</h3>
-  <p class="sub">Six groups, from hiring to operations. Select a duty to see the evidence.</p>
+  <h3>Every duty in the posting, in the posting’s order</h3>
+  <p class="sub">Listed top to bottom as the posting lists them. The tag shows which tab holds the evidence. Select a duty to see it.</p>
   <div id="dutymap"></div>
  </div>
  <div class="g12">
@@ -1133,7 +1133,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <div class="g2 mt">
    <div class="chart" id="survival"></div>
    <div>
-    <p class="eyebrow">So what</p>
+    <p class="eyebrow">What this means</p>
     <p id="letters-sowhat" style="font-size:15px;margin-top:6px"></p>
     <div class="modelcard"><b>Model card.</b> Reply times follow a log-normal curve, fit on synthetic history. Unmodified-rank letters: 62% reply, median 38 days. Modified-rank letters: 78% reply, median 28 days. A letter not yet received has a lower chance of ever arriving, and the simulation accounts for that.</div>
    </div>
@@ -1195,7 +1195,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
    <h3>Assistant professors past typical time at rank</h3>
    <p class="sub">8+ years at rank and not yet in the pipeline, by section</p>
    <div id="ready"></div>
-   <p class="note"><b>So what:</b> share with section chiefs before annual reviews, where readiness for promotion is discussed.</p>
+   <p class="note"><b>What this means:</b> share with section chiefs before annual reviews, where readiness for promotion is discussed.</p>
   </div>
  </div>
  <div class="g2 mt">
@@ -1233,7 +1233,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <div class="scroll"><table><thead><tr><th>Section</th><th>Assistant professors</th><th>With a mentor</th></tr></thead><tbody>
    <tr><td>Cardiovascular Medicine</td><td>38</td><td><div class="hb"><i class="" style="width:147px"></i>92%</div></td></tr><tr><td>General Internal Medicine</td><td>64</td><td><div class="hb"><i class="" style="width:130px"></i>81%</div></td></tr><tr><td>Endocrinology, Diabetes, Nutrition & Weight Management</td><td>17</td><td><div class="hb"><i class="" style="width:150px"></i>94%</div></td></tr><tr><td>Hematology & Medical Oncology</td><td>29</td><td><div class="hb"><i class="" style="width:138px"></i>86%</div></td></tr><tr><td>Infectious Diseases</td><td>21</td><td><div class="hb"><i class="" style="width:144px"></i>90%</div></td></tr><tr><td>Pulmonary, Allergy, Sleep & Critical Care</td><td>26</td><td><div class="hb"><i class="lo" style="width:117px"></i>73%</div></td></tr><tr><td>Gastroenterology</td><td>18</td><td><div class="hb"><i class="" style="width:142px"></i>89%</div></td></tr><tr><td>Nephrology</td><td>14</td><td><div class="hb"><i class="lo" style="width:126px"></i>79%</div></td></tr>
   </tbody></table></div>
-  <p class="note"><b>So what:</b> share with Faculty Development and section chiefs each fall, so new faculty are matched before their first annual review.</p>
+  <p class="note"><b>What this means:</b> share with Faculty Development and section chiefs each fall, so new faculty are matched before their first annual review.</p>
  </div>
  <div class="card mt">
   <h3>One calendar with Faculty Development</h3>
@@ -1251,7 +1251,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
   <div class="scroll"><table><thead><tr><th>Group</th><th>Faculty</th><th>Median years at rank</th><th>Promoted in 8 years</th></tr></thead><tbody>
    <tr data-pin="top"><td>All assistant professors</td><td>227</td><td>6.4</td><td>58%</td></tr><tr><td>Women</td><td>121</td><td>6.8</td><td>55%</td></tr><tr><td>Men</td><td>106</td><td>6.0</td><td>61%</td></tr><tr><td>Clinical (modified) titles</td><td>142</td><td>6.9</td><td>52%</td></tr><tr><td>Unmodified titles</td><td>85</td><td>5.7</td><td>67%</td></tr>
   </tbody></table></div>
-  <p class="note"><b>So what:</b> gaps start a conversation with Faculty Development about support, not a judgment about anyone. Sample data.</p>
+  <p class="note"><b>What this means:</b> gaps start a conversation with Faculty Development about support, not a judgment about anyone. Sample data.</p>
  </div>
 </section>
 <section class="panel" id="review" role="tabpanel" aria-labelledby="t-review">
@@ -1312,7 +1312,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
    <p class="sub">Median days from chair approval to final letter</p>
    <div id="cycle"></div>
    <div class="legend"><span><i class="s1"></i>Materials</span><span><i class="s2"></i>Evaluator letters</span><span><i class="s3"></i>Department review</span><span><i class="s4"></i>ADAPT to FAP</span><span><i class="s5"></i>Executive Committee and final</span></div>
-   <p class="note"><b>So what:</b> letters take about half the time for unmodified ranks. Request 12 letters early and send reminders every two weeks.</p>
+   <p class="note"><b>What this means:</b> letters take about half the time for unmodified ranks. Request 12 letters early and send reminders every two weeks.</p>
   </div>
  </div>
  <div class="g2 mt">
@@ -1856,7 +1856,7 @@ $('#weights').innerHTML = FEAT.map(([k, n]) => { const w = W[k], half = Math.abs
  FC.forEach((v, i) => { if (v > CAP) s += `<circle cx="${X(f0 + 1 + i)}" cy="${Y(v)}" r="6" fill="var(--accent)"/><text x="${X(f0 + 1 + i)}" y="${Y(v) - 10}" font-size="12.5" font-weight="700" text-anchor="middle">${v}</text>`; });
  s += `<line x1="${X(f0)}" x2="${X(f0)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="2 3"/><text class="lbl" x="${X(f0) + 4}" y="${T + 10}">Forecast →</text></svg>`;
  $('#workload').innerHTML = s + '<div class="legend"><span><i style="background:var(--ink)"></i>Actual</span><span><i style="background:var(--slate)"></i>Forecast</span><span><i style="background:var(--slate-pale)"></i>80% range</span></div>';
- $('#workload-sowhat').innerHTML = peak.length ? `<b>So what:</b> ${peak.map(p => p[1] + ' (' + p[0] + ')').join(' and ')} exceed capacity. Move Cycle 7 and 8 department reviews earlier into January, cross-train a backup for ADAPT uploads, and avoid overlapping time off in those months.` : '';
+ $('#workload-sowhat').innerHTML = peak.length ? `<b>What this means:</b> ${peak.map(p => p[1] + ' (' + p[0] + ')').join(' and ')} exceed capacity. Move Cycle 7 and 8 department reviews earlier into January, cross-train a backup for ADAPT uploads, and avoid overlapping time off in those months.` : '';
 })();
 
 /* ================= SEARCHES ================= */
@@ -1938,7 +1938,27 @@ const DUTIES = [
  ['Track and report faculty activities and publications','Quarterly activity and publications','data#activity,pubs'],
  ['Chair’s Office support, absence coverage, special projects','Coverage matrix, absence plan, project portfolio, committees','ops#cov-h,absence,portfolio']
 ];
-$('#dutymap').innerHTML = '<div class="dgroups">' + GROUPS.map((g, gi) => `<div class="dgroup"><button class="dghead" data-go="${g[0]}"><b>${gi + 1}</b>${g[1]}</button>${DUTIES.filter(x => x[2].split('#')[0] === g[0]).map(x => `<button class="duty" data-go="${x[2]}" data-title="${esc(x[0])}" data-group="${esc(g[1])}"><span>${x[0]}<small>${x[1]}</small></span></button>`).join('')}</div>`).join('') + '</div>';
+/* The posting's duties in its own order and words, each pointing to its evidence */
+const JD = [
+ ['Handles diverse, sensitive, and critical matters related to faculty recruitment, development, and support', 11],
+ ['Collaborates and partners with senior leadership of a large and complex department on high-level faculty searches', 0],
+ ['Works mostly autonomously. Responsible for development, implementation and oversight of a faculty recruitment process and change management', 1],
+ ['Provides scheduling and logistics support for faculty search meetings', 2],
+ ['Coordinates search activities, including advertisement and outreach strategy, correspondence, and candidate visits', 3],
+ ['Manages the appointment and promotion workflow for all department faculty', 6],
+ ['Coordinates compilation of appointment and promotion dossiers, uploads materials to the review site, drafts appointment documents', 7],
+ ['Provides CV consultation and assistance with other document preparation for faculty being considered for promotion', 9],
+ ['Uses own judgement to make decisions and solve complex problems within broad department guidelines', 8],
+ ['Reviews offer letter dossiers and amendments for accuracy and adherence to template prior to Chair signature', 4],
+ ['Provides coordination, guidance, direction and training for faculty recruitment, hiring, onboarding, and ongoing faculty support', 10, 12],
+ ['Develops and implements faculty onboarding best practices', 5],
+ ['Responsible for faculty data management and analysis', 13],
+ ['Tracks and reports on faculty activities and publications', 14],
+ ['Provides administrative support to the Chair’s Office, covers staff absences, and coordinates special projects', 15]
+];
+const GNAME = Object.fromEntries(GROUPS.map(g => [g[0], g[1]]));
+$('#dutymap').innerHTML = '<ol class="jdlist">' + JD.map((j, i) => { const d = DUTIES[j[1]], g = d[2].split('#')[0], extra = j[2] != null ? DUTIES[j[2]] : null;
+ return `<li><button class="duty jd" data-go="${d[2]}" data-title="${esc(j[0])}" data-group="${esc(GNAME[g])}"><em>${i + 1}</em><span><b>${esc(j[0])}</b><small>${d[1]}${extra ? ' · ' + extra[1] : ''}</small></span><i class="jtag">${GNAME[g]}</i></button></li>`; }).join('') + '</ol>';
 
 /* A&P: documents and judgment */
 const DRAFTS = [['Chair’s cover letter','Drafted for the Chair’s edits and signature','4 drafted for Cycle 6'],['Evaluator solicitation letters','From the school template for modified or unmodified ranks','30 sent this term'],['Faculty appointment cover page','School template, three pages at most','2 in progress'],['Log sheet','Department vote recorded, and both departments for secondary appointments','1 awaiting a vote'],['Evaluator list','Internal and external, each in alphabetical order','3 checked'],['Appointment and title-change letters','Drafted after approval, for the Chair’s signature','2 this month']];
@@ -1954,7 +1974,7 @@ $('#change').innerHTML = [['Month 1','Listen and map','Interview two search chai
 const SRC = [['Specialty society job boards',31],['Academic job sites',24],['Direct outreach by committee',22],['Networks for underrepresented physicians and scientists',17],['Internal referrals',12],['Conference recruiting',7]];
 const srcTot = SRC.reduce((a, s) => a + s[1], 0), srcMax = SRC[0][1];
 $('#sources').innerHTML = SRC.map((s, i) => `<div class="gauge"><span>${s[0]}</span><div class="t"><i style="width:${s[1] / srcMax * 100}%;background:${i === 2 || i === 3 ? 'var(--accent)' : 'var(--slate)'}"></i></div><b>${s[1]}</b></div>`).join('');
-$('#sources-note').innerHTML = `<b>So what:</b> direct outreach and professional networks bring in ${Math.round((22 + 17) / srcTot * 100)}% of ${srcTot} applicants. Tracking yield by source shows where to put ad spend for the next search.`;
+$('#sources-note').innerHTML = `<b>What this means:</b> direct outreach and professional networks bring in ${Math.round((22 + 17) / srcTot * 100)}% of ${srcTot} applicants. Tracking yield by source shows where to put ad spend for the next search.`;
 const MEET = [['S-01 visit 4 debrief','12/14','Hybrid','ok','ok','FA Manager'],['S-02 interview guide to committee','12/14','Email','ok','—','FA Manager'],['S-01 final recommendation','12/18','Chair’s conference room','Due 12/15','ok','FA Manager'],['S-02 first-round interviews','12/18','Zoom','Due 12/14','ok','FA Manager'],['S-02 first-round debrief','12/21','Zoom','Due 12/18','—','Search chair']];
 $('#meetings').innerHTML = MEET.map(m => `<tr><th scope="row">${m[0]}</th><td>${m[1]}</td><td>${m[2]}</td><td class="${m[3] === 'ok' ? 'ok' : 'no'}">${m[3] === 'ok' ? '✓' : m[3]}</td><td class="${m[4] === 'ok' ? 'ok' : ''}">${m[4] === 'ok' ? '✓' : m[4]}</td><td>${m[5]}</td></tr>`).join('');
 const ITIN = [['7:45','Breakfast with the search chair','Hotel restaurant'],['9:00','Meeting with the Department Chair','Chair’s office','key'],['10:00','Section faculty, three small groups','Rotating, 25 minutes each'],['11:30','Lunch with fellows and residents','No faculty present, so trainees speak freely'],['12:45','Tour of clinical and research space','Guided by the section administrator'],['14:00','Research presentation','Open to the department','key'],['15:30','Vice chairs and research center directors','Two 30-minute meetings'],['16:30','Search committee wrap-up','Questions from the candidate'],['18:30','Dinner with the Chair and two committee members','Reservation confirmed']];
@@ -1987,7 +2007,7 @@ const ACT = [['Publications',137,254],['New grants',23,31],['Invited talks',41,5
 $('#activity').innerHTML = ACT.map(a => { const mx = Math.max(a[1], a[2]); return `<div class="gauge" style="grid-template-columns:150px 1fr 90px"><span>${a[0]}</span><div><div class="t" style="margin-bottom:3px"><i style="width:${a[1] / mx * 100}%;background:var(--slate)"></i></div><div class="t"><i style="width:${a[2] / mx * 100}%;background:var(--line)"></i></div></div><b>${a[1]} <span class="muted" style="font-weight:400">/ ${a[2]}</span></b></div>`; }).join('') + '<div class="legend"><span><i style="background:var(--slate)"></i>This quarter so far</span><span><i style="background:var(--line)"></i>Last quarter</span></div>';
 const DQ = [['Rank and title',100],['Section',100],['Appointment start date',99.4],['Last promotion date',97.1],['Annual review date',92.5],['ORCID linked',86.2]];
 $('#dq').innerHTML = DQ.map(q => `<div class="gauge"><span>${q[0]}</span><div class="t"><i style="width:${q[1]}%;background:${q[1] >= 97 ? 'var(--green)' : q[1] >= 90 ? 'var(--amber)' : 'var(--red)'}"></i></div><b>${q[1]}%</b></div>`).join('');
-$('#dq-note').innerHTML = '<b>So what:</b> missing ORCID IDs slow publication matching. Section administrators collect the 67 missing IDs before annual reviews.';
+$('#dq-note').innerHTML = '<b>What this means:</b> missing ORCID IDs slow publication matching. Section administrators collect the 67 missing IDs before annual reviews.';
 
 /* Chair's Office */
 const COV_COLS = ['FA Manager','Chair’s executive assistant','Department administrator','Section administrators'];
@@ -2042,7 +2062,7 @@ $('#pf-done').innerHTML = '<b>Delivered:</b> faculty headcount by section for th
  s += `<line x1="${tx}" x2="${tx}" y1="${T - 8}" y2="${T + PRJ.length * rowH}" stroke="var(--accent)" stroke-width="2"/><text x="${tx + 5}" y="${T - 14}" font-size="12" font-weight="700" fill="var(--accent)">Today 12/10</text></svg>`;
  $('#proj-road').innerHTML = s;
  const thru = PRJ.filter(p => Math.min(d(p.due).getTime(), d('2027-04-01').getTime()) - Math.max(d(p.start).getTime(), d('2027-02-01').getTime()) >= 14 * DAY);
- $('#road-sowhat').innerHTML = `<b>So what:</b> ${PRJ.length - thru.length} of ${PRJ.length} projects finish by early February, before the peak. The other ${thru.length} (${thru.map(p => p.id).join(', ')}) run through it, so each keeps one milestone in February and March, set in January.`;
+ $('#road-sowhat').innerHTML = `<b>What this means:</b> ${PRJ.length - thru.length} of ${PRJ.length} projects finish by early February, before the peak. The other ${thru.length} (${thru.map(p => p.id).join(', ')}) run through it, so each keeps one milestone in February and March, set in January.`;
 })();
 $('#intake').innerHTML = [['Ad hoc request','Under two days of work, one person, no new process','Do it, log it and report the count each month. Example: headcount by section.'],['Project','Two days to three months, one owner, a due date and a result you can measure','One-page charter with goal, owner, due date, benefit measure and main risk. Added to the portfolio.'],['Program','Several related projects toward one goal, over more than three months','A Chair-level sponsor, one goal and shared measures. Projects sit under it.']].map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 $('#rules').innerHTML = ['A 15-minute portfolio check with the Chair each week. Only items that need attention and decisions.','A one-page charter before work starts. If it will not fit on a page, it is a program.','Three status words: On plan, Needs attention, Off plan. Each Needs attention item names its fix and date.','Projects that run through the February and March peak keep one milestone in those months.','A one-page status to the Chair each month, and a short note to section administrators.','A benefit check 60 days after delivery, against the measure in the charter.'].map(x => `<li>${x}</li>`).join('');
@@ -2061,7 +2081,7 @@ $('#peers').innerHTML = PEERS.map(r => `<tr><th scope="row">${esc(r[0])}</th><td
 
 const PROG = [['Early career','Instructors and assistant professors in their first five years',18,['Early Career Program','Career Planning & CV Review']],['Mid-career','Assistant professors past five years, associate professors',14,['Mid-Career Program','DoM Coaching Pilot Program']],['Clinician educators','Faculty whose main roles are care and teaching',9,['Clinician Educator Leadership Program']],['New and emerging leaders','New section or program leadership roles',6,['Emerging Leaders Program','BUMC Leadership Program']]];
 const pmax = Math.max(...PROG.map(p => p[2]));
-$('#programs').innerHTML = PROG.map(p => `<div class="prog"><div class="top"><b>${p[0]}</b><span>${p[2]} referrals</span></div><small>${p[1]}</small><div class="t"><i style="width:${p[2] / pmax * 100}%"></i></div><div class="chips2">${p[3].map(c => `<span>${c}</span>`).join('')}</div></div>`).join('') + `<p class="note"><b>So what:</b> the ${READY.reduce((a, r) => a + r[1], 0)} assistant professors past typical time at rank get a Mid-Career or coaching referral before their next annual review.</p>`;
+$('#programs').innerHTML = PROG.map(p => `<div class="prog"><div class="top"><b>${p[0]}</b><span>${p[2]} referrals</span></div><small>${p[1]}</small><div class="t"><i style="width:${p[2] / pmax * 100}%"></i></div><div class="chips2">${p[3].map(c => `<span>${c}</span>`).join('')}</div></div>`).join('') + `<p class="note"><b>What this means:</b> the ${READY.reduce((a, r) => a + r[1], 0)} assistant professors past typical time at rank get a Mid-Career or coaching referral before their next annual review.</p>`;
 
 (function awards() {
  const A = [['Eligible faculty identified',40],['Nominations requested',24],['Nominations received',15],['Packets checked',11],['Submitted',6]];
@@ -2074,7 +2094,7 @@ $('#programs').innerHTML = PROG.map(p => `<div class="prog"><div class="top"><b>
 })();
 
 const ANN = [['Nephrology',100],['Preventive Medicine & Epidemiology',96],['Endocrinology',95],['General Internal Medicine',92],['Biomedical Genetics',90],['Infectious Diseases',88],['Cardiovascular Medicine',85],['Gastroenterology',81],['Pulmonary',78],['Hematology & Medical Oncology',70]];
-$('#annual').innerHTML = ANN.map(a => `<div class="gauge" style="grid-template-columns:220px 1fr 46px"><span>${a[0]}</span><div class="t"><i style="width:${a[1]}%;background:${a[1] >= 90 ? 'var(--green)' : a[1] >= 80 ? 'var(--amber)' : 'var(--red)'}"></i></div><b>${a[1]}%</b></div>`).join('') + '<p class="note"><b>So what:</b> two sections are under 80% booked. Send each section chief a named list this week so every meeting is set before the January window opens.</p>';
+$('#annual').innerHTML = ANN.map(a => `<div class="gauge" style="grid-template-columns:220px 1fr 46px"><span>${a[0]}</span><div class="t"><i style="width:${a[1]}%;background:${a[1] >= 90 ? 'var(--green)' : a[1] >= 80 ? 'var(--amber)' : 'var(--red)'}"></i></div><b>${a[1]}%</b></div>`).join('') + '<p class="note"><b>What this means:</b> two sections are under 80% booked. Send each section chief a named list this week so every meeting is set before the January window opens.</p>';
 const COMP = [['Annual review meetings not yet booked','Window Jan–Mar 2027',41],['CVs not updated in the last 12 months','Rolling',58],['Outside activity disclosures','Annual, due 1/31',23],['Faculty Checklist trainings overdue','Rolling, school checklist',17],['Clinical licenses or board certifications expiring in 90 days','Rolling',6]];
 const cmx = Math.max(...COMP.map(c => c[2]));
 $('#compliance').innerHTML = COMP.map(c => `<div class="prog"><div class="top"><b>${c[0]}</b><span>${c[2]}</span></div><small>${c[1]}</small><div class="t"><i style="width:${c[2] / cmx * 100}%;background:var(--amber)"></i></div></div>`).join('');
@@ -2092,7 +2112,7 @@ $('#compliance').innerHTML = COMP.map(c => `<div class="prog"><div class="top"><
   s += `<circle cx="${X(r[2])}" cy="${y}" r="8" fill="var(--slate)"/><text x="${X(r[2]) - 12}" y="${y + 4}" font-size="12.5" font-weight="700" text-anchor="end">${r[2]}th</text>`; });
  s += `<text class="lbl" x="${X(25)}" y="${H - 6}">Shaded band: 25th to 75th percentile</text></svg>`;
  $('#aamc').innerHTML = s + '<div class="legend"><span><i style="background:var(--accent)"></i>Unmodified titles</span><span><i style="background:var(--slate)"></i>Clinical titles</span></div>';
- $('#aamc-note').innerHTML = '<b>So what:</b> clinical-title faculty sit below the AAMC median at every rank. Worth a closer look with the Chair before next year’s offers. Synthetic figures. AAMC salary data is licensed and stays within approved users.';
+ $('#aamc-note').innerHTML = '<b>What this means:</b> clinical-title faculty sit below the AAMC median at every rank. Worth a closer look with the Chair before next year’s offers. Synthetic figures. AAMC salary data is licensed and stays within approved users.';
 })();
 
 const COMM = [['12/15','Department A&P committee','Cycle 7 dossiers. Packets go out today.'],['12/18','S-01 search committee','Final recommendation to the Chair.'],['1/6/27','Department faculty meeting','Promotions and new faculty announcements.'],['1/12/27','Department A&P committee','Cycle 8 dossiers. Letter forecasts reviewed first.'],['1/13/27','CV and promotion clinic','Winter session with Faculty Development.'],['1/20/27','Section chiefs meeting','Annual review bookings and readiness lists.']];
@@ -2189,7 +2209,7 @@ function arc(a0, a1, r1, r2) { const [x0, y0] = P2(a0, r2), [x1, y1] = P2(a1, r2
  CAL.forEach((ev, i) => { const st = d(ev.s).getTime(), en = ev.e ? d(ev.e).getTime() : st; if (en >= TODAY.getTime() && st <= end) items.push([Math.max(st, TODAY.getTime()), ev, i, st < TODAY.getTime()]); });
  items.sort((a, b) => a[0] - b[0]);
  $('#next90').innerHTML = items.map(([t, ev, i, ongoing]) => `<li><button data-open="cal:${i}"><i style="background:${RING[ev.r].c}"></i><b>${ongoing ? 'Now' : fmt(iso(t)).slice(0, -3)}</b><span>${esc(ev.n)}</span></button></li>`).join('');
- $('#wheel-sowhat').innerHTML = '<b>So what:</b> annual reviews and the dossier peak overlap in February and March, right after the AAMC report lands. Book review meetings in December and move department dossier reviews into January.';
+ $('#wheel-sowhat').innerHTML = '<b>What this means:</b> annual reviews and the dossier peak overlap in February and March, right after the AAMC report lands. Book review meetings in December and move department dossier reviews into January.';
 })();
 
 /* Lifecycle */
@@ -2204,7 +2224,7 @@ $('#missions').innerHTML = [['Clinical care','Clinical-title promotions, hospita
 /* Retention */
 const RET = [['Career advancement elsewhere',9],['Retirement',7],['Family or relocation',5],['Compensation',4],['Return to private practice',3],['Other',2]];
 const rtot = RET.reduce((a, r) => a + r[1], 0);
-$('#retention').innerHTML = RET.map(r => `<div class="gauge" style="grid-template-columns:200px 1fr 40px"><span>${r[0]}</span><div class="t"><i style="width:${r[1] / RET[0][1] * 100}%;background:var(--slate)"></i></div><b>${r[1]}</b></div>`).join('') + `<p class="note">${rtot} departures, about ${(rtot / 488 * 100).toFixed(1)}% of faculty (synthetic). <b>So what:</b> career advancement leads, so promotion readiness and leadership programs are the retention levers within reach.</p>`;
+$('#retention').innerHTML = RET.map(r => `<div class="gauge" style="grid-template-columns:200px 1fr 40px"><span>${r[0]}</span><div class="t"><i style="width:${r[1] / RET[0][1] * 100}%;background:var(--slate)"></i></div><b>${r[1]}</b></div>`).join('') + `<p class="note">${rtot} departures, about ${(rtot / 488 * 100).toFixed(1)}% of faculty (synthetic). <b>What this means:</b> career advancement leads, so promotion readiness and leadership programs are the retention levers within reach.</p>`;
 (function ret3() { const Y = [['2019',86],['2020',84],['2021',89],['2022',88],['2023*',92]], Wd = 420, H = 210, L = 34, B = 30, T = 14, X = i => L + 24 + i * ((Wd - L - 80) / (Y.length - 1)), Yv = v => T + (1 - (v - 70) / 30) * (H - T - B);
  let s = `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Share of new faculty retained after three years by hiring year, near 85 to 89 percent">`;
  [70, 80, 90, 100].forEach(v => s += `<line class="gr" x1="${L}" x2="${Wd - 6}" y1="${Yv(v)}" y2="${Yv(v)}"/><text class="lbl" x="${L - 4}" y="${Yv(v) + 4}" text-anchor="end">${v}%</text>`);
@@ -2242,12 +2262,12 @@ const stepOf = x => /Associate/.test(x.rank) ? 0 : 1;
 const RL = [['Assistant to Associate', [RANKS[1][1], 9, 0], [RANKS[1][2] + RANKS[1][3], 13, 0]], ['Associate to Professor', [RANKS[2][1], 7, 0], [RANKS[2][2] + RANKS[2][3], 10, 0]]];
 promos.forEach(x => { const l = laneOf(x); if (l === 'L' || l === 'N') RL[stepOf(x)][l === 'L' ? 1 : 2][2]++; });
 $('#rankladder').innerHTML = RL.map(r => `<tr><th scope="row">${r[0]}</th>${[r[1], r[2]].map(c => `<td>${c[0]}</td><td class="${c[1] ? 'past' : ''}">${c[1]}</td><td>${c[2]}</td>`).join('')}</tr>`).join('');
-$('#rl-note').innerHTML = `<b>So what:</b> ${RL[0][1][1] + RL[0][2][1]} assistant professors are past the planning window, ${RL[0][1][1]} ladder and ${RL[0][2][1]} non-ladder. Their section chiefs get the list before annual reviews. Typical time at rank is a department planning window of eight years to confirm with the Chair. BU’s page states no time-in-rank rule, and being past the window only starts a conversation.`;
+$('#rl-note').innerHTML = `<b>What this means:</b> ${RL[0][1][1] + RL[0][2][1]} assistant professors are past the planning window, ${RL[0][1][1]} ladder and ${RL[0][2][1]} non-ladder. Their section chiefs get the list before annual reviews. Typical time at rank is a department planning window of eight years to confirm with the Chair. BU’s page states no time-in-rank rule, and being past the window only starts a conversation.`;
 
 const WFL = [['L', 'Ladder', CYC[0][1], 'Associate and Professor, arm’s-length letters'], ['N', 'Non-ladder', CYC[1][1], 'Clinical or Research Associate and Professor']];
 const WFN = [['Materials', 'Candidate and administrator'], ['Evaluator letters', 'Chair solicits'], ['Department review', 'A&P committee and Chair'], ['ADAPT to FAP', 'Administrator, school'], ['Executive Committee and final', '']];
 $('#wfl').innerHTML = WFL.map(l => `<div class="lanewf"><p>${laneTag(l[0])} ${l[3]}</p><div class="flow"><span>Readiness<small>Section chief · target ${STAGES[0].t}d</small></span>${WFN.map((w, i) => `<span>${w[0]}<small>${i === 4 ? (l[0] === 'L' ? 'School and BU President' : 'School Faculty Affairs Office') : w[1]} · ${l[2][i]}d</small></span>`).join('')}</div></div>`).join('') +
- `<p class="note"><b>So what:</b> a ladder promotion takes ${CYC[0][1].reduce((a, b) => a + b) - CYC[1][1].reduce((a, b) => a + b)} more days than a non-ladder one, and ${CYC[0][1][1] - CYC[1][1][1]} of them are in the letters. For ladder dossiers I start the 12 letter requests six months before the deadline. For non-ladder dossiers I send the three outside letters first.</p>`;
+ `<p class="note"><b>What this means:</b> a ladder promotion takes ${CYC[0][1].reduce((a, b) => a + b) - CYC[1][1].reduce((a, b) => a + b)} more days than a non-ladder one, and ${CYC[0][1][1] - CYC[1][1][1]} of them are in the letters. For ladder dossiers I start the 12 letter requests six months before the deadline. For non-ladder dossiers I send the three outside letters first.</p>`;
 
 let regLane = 'all';
 function renderReg() {
@@ -2852,7 +2872,7 @@ const band = s => s >= 15 ? 'h' : s >= 8 ? 'm' : 'l';
 const rkc = s => `<span class="rk ${band(s)}">${s}</span>`;
 $('#risk-b').innerHTML = RISKS.map(r => `<tr class="rowbtn" data-open="risk:${r.id}" tabindex="0"><th scope="row">${r.id} · ${esc(r.n)}</th><td>${rkc(r.L * r.I)}</td><td>${esc(r.ctl)}</td><td>${rkc(r.L2 * r.I2)}</td><td>${esc(r.own)}</td></tr>`).join('');
 const rIn = RISKS.reduce((a, r) => a + r.L * r.I, 0), rOut = RISKS.reduce((a, r) => a + r.L2 * r.I2, 0);
-$('#risk-note').innerHTML = `<b>So what:</b> the controls take the register from ${rIn} to ${rOut}, down ${Math.round((1 - rOut / rIn) * 100)}%. The two highest after the controls are ${[...RISKS].sort((a, b) => b.L2 * b.I2 - a.L2 * a.I2).slice(0, 2).map(r => r.id + ' (' + r.n + ')').join(' and ')}. ${pv('asm')}`;
+$('#risk-note').innerHTML = `<b>What this means:</b> the controls take the register from ${rIn} to ${rOut}, down ${Math.round((1 - rOut / rIn) * 100)}%. The two highest after the controls are ${[...RISKS].sort((a, b) => b.L2 * b.I2 - a.L2 * a.I2).slice(0, 2).map(r => r.id + ' (' + r.n + ')').join(' and ')}. ${pv('asm')}`;
 (function heat() {
  const Wd = 330, H = 330, L = 44, B = 44, T = 10, R = 10, cw = (Wd - L - R) / 5, ch = (H - T - B) / 5;
  const X = l => L + (l - 1) * cw + cw / 2, Y = i => T + (5 - i) * ch + ch / 2;
@@ -3351,6 +3371,61 @@ addEventListener('beforeprint', () => { if (document.body.classList.contains('pr
 addEventListener('afterprint', () => { document.body.classList.remove('print-report'); $$('.panel').forEach(p => p.style.display = ''); });
 const start = location.hash.slice(1);
 showNow($$('.panel').some(p => p.id === start) ? start : 'exec', false);
+
+/* ===== How each number is calculated: chips beside numbers and one button per section ===== */
+const CX_t = (head, rows) => `<table class="calc-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr${r.tot ? ' class="tot"' : ''}>${(r.c || r).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const CX_f = (l, r) => `<div class="calc-f"><span>${l}</span><b>${r}</b></div>`;
+const CX_n = t => `<p class="calc-n">${t}</p>`;
+const CX_src = (src, kind) => `<p class="cx-src"><b>Source</b> ${src}${kind ? ` <span class="cx-kind">${kind}</span>` : ''}</p>`;
+const CX_p1 = v => (Math.round(v * 1000) / 10) + '%';
+const CX_stepList = a => `<ol class="cx-steps">${a.map(s => `<li>${s}</li>`).join('')}</ol>`;
+const CALC = {
+ dossiers: {t:'Dossiers in the tracker', f:() => { const up = DOS.length - building.length; return CX_stepList(['Count every appointment and promotion dossier in the tracker.', 'Split them by stage: <b>still being assembled</b> means readiness, materials, letters or department review. <b>Uploaded or approved</b> means uploaded to ADAPT or later.']) + CX_t(['Group', 'Dossiers'], [['Still being assembled', building.length], ['Uploaded or approved', up], {tot:1, c:['<b>Total</b>', '<b>' + DOS.length + '</b>']}]) + CX_src('Dossier tracker, one row per dossier', 'Sample'); }},
+ due: {t:'Due for the next cycle', f:() => { const L = DOS.filter(x => x.cycle === c6.n); return CX_stepList([`Take the next cycle whose school deadlines are still ahead: <b>Cycle ${c6.n}</b>.`, `Professor and Associate Professor dossiers are due <b>${fmt(c6.pa)}</b>. All others are due <b>${fmt(c6.oth)}</b>.`, 'Count the dossiers assigned to that cycle.']) + CX_t(['Dossier', 'Rank', 'School deadline'], L.map(x => [x.id, esc(x.rank), fmt(x.school)])) + CX_f('Dossiers due for Cycle ' + c6.n, L.length) + CX_src('FAP calendar from the Faculty Affairs Office’s published 2026–27 schedule', 'Document'); }},
+ cycle: {t:'Chance each dossier makes its cycle', f:() => { const L = [...building].sort((a, b) => a.p - b.p); const nm = {short:'Letters needed', docs:'Open issues', over:'Over target', left:'Months left', stage:'Stage'}; return CX_stepList(['Start every dossier at <b>' + W.b0.toFixed(2) + '</b>.', 'Add each fact × its weight. Letters still needed ×' + W.short + ', open document issues ×' + W.docs + ', time over the stage target ×' + W.over + ', months to the department deadline ×+' + W.left + ', stage reached ×+' + W.stage + '.', 'Turn the total score into a chance with the logistic curve.']) + CX_t(['Dossier', ...FEAT.map(f => nm[f[0]] || f[1]), 'Score', 'Chance'], L.map(x => { const z = W.b0 + x.parts.reduce((a, p) => a + p[1], 0); return [x.id, ...x.parts.map(p => `<b>${p[1] > 0 ? '+' : ''}${p[1].toFixed(2)}</b><small class="cx-v">${+p[2].toFixed(2)}</small>`), (z > 0 ? '+' : '') + z.toFixed(2), '<b>' + pct(x.p) + '</b>']; })) + CX_f('Chance = 1 ÷ (1 + e<sup>−score</sup>)', 'score 0 = 50%') + CX_n('Example: a score of −0.92 gives 1 ÷ (1 + e<sup>0.92</sup>) = 28%. Each cell shows the points, with the fact’s value under it. Select any dossier on the A&P board for its own worked example.') + CX_src('Dossier tracker (letters, open items, days in stage) and the FAP calendar. Weights set by hand for this sample. On BU data they would be fit from past dossiers and checked.', 'Model'); }},
+ atrisk: {t:'Dossiers under a 50% chance', f:() => CX_stepList(['Score every dossier still being assembled with the cycle model (see below).', 'Count the ones under <b>50%</b>.']) + CX_t(['Dossier', 'Chance', 'Under 50%?'], [...building].sort((a, b) => a.p - b.p).map(x => [x.id, pct(x.p), x.p < .5 ? '<b>Yes</b>' : 'No'])) + CX_f('Under 50%', atRisk.length + ' of ' + building.length) + '<h4 class="cx-h">How each chance is set</h4>' + CALC.cycle.f()},
+ expected: {t:'Expected to make their cycle', f:() => CX_stepList(['Take the chance for each dossier still being assembled.', 'Add them up and divide by how many there are. This is the average chance.']) + CX_t(['Dossier', 'Chance'], [...building.map(x => [x.id, CX_p1(x.p)]), {tot:1, c:['<b>Total</b>', CX_p1(building.reduce((a, x) => a + x.p, 0))]}]) + CX_f(`${CX_p1(building.reduce((a, x) => a + x.p, 0))} ÷ ${building.length} dossiers =`, pct(avgP)) + CX_src('Cycle model for each dossier', 'Model')},
+ letters: {t:'Chance evaluator letters arrive in time', f:() => CX_stepList(['<b>Reply rate.</b> In this sample, about 78% of evaluators asked send a letter. A typical letter takes about <b>28 days</b>.', '<b>Still waiting.</b> The longer an evaluator is silent, the less likely a reply. Chance they still reply = reply rate × (share not yet due) ÷ (1 − reply rate × share already due).', '<b>By the date.</b> Of those who still reply, count the share whose letter lands before the date letters are needed. That date is one week before the department deadline.', '<b>Simulation.</b> Run it 4,000 times for every outstanding evaluator. The chance is the share of runs where enough letters arrive in time.']) + CX_t(['Dossier', 'Needed', 'Out', 'Asked', 'Days waiting', 'Each still replies', 'Needed by', 'Chance'], LET.map(r => { const x = r.x, st = x.asked || x.plan, el = Math.max(0, -days(st)), F = lnCdf(el, x.med), qp = x.q * (1 - F) / (1 - x.q * F); return [x.id, r.s.m, x.out, fmt(st) + (x.asked ? '' : ' (planned)'), el, CX_p1(qp), fmt(x.lettersBy), '<b>' + pct(r.s.p) + '</b>']; })) + CX_n('Example, F-2210: asked 9/29, so 72 days of silence. Most letters that are coming arrive within about a month, so the chance this evaluator still replies drops to about 17%. A little over half of those replies (about 55%) would land before 12/28. 17% × 55% gives about 9%.') + CX_src('Letter request log (dates asked, letters received). Reply rate and typical time are sample assumptions, to be set from BU’s own letter history.', 'Model')},
+ pasttarget: {t:'Items past their stage target', f:() => { const L = [...DOS.filter(x => x.tier >= 1).map(x => [x.id + ' · dossier', STAGES[x.stage].n, x.inStage, STAGES[x.stage].t, x.ratio]), ...REQ.filter(r => r.tier >= 1).map(r => [r.id + ' · ' + PATHS[r.k].n, 'Request', r.age, r.target, r.ratio])]; return CX_stepList(['For every dossier and faculty request, divide <b>days in the current step</b> by <b>the target days</b> for that step.', 'A result of 1.0 or more means it is past target and moves up the escalation ladder.']) + CX_t(['Item', 'Step', 'Days in step', 'Target days', 'Days ÷ target'], L.map(a => [a[0], esc(a[1]), a[2], a[3], '<b>' + a[4].toFixed(2) + '×</b>'])) + CX_f('Past target', L.length) + CX_src('Dossier tracker and request log, with the stage targets set in the escalation ladder', 'Sample'); }},
+ searches: {t:'Open searches', f:() => CX_t(['Search', 'Status'], SEARCH.map(s => [esc(s.id + ' · ' + s.title), esc(s.status)])) + CX_f('Open searches', SEARCH.length) + CX_src('Search tracker', 'Sample')},
+ funnel: {t:'Search funnel, applicants to offer', f:() => CX_stepList(['Count candidates at each search step.', 'Each step’s rate = candidates at that step ÷ candidates at the step before.']) + CX_t(['Step', 'Candidates', 'Rate from step before'], SEARCH[0].funnel.map((f, i, a) => [f[0], f[1], i ? (a[i - 1][1] ? Math.round(f[1] / a[i - 1][1] * 100) + '%' : '–') : '–'])) + CX_src('Search tracker for ' + esc(SEARCH[0].id + ' · ' + SEARCH[0].title), 'Sample')},
+ offer: {t:'Offer letter checks', f:() => { const pass = OFFER.filter(o => o[2] === 'pass').length; return CX_stepList(['Run the draft offer through each check before the Chair signs.', 'Each check is pass or a finding sent back to the section administrator.']) + CX_t(['Check', 'Result'], OFFER.map(o => [esc(o[0]), o[2] === 'pass' ? 'Pass' : '<b>Finding</b>'])) + CX_f('Checks that pass', pass + ' of ' + OFFER.length) + CX_src('Offer checklist against the department template', 'Sample'); }},
+ requests: {t:'Faculty requests open', f:() => CX_t(['Request', 'Type', 'Days open', 'Target days', 'Past target?'], REQ.map(r => [r.id, PATHS[r.k].n, r.age, r.target, r.ratio >= 1 ? '<b>Yes</b>' : 'No'])) + CX_f('Open · past target', REQ.length + ' · ' + REQ.filter(r => r.tier >= 1).length) + CX_n('Target days for each type = the sum of the target days of its steps.') + CX_src('Request log', 'Sample')},
+ within: {t:'Requests within target', f:() => { const n = REQ.filter(r => r.ratio < 1).length; return CX_stepList(['For each open request, compare <b>days open</b> with the <b>target days</b> for that type.', 'Count the ones still inside their target.', 'Divide by all open requests.']) + CX_t(['Request', 'Days open', 'Target days', 'Inside target?'], REQ.map(r => [r.id, r.age, r.target, r.ratio < 1 ? 'Yes' : '<b>No</b>'])) + CX_f(`${n} ÷ ${REQ.length} × 100 =`, within + '%') + CX_n('Target: 85% or better.') + CX_src('Request log', 'Sample'); }},
+ roster: {t:'Roster fields verified', f:() => CX_stepList(['For each key roster field, take the share of faculty records that are complete and checked against the source system.', 'Average the six fields.']) + CX_t(['Field', 'Verified'], [...DQ.map(q => [q[0], q[1] + '%']), {tot:1, c:['<b>Total</b>', DQ.reduce((a, q) => a + q[1], 0).toFixed(1) + '%']}]) + CX_f(`${DQ.reduce((a, q) => a + q[1], 0).toFixed(1)} ÷ ${DQ.length} =`, dqAvg + '%') + CX_n('Target: 98% or better.') + CX_src('Faculty roster checked against the source records', 'Sample')},
+ capacity: {t:'Workload forecast and months over capacity', f:() => CX_stepList(['Start from the same month last year (dossier reviews per month).', 'Grow it by <b>6%</b> and add <b>0.4</b>, then round. This is the forecast.', 'Compare with the office’s capacity of <b>' + CAP + ' reviews a month</b>.']) + CX_t(['Month', 'Same month last year', 'Forecast', 'Over ' + CAP + '?'], FC.map((v, i) => [MONTHS[18 + i], HIST[6 + i], `${HIST[6 + i]} × 1.06 + 0.4 = <b>${v}</b>`, v > CAP ? '<b>Yes</b>' : 'No'])) + CX_f('Months over capacity', peak.length + ' of 6' + (peak.length ? ' (' + peakNames + ')' : '')) + CX_n('The shaded band on the chart is the forecast range, about 80% likely.') + CX_src('Monthly review counts from the dossier tracker. Growth and capacity are planning assumptions.', 'Model')},
+ whatif: {t:'Capacity what-if', f:() => CX_stepList(['Take the monthly forecast and raise or lower it by the volume change you set.', 'Move the share you set of February and March reviews into whichever of December or January has more room.', 'Count months still over capacity, and the chance each month goes over given the forecast range.']) + CX_src('Workload forecast above', 'Model')},
+ fap: {t:'Next FAP meeting', f:() => CX_t(['Cycle', 'FAP meets', 'Our dossiers'], CYCLES.filter(c => d(c.fap) >= TODAY).slice(0, 3).map(c => [c.n, fmt(c.fap), DOS.filter(x => x.cycle === c.n).length])) + CX_f('First FAP date on or after today', fmt(nextFap.fap)) + CX_n('Our internal deadline is one week before the school deadline. Letters are needed one week before that.') + CX_src('Faculty Affairs Office’s published 2026–27 FAP calendar', 'Document')},
+ ready: {t:'Assistant professors past typical time at rank', f:() => CX_stepList(['From the roster, take each assistant professor’s years at rank.', 'Flag those past the typical time at rank for their track.', 'Count by section.']) + CX_t(['Section', 'Past typical time'], [...READY.map(r => [r[0], r[1]]), {tot:1, c:['<b>Total</b>', '<b>' + READY.reduce((a, r) => a + r[1], 0) + '</b>']}]) + CX_src('Faculty roster, rank start dates', 'Sample')},
+ annual: {t:'Annual review meetings booked', f:() => CX_stepList(['For each section, divide faculty with a review meeting booked by all faculty due a review.', 'Sections under 80% get a named list this week.']) + CX_t(['Section', 'Booked', 'Under 80%?'], ANN.map(a => [a[0], a[1] + '%', a[1] < 80 ? '<b>Yes</b>' : 'No'])) + CX_src('Annual review form and booking log', 'Sample')},
+ comp: {t:'Compliance items open', f:() => CX_t(['Item', 'Window', 'Open'], COMP.map(c => [c[0], c[1], c[2]])) + CX_n('Each count is the number of faculty with the item still open on today’s date.') + CX_src('Annual review form, CV log, disclosure log, trainings log, licensing records', 'Sample')},
+ retention: {t:'Departures and reasons', f:() => CX_stepList(['Count faculty who left in the year, by stated reason.', 'Divide by all faculty on the roster.']) + CX_t(['Reason', 'Left'], [...RET.map(r => [r[0], r[1]]), {tot:1, c:['<b>Total</b>', '<b>' + rtot + '</b>']}]) + CX_f(`${rtot} ÷ 488 faculty × 100 =`, (rtot / 488 * 100).toFixed(1) + '%') + CX_src('Separation records and exit notes', 'Sample')}
+};
+KPI.forEach(k => { CALC['kpi:' + k[0]] = {t:k[1], f:() => CX_t(['', ''], [['What it measures', esc(k[6])], ['This period', '<b>' + esc(k[2]) + '</b>'], ['Target', esc(k[3])], ['Last six periods', k[4].join(' → ')], ['Owner', esc(k[8])]]) + CX_src(esc(k[7]), 'Sample')}; });
+const CX_LAB = {'Dossiers in tracker':'dossiers', 'Dossiers tracked':'dossiers', 'Uploaded or approved':'dossiers', 'At risk of missing cycle':'atrisk', 'Under a 50% chance':'atrisk', 'Unlikely to make cycle':'atrisk', 'Deadline risk':'atrisk', 'Expected to make their cycle':'expected', 'Items past stage target':'pasttarget', 'Open searches':'searches', 'Faculty requests open':'requests', 'Requests within target':'within', 'Roster fields verified':'roster', 'Months over capacity':'capacity', 'Workload':'capacity', 'Lowest letter-arrival chance':'letters', 'Evaluator letters':'letters', 'Chance evaluator letters arrive in time':'letters', 'Chance each open dossier makes its cycle':'cycle', 'Next FAP meeting':'fap'};
+CX_LAB['Due for Cycle ' + c6.n] = 'due';
+KPI.forEach(k => { if (!CX_LAB[k[1]]) CX_LAB[k[1]] = 'kpi:' + k[0]; });
+const CX_SEC = {exec:['dossiers', 'expected', 'atrisk', 'letters', 'capacity', 'within', 'roster', 'fap'], overview:['dossiers', 'due', 'atrisk', 'pasttarget', 'searches', 'requests', 'letters', 'capacity'], hire:['searches', 'funnel', 'offer', 'kpi:k1', 'kpi:k3'], promote:['cycle', 'letters', 'pasttarget', 'due', 'fap'], develop:['ready', 'annual'], review:['requests', 'within', 'pasttarget', 'comp'], data:['roster', 'retention'], ops:['capacity', 'whatif']};
+const CX_one = k => { try { const c = CALC[k]; return c ? c.f() : ''; } catch (e) { return CX_n('This calculation is not available here.'); } };
+function CX_open(key, trig) {
+ if (key.startsWith('sec:')) { const ks = (CX_SEC[key.slice(4)] || []).filter(k => CALC[k]); openDlg(`<h3 class="cx-title">How the numbers in this section are calculated</h3><p class="cx-lead">Select a number to see its steps.</p>${ks.map((k, i) => `<details class="cx-d"${i ? '' : ' open'}><summary>${esc(CALC[k].t)}</summary>${CX_one(k)}</details>`).join('')}`, trig); return; }
+ openDlg(`<h3 class="cx-title">How it is calculated</h3><p class="cx-lead"><b>${esc(CALC[key].t)}</b></p>${CX_one(key)}`, trig);
+}
+const CX_chip = k => `<span class="ci" role="button" tabindex="0" data-cx="${k}" aria-label="How ${esc(CALC[k].t)} is calculated" title="How it is calculated">ⓘ How</span>`;
+function CX_mark() {
+ $$('strong,span,b,h3,h4,th').forEach(el => {
+  if (el.dataset.cxd || el.closest('dialog,.ci,#report,.cx-d,nav,.subbar')) return;
+  const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+  const k = CX_LAB[own]; if (!k || !CALC[k]) return;
+  el.dataset.cxd = 1; el.insertAdjacentHTML('beforeend', ' ' + CX_chip(k));
+ });
+ Object.keys(CX_SEC).forEach(id => { const p = document.getElementById(id); if (p && !p.querySelector(':scope > .cx-bar')) p.insertAdjacentHTML('afterbegin', `<div class="cx-bar"><button type="button" class="cx-btn" data-cx="sec:${id}">ⓘ How the numbers in this section are calculated</button></div>`); });
+}
+document.addEventListener('click', e => { const c = e.target.closest('[data-cx]'); if (!c) return; e.preventDefault(); e.stopPropagation(); CX_open(c.dataset.cx, c); }, true);
+document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.ci[data-cx]'); if (!c || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); CX_open(c.dataset.cx, c); }, true);
+let CX_tm; new MutationObserver(() => { clearTimeout(CX_tm); CX_tm = setTimeout(CX_mark, 80); }).observe(document.body, {childList:true, subtree:true});
+CX_mark();
+
 window.__BU = {DOS, LET, LATE, FC, REQ};
 })();
 
@@ -3400,6 +3475,36 @@ window.__BU = {DOS, LET, LATE, FC, REQ};
 .calc-t td.up b{color:#2f6f4f}.calc-t td.dn b{color:#b42318}.calc-t tr.tot td{border-top:2px solid var(--ink,#1f2a30);font-size:15px}
 .calc-f{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:10px 0;padding:8px 10px;background:#f7e9eb;border-radius:8px;font-size:15px}.calc-f b{font-size:19px;color:var(--accent,#9c1f2e)}
 .calc-n{margin:0;font-size:13.5px;color:var(--muted,#56626a)}
+</style>
+<style id="jd-css">
+.jdlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;counter-reset:jd}
+.jdlist .duty.jd{width:100%;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px;font:inherit;cursor:pointer}
+.jdlist .duty.jd:hover{background:#faf3f4}
+.jdlist em{font-style:normal;font-weight:700;color:#fff;background:var(--accent,#9c1f2e);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:12.5px}
+.jdlist b{display:block;font-size:14.5px;line-height:1.35;color:var(--ink,#1f2a30)}.jdlist small{display:block;font-size:12.5px;color:var(--muted,#56626a);margin-top:2px}
+.jdlist .jtag{font-style:normal;font-size:11.5px;font-weight:700;color:var(--accent,#9c1f2e);background:#f7e9eb;border-radius:999px;padding:2px 8px;white-space:nowrap}
+@media(max-width:800px){.jdlist{grid-template-columns:1fr}.jdlist .duty.jd{grid-template-columns:26px 1fr}.jdlist .jtag{grid-column:2;justify-self:start}}
+</style>
+<style id="cx-css">
+/* chip */ .ci{display:inline-flex!important;width:auto!important;flex:none!important;align-items:center;gap:2px;margin-left:6px;padding:1px 7px;border:1px solid #e3c4c8;border-radius:999px;background:#fff;color:var(--accent,#9c1f2e);font:600 11.5px/1.5 Cambria,Georgia,serif;cursor:pointer;vertical-align:middle;white-space:nowrap;letter-spacing:0}
+.ci:hover,.ci:focus-visible{background:#f7e9eb;outline:2px solid var(--accent,#9c1f2e);outline-offset:1px}
+strong .ci{font-size:11.5px}
+.cx-bar{display:flex;justify-content:flex-end;margin:0 0 10px}
+.cx-btn{font:600 14px Cambria,Georgia,serif;color:var(--accent,#9c1f2e);background:#fff;border:1px solid #e3c4c8;border-radius:999px;padding:6px 14px;cursor:pointer}
+.cx-btn:hover,.cx-btn:focus-visible{background:#f7e9eb}
+.cx-title{margin:0 0 4px}.cx-lead{margin:0 0 10px;color:var(--muted,#56626a)}
+.cx-steps{margin:6px 0 12px;padding-left:22px;font-size:14.5px;line-height:1.5}.cx-steps li{margin:3px 0}
+.cx-d{border:1px solid var(--line,#dfe1de);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}
+.cx-d summary{cursor:pointer;font-weight:700;color:var(--ink,#1f2a30)}
+.cx-h{margin:16px 0 4px}
+.cx-src{margin:10px 0 0;font-size:13px;color:var(--muted,#56626a)}.cx-src b{color:var(--ink,#1f2a30);margin-right:4px}
+.cx-kind{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#eef1f3;font-size:12px;font-weight:700;color:#3d4a52}
+.cx-v{display:block;font-size:11.5px;color:var(--muted,#56626a)}
+#dlg-body .calc-t{display:block;overflow-x:auto;font-size:13.5px}
+#dlg-body .calc-t th{font-size:11.5px;padding:4px}
+#dlg-body .calc-t td{padding:5px 4px}
+@media print{.ci,.cx-bar{display:none!important}}
+@media(max-width:600px){.calc-t{font-size:12.5px}.cx-d .calc-t,.calc-t{display:block;overflow-x:auto}}
 </style>
 </body>
 </html>
