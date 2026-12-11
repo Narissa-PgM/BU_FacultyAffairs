@@ -1123,7 +1123,7 @@ iframe.trk{display:block;width:100%;border:0;height:calc(100vh - var(--tabs-h,12
    <p class="sub">Model weights, scaled. Left lowers the chance of making the deadline. Right raises it.</p>
    <div id="weights"></div>
    <div class="chart" id="calib"></div>
-   <div class="modelcard"><b>Model card.</b> Logistic regression on five inputs. Fit on 3 years of synthetic dossier history (412 dossiers). Holdout AUC 0.84. Predictions fall within 6 points of observed rates in every band.</div>
+   <div class="modelcard"><b>Model card.</b> Logistic regression on five process inputs. <b>Weights are illustrative, set by hand for this sample.</b> With BU’s past dossiers, they would be fit from real outcomes and checked for accuracy and calibration before use. Select any dossier, then <b>How it is calculated</b>, to see the arithmetic.</div>
   </div>
  </div>
  <div class="card mt">
@@ -1646,7 +1646,7 @@ const DEFS = {
  arm:['Arm’s-length letter','A letter from a faculty member at or above the proposed rank who is not a close friend, mentor or active collaborator. Required for unmodified Associate Professor and Professor.'],
  bumg:['BUMG','Boston University Medical Group (formerly FPF). Assistant Professor appointments need one letter for BUMG faculty and three for others.'],
  target:['Stage target','The proposed number of days a dossier should spend in a stage. Crossing 75% sends a reminder. Crossing the target starts the escalation ladder.'],
- auc:['AUC','How well a model ranks cases. 0.5 is a coin flip, 1.0 is perfect. 0.84 means it ranks a late dossier above an on-time one 84% of the time.'],
+ auc:['AUC','How well a model ranks cases. 0.5 is a coin flip, 1.0 is perfect. For example, 0.84 would mean it ranks a late dossier above an on-time one 84% of the time.'],
  pm:['Project, program and portfolio','A project has one owner, one due date and one result to measure. A program groups related projects toward one goal. The portfolio is every project the office runs, with status and capacity in one view.'],
  mc:['Monte Carlo simulation','Running the same uncertain process thousands of times with random reply times, then reading the spread of outcomes as a forecast range.']
 };
@@ -1800,7 +1800,7 @@ $('#weights').innerHTML = FEAT.map(([k, n]) => { const w = W[k], half = Math.abs
  s += `<line class="ax" x1="${L}" x2="${X(1)}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${Y(0)}"/>`;
  s += `<polyline fill="none" stroke="var(--slate)" stroke-width="2" points="${P.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}"/>`;
  P.forEach(p => s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${3 + p[2] / 30}" fill="var(--slate)"/>`);
- s += `<text class="lbl" x="${(L + X(1)) / 2}" y="${S - 4}" text-anchor="middle">Predicted on-time rate</text><text x="${L + 8}" y="${T + 12}" font-size="12.5" font-weight="700">Calibration</text><text class="lbl" x="${L + 8}" y="${T + 27}">observed vs predicted</text></svg>`;
+ s += `<text class="lbl" x="${(L + X(1)) / 2}" y="${S - 4}" text-anchor="middle">Predicted on-time rate</text><text x="${L + 8}" y="${T + 12}" font-size="12.5" font-weight="700">Calibration check</text><text class="lbl" x="${L + 8}" y="${T + 27}">illustrative, to run on BU data</text></svg>`;
  $('#calib').innerHTML = s;
 })();
 
@@ -2649,6 +2649,25 @@ function dossierHtml(x) {
 }
 
 /* ---- Forecast explanation ---- */
+/* Worked calculation for one dossier: facts × weights, added up, turned into a chance */
+function calcHtml(x) {
+ const f = feats(x), st = STAGES[x.stage], dl = days(x.internal);
+ const row = {
+  short:['Letters still needed', `${f.short} (has ${x.got} of ${x.need})`, 'Evaluator letter log'],
+  docs:['Open document issues', `${f.docs}${x.open.length ? ': ' + esc(x.open[0]) : ''}`, 'Dossier document check'],
+  over:['Time past stage target', `${Math.round(f.over * 100)}% over (${x.inStage} days in ${esc(st.n)}, target ${st.t})`, 'Days in stage ÷ stage target, minus 1'],
+  left:['Time left before deadline', `${f.left.toFixed(2)} × 30 days (${Math.max(0, dl)} days to ${fmt(x.internal)})`, 'Department internal deadline: school due date minus 7 days'],
+  stage:['Stages already complete', `${f.stage} of 7`, 'Dossier tracker stage']
+ };
+ const z = W.b0 + FEAT.reduce((a, [k]) => a + W[k] * f[k], 0), sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+ return `<ol class="calc-steps"><li><b>Read five facts</b> about where the dossier stands. Nothing about merit.</li><li><b>Multiply</b> each fact by its weight.</li><li><b>Add</b> the results to a starting point of ${sg(W.b0)}.</li><li><b>Turn the total into a chance</b> between 0% and 100%.</li></ol>
+ <div class="scroll"><table class="calc-t"><thead><tr><th>Fact</th><th>This dossier</th><th>Weight</th><th>Effect</th></tr></thead><tbody>
+ ${FEAT.map(([k]) => { const c = W[k] * f[k]; return `<tr><td><b>${row[k][0]}</b><small>${row[k][2]}</small></td><td>${row[k][1]}</td><td>${sg(W[k])}${k === 'left' ? ' per 30 days' : k === 'over' ? ' × share over' : ' each'}</td><td class="${c > 0 ? 'up' : c < 0 ? 'dn' : ''}"><b>${sg(c)}</b></td></tr>`; }).join('')}
+ <tr><td><b>Starting point</b><small>Same for every dossier</small></td><td></td><td></td><td><b>${sg(W.b0)}</b></td></tr>
+ <tr class="tot"><td colspan="3"><b>Total score</b></td><td><b>${sg(z)}</b></td></tr></tbody></table></div>
+ <div class="calc-f"><span>Chance = 1 ÷ (1 + e<sup>−score</sup>)</span><span>= 1 ÷ (1 + e<sup>${z >= 0 ? '−' : '+'}${Math.abs(z).toFixed(2)}</sup>)</span><b>= ${pct(1 / (1 + Math.exp(-z)))}</b></div>
+ <p class="calc-n"><b>About the weights.</b> They are set by hand for this sample. With BU’s past dossiers, I would fit them from real outcomes and check the accuracy before anyone relied on the forecast. It only times reminders and letter requests. It never judges a case.</p>`;
+}
 function whyHtml(x) {
  const mx = Math.max(...x.parts.map(p => Math.abs(p[1])), .5);
  const sorted = [...x.parts].sort((a, b) => a[1] - b[1]);
@@ -2659,6 +2678,7 @@ function whyHtml(x) {
  ${dpMeter(x.p, pcol(x.p), .5)}<p class="muted">The line marks 50%. A logistic model reads the dossier’s process status. ${pv('mod')} <button class="linkbtn" data-def="auc">How good is it?</button></p>
  ${dpH('What moves it')}<p class="muted" style="margin:0 0 6px">Each bar is one input. Green pushes the chance up and red pushes it down, from the average dossier.</p>
  <div>${sorted.map(p => { const half = Math.abs(p[1]) / mx * 50; return `<div class="contrib"><span>${p[0]}</span><div class="z"><i style="${p[1] < 0 ? `right:50%;width:${half}%;background:var(--red)` : `left:50%;width:${half}%;background:var(--green)`}"></i></div><b>${p[1] > 0 ? '+' : ''}${p[1].toFixed(2)}</b></div>`; }).join('')}</div>
+ <details class="calc"><summary>How it is calculated</summary>${calcHtml(x)}</details>
  ${dpH('What would change it')}
  ${lever('Now', x.p)}${L1 != null ? lever('One more letter counted', L1) : ''}${O1 != null ? lever('Each open issue closed', O1) : ''}${L1 == null && O1 == null ? '<p class="muted">Nothing open to close. The remaining risk is the calendar.</p>' : ''}
  ${dpH('Who can pull the lever')}${dpWho([x.need > x.got ? 'RP3' : 'RP4'])}
@@ -3370,5 +3390,16 @@ window.__BU = {DOS, LET, LATE, FC, REQ};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
 })();
 </script>
+<style id="calc-css">
+.calc{margin:12px 0;border:1px solid var(--line,#dfe1de);border-left:4px solid var(--accent,#9c1f2e);border-radius:10px;padding:8px 12px;background:#fff}
+.calc summary{cursor:pointer;font-weight:700;color:var(--accent,#9c1f2e);font-size:15px}
+.calc[open] summary{margin-bottom:8px}
+.calc-steps{margin:0 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:3px;font-size:14.5px}
+.calc-t{width:100%;border-collapse:collapse;font-size:14px}.calc-t th{text-align:left;font-size:12.5px;color:var(--muted,#56626a);border-bottom:1px solid var(--line,#dfe1de);padding:4px 6px}
+.calc-t td{padding:6px;border-bottom:1px solid #eef0ee;vertical-align:top}.calc-t td small{display:block;font-size:12px;color:var(--muted,#56626a)}
+.calc-t td.up b{color:#2f6f4f}.calc-t td.dn b{color:#b42318}.calc-t tr.tot td{border-top:2px solid var(--ink,#1f2a30);font-size:15px}
+.calc-f{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:10px 0;padding:8px 10px;background:#f7e9eb;border-radius:8px;font-size:15px}.calc-f b{font-size:19px;color:var(--accent,#9c1f2e)}
+.calc-n{margin:0;font-size:13.5px;color:var(--muted,#56626a)}
+</style>
 </body>
 </html>
