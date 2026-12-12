@@ -72,6 +72,32 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
 .upn{font-size:13.5px;color:var(--muted);flex:1;min-width:120px;word-break:break-word}
 .btn.sm{padding:7px 16px;font-size:14px}
 .upm{flex-basis:100%;font-size:13.5px}.upm.ok{color:#1f6b4f}.upm.bad{color:#9b1c1c}
+.ftag{display:inline-block;margin:4px 6px 0 0;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px}
+.ft-req{background:#f7e9eb;color:#7a1622}.ft-opt{background:#eef1f3;color:#3d4a52}.ft-none{background:transparent;color:var(--muted);font-weight:400;padding-left:0}
+.up[hidden]{display:none}
+.fsum{margin:4px 0 12px;font-size:14.5px;background:#faf6f6;border:1px solid #eedfe1;border-radius:8px;padding:7px 11px}.fsum b{color:#7a1622}
+a.upb{text-decoration:none}
+.dx{margin:0 0 10px}.dxh{font-size:16px;color:var(--navy);margin:14px 0 8px}
+.dxg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 8px}.dxg label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.dxg select,.dxin input,.dxt input,.dxt select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;color:inherit}
+.dxreq{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 14px;margin:6px 0 4px}
+.dxrh{margin:0 0 6px;font-weight:700;font-size:14.5px;color:var(--navy)}
+.dxreq ul{list-style:none;margin:0;padding:0}.dxreq li{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-top:1px solid #ecebe7;font-size:14px}
+.dxreq li em{font-style:normal;color:var(--muted);font-size:13px;text-align:right}.dxreq li.you span{font-weight:700}.dxreq li.you em{color:var(--navy);font-weight:700}
+.dxsrc{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.dxin{grid-column:1/-1;margin-top:2px;padding-top:8px;border-top:1px dashed var(--line);min-width:0}
+.dxck{display:grid;gap:4px;margin:6px 0}.dxck label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}.dxck input{margin-top:3px}
+.dxdate{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700}
+.dxmsg{display:block;font-size:13px;margin:4px 0}.dxmsg .ok{color:#1f6b4f;font-weight:700}.dxmsg .bad{color:#9b1c1c;font-weight:700}
+.dxlink{margin:6px 0 0;font-size:13px}
+.dxnote{font-size:13.5px;margin:0 0 6px}.dxsum{font-size:13.5px;margin:0 0 6px}
+.dxtw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 8px}
+.dxt{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}.dxt th{background:#f4f3f0;text-align:left;font-size:12.5px;padding:6px 8px}.dxt td{padding:5px 6px;border-top:1px solid #ecebe7;vertical-align:top}
+.dxt input,.dxt select{width:100%;padding:5px 7px;font-size:13.5px}
+.dxt tr.bad td{background:#fdf6f6}.dxflag em{display:inline-block;margin:3px 4px 0 0;font-style:normal;font-size:11.5px;font-weight:700;color:#9b1c1c;border:1.5px solid #e2a3aa;border-radius:20px;padding:0 7px;background:#fff}
+.dxdel{border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--muted)}
+@media(max-width:700px){.dxg{grid-template-columns:1fr}}
+.item>div{min-width:0}
 </style>
 </head>
 <body>
@@ -94,7 +120,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
  <section class="card"><h2><span class="num">2</span>Choose a checklist</h2><p class="hint">Not sure which one? Open the full checklist to see every item before you start.</p>
   <div class="pick"><div><label for="type">Checklist</label><select id="type"><option value="">Choose a checklist…</option></select></div><button class="btn ghost" id="viewAll" type="button">View the full checklist</button></div>
  </section>
- <section class="card fade" id="listCard" style="opacity:0;display:none"><h2><span class="num">3</span><span id="listTitle">Checklist</span></h2><p class="hint" id="listHint"></p>
+ <section class="card fade" id="listCard" style="opacity:0;display:none"><h2><span class="num">3</span><span id="listTitle">Checklist</span></h2><p class="hint" id="listHint"></p><p class="fsum" id="fsum"></p>
   <div class="progress" aria-hidden="true"><i id="bar"></i></div><div class="note" id="count" style="margin-top:-6px;margin-bottom:10px"></div>
   <div id="list"></div>
  </section>
@@ -114,16 +140,24 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
 (function(){
 /* Paste the Google Sheet receiver address here, or pass it in the link as ?api=... */
 const DEFAULT_API='';
+/* Microsoft 365 option: paste the Microsoft Forms upload link here, or pass it as ?ms=... (see SETUP_Microsoft_365.md) */
+const DEFAULT_MS='';
 const DEPTS=["Biomedical Genetics","Cardiovascular Medicine","Computational Biomedicine","Endocrinology, Diabetes, and Nutrition","Gastroenterology","General Internal Medicine","Geriatrics","Hematology and Medical Oncology","Infectious Disease","Nephrology","Preventive Medicine and Epidemiology","Pulmonary, Allergy, Sleep, and Critical Care Medicine","Rheumatology","Vascular Biology"];
 const FAP=["2026-12-03","2027-01-14","2027-02-11","2027-03-11","2027-04-15"];
+/* Which items need a file: req = file needed, opt = file welcome, anything else = no file, just tick */
+const FILE={'Offer letter signed':'req','Appointment paperwork':'req','Hospital credentialing':'opt','Compliance training':'req',
+ 'EIAR submitted':'opt',
+ 'BU CV dated within three months':'req','Personal statement (one page)':'req','Evaluator list, internal and external':'opt','Teaching and mentoring hours':'req','Grants and funding list':'req',
+ 'Committee convened':'opt','Job description reviewed':'opt','Posted widely':'opt','Review criteria documented':'opt','Uniform interview questions set':'opt','Search debrief held':'opt'};
+const FTAG={req:['📎 File needed','ft-req'],opt:['📎 File optional','ft-opt'],none:['No file needed. Just tick it.','ft-none']};
 const TYPES={
  onboarding:{t:'New faculty onboarding',s:'Your first 90 days',hint:'Tick each step that is done and add the date.',items:[
   ['Offer letter signed','Return the signed letter to the Chair’s office'],['Appointment paperwork','Forms and CV sent to Faculty Affairs'],['Hospital credentialing','Boston Medical Center or VA Boston, if you see patients'],['ID and IT access','Badge, email and system accounts'],['Compliance training','Required online modules'],['Mentor assigned','Name agreed with your section chief'],['Day 30 check-in','Meeting with your section chief or mentor'],['Day 90 check-in','Meeting with your section chief or mentor']],
   fields:[['StartDate','My start date','date']]},
  eiar:{t:'Outside activities (EIAR)',s:'Annual report status',hint:'Report status only. Your full External and International Activity Report goes to your dean.',items:[['EIAR submitted','I submitted my 2026 External and International Activity Report to my dean']],
   fields:[['ExternalEffortPct','Share of professional effort on external activities (%)','number'],['PreApprovalPending','Do any activities need pre-approval?','yesno'],['Note','Anything Faculty Affairs should know (optional, no confidential details)','text']]},
- dossier:{t:'Promotion dossier',s:'What you have ready',hint:'Tick the materials you have sent to your section administrator.',items:[
-  ['BU CV dated within three months','School format, all publications since your current rank'],['Personal statement (one page)','Teaching, research, clinical care and service'],['Evaluator list, internal and external','Arm’s-length evaluators at or above the proposed rank'],['Teaching and mentoring hours','Courses, learners and hours by year'],['Grants and funding list','Role, sponsor, dates and amount']],
+ dossier:{t:'Promotion or appointment dossier',s:'Built from BU requirements',hint:'Choose your action, then fill in and save each item you send. The department prepares the rest.',items:[
+  ['BU CV dated within three months','In the BU CV template, no more than three months old when the dossier goes to the Dean’s office'],['Personal statement (one page)','First person: research or scholarship, teaching and mentoring, service, with impact'],['Evaluator list, internal and external','People at or above the proposed rank who can judge your work']],
   fields:[['TargetFAPMeeting','Hoping for the FAP meeting of','fap'],['ProposedRank','Proposed rank','rank'],['Note','Notes (optional)','text']]},
  pubs:{t:'Publications',s:'Confirm your counts',hint:'Counts feed your promotion readiness. Your ORCID helps us check them.',items:[['List confirmed','My publication list on file is accurate (checked against PubMed)']],
   fields:[['Publications','Peer-reviewed publications, total','number'],['PubsAtRank','Since your current rank began','number'],['ORCID','ORCID iD (optional)','short']]},
@@ -143,7 +177,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const P=new URLSearchParams(location.search);
 const TO=P.get('to')||'sawatdee@me.com';
-const API=P.get('api')||store.get('domfa-api')||DEFAULT_API;
+const API=P.get('api')||store.get('domfa-api')||DEFAULT_API;const MS=P.get('ms')||DEFAULT_MS;
 const today=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 $('dept').innerHTML='<option value="">Choose…</option>'+DEPTS.map(d=>`<option>${esc(d)}</option>`).join('');
 ['id:fid','fn:fn','ln:ln','em:em','dept:dept'].forEach(x=>{const [k,i]=x.split(':');if(P.get(k))$(i).value=P.get(k)});
@@ -164,10 +198,14 @@ function openPreview(k){const opts=Object.entries(TYPES).map(([x,v])=>`<option v
 $('viewAll').onclick=()=>openPreview(type||'onboarding');
 
 /* ---------- checklist ---------- */
+const upRow=(it,i)=>{const k=FILE[it[0]]||'none';if(k==='none')return '';
+ if(MS)return `<div class="up"><a class="upb" href="${esc(MS)}" target="_blank" rel="noopener">📎 Upload with your BU login ↗</a><span class="upn">Opens the department’s Microsoft form. Choose <b>${esc(it[0])}</b>, attach the file and submit. Then tick this item.</span></div>`;
+ return `<div class="up"><label class="upb" for="u${i}">📎 Attach a file</label><input type="file" id="u${i}" class="upi" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><span class="upn" id="un${i}">No file yet</span><button type="button" class="btn sm" id="us${i}" data-save="${i}" disabled>Save</button><span class="upm" id="um${i}" role="status"></span></div>`;};
+
 function render(){
  const v=TYPES[type],c=$('listCard');if(!v){c.style.display='none';return}
- $('listTitle').textContent=v.t;$('listHint').textContent=v.hint;
- let h=v.items.map((it,i)=>(it[2]?`<div class="sect">${esc(it[2])}</div>`:'')+`<div class="item" id="it${i}"><input type="checkbox" id="c${i}" aria-label="${esc(it[0])}"><div><b>${esc(it[0])}</b><div class="why">${esc(it[1])}</div><span class="due" id="due${i}"></span></div><input type="date" id="d${i}" aria-label="Date for ${esc(it[0])}"><div class="up"><label class="upb" for="u${i}">📎 Attach a file</label><input type="file" id="u${i}" class="upi" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><span class="upn" id="un${i}">No file yet</span><button type="button" class="btn sm" id="us${i}" data-save="${i}" disabled>Save</button><span class="upm" id="um${i}" role="status"></span></div></div>`).join('');
+ $('listTitle').textContent=v.t;$('listHint').textContent=v.hint;{const n=v.items.length,nr=v.items.filter(x=>FILE[x[0]]==='req').length,op=v.items.filter(x=>FILE[x[0]]==='opt').length,no=n-nr-op,P=[];if(nr)P.push(`<b>${nr===n?'Every item needs a file':nr+' of '+n+' need a file'}</b>`);if(op)P.push(`<b>${op}</b> can take a file if you have one`);if(no)P.push(`<b>${no===n?'none need a file':no+' only need a tick'}</b>`);$('fsum').innerHTML=(nr||op)?'📎 Files: '+P.join(' · ')+(MS?'. Use <b>Upload with your BU login</b> on each item, then tick it.':'. Attach each file on its own item, then select <b>Save</b>.'):'<b>No files needed.</b> Just tick each item and submit.'}
+ let h=v.items.map((it,i)=>(it[2]?`<div class="sect">${esc(it[2])}</div>`:'')+`<div class="item" id="it${i}"><input type="checkbox" id="c${i}" aria-label="${esc(it[0])}"><div><b>${esc(it[0])}</b><div class="why">${esc(it[1])}</div><span class="ftag ${FTAG[FILE[it[0]]||'none'][1]}">${FTAG[FILE[it[0]]||'none'][0]}</span><span class="due" id="due${i}"></span></div><input type="date" id="d${i}" aria-label="Date for ${esc(it[0])}">${upRow(it,i)}</div>`).join('');
  if(v.fields)h+=`<div class="g2" style="margin-top:6px">${v.fields.map(f=>{const id='f_'+f[0];let ctl;
   if(f[2]==='number')ctl=`<input id="${id}" type="number" min="0" max="${f[0]==='ExternalEffortPct'?100:9999}">`;
   else if(f[2]==='yesno')ctl=`<select id="${id}"><option>No</option><option>Yes</option></select>`;
@@ -178,12 +216,72 @@ function render(){
   else if(f[2]==='text')ctl=`<textarea id="${id}"></textarea>`;else if(f[2]==='date')ctl=`<input id="${id}" type="date">`;else ctl=`<input id="${id}" type="text">`;
   return `<div class="row" style="${f[2]==='text'?'grid-column:1/-1':''}"><label for="${id}">${esc(f[1])}</label>${ctl}</div>`}).join('')}</div>`;
  if(v.fieldsFirst){const k=h.indexOf('<div class="g2" style="margin-top:6px">');if(k>0)h=h.slice(k).replace('margin-top:6px','margin:0 0 10px')+h.slice(0,k)}
- c.style.display='block';c.style.opacity=0;setTimeout(()=>{$('list').innerHTML=h;const sn=$('srcNote');sn&&sn.remove();c.style.opacity=1;wire();prefill();prog();updateDue();['f_StartDate','f_TargetFAPMeeting','f_PostingDate','f_HireStartDate'].forEach(x=>$(x)&&$(x).addEventListener('change',updateDue));const sp=$('f_SearchID');if(sp&&sp.tagName==='SELECT'){if(PICK!==null)sp.value=PICK;sp.addEventListener('change',()=>{PICK=sp.value;fillSearch(curSearch(ctx().r));updateDue()})}},120);
+ c.style.display='block';c.style.opacity=0;setTimeout(()=>{$('list').innerHTML=h;if(type==='dossier')dxBuild();const sn=$('srcNote');sn&&sn.remove();c.style.opacity=1;wire();prefill();prog();updateDue();['f_StartDate','f_TargetFAPMeeting','f_PostingDate','f_HireStartDate'].forEach(x=>$(x)&&$(x).addEventListener('change',updateDue));const sp=$('f_SearchID');if(sp&&sp.tagName==='SELECT'){if(PICK!==null)sp.value=PICK;sp.addEventListener('change',()=>{PICK=sp.value;fillSearch(curSearch(ctx().r));updateDue()})}},120);
 }
-function wire(){document.querySelectorAll('#list input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{const i=cb.id.slice(1),d=$('d'+i);if(cb.checked&&!d.value)d.value=today();$('it'+i).classList.toggle('done',cb.checked);prog();updateDue()}));document.querySelectorAll('#list input[type=date]').forEach(d=>d.addEventListener('change',updateDue))}
-function prog(){const a=[...document.querySelectorAll('#list input[type=checkbox]')],n=a.filter(x=>x.checked).length;$('bar').style.width=(a.length?n/a.length*100:0)+'%';$('count').textContent=`${n} of ${a.length} ticked`}
+function wire(){document.querySelectorAll('#list .item>input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{const i=cb.id.slice(1),d=$('d'+i);if(cb.checked&&!d.value)d.value=today();$('it'+i).classList.toggle('done',cb.checked);prog();updateDue()}));document.querySelectorAll('#list input[type=date]').forEach(d=>d.addEventListener('change',updateDue))}
+function prog(){const a=[...document.querySelectorAll('#list .item>input[type=checkbox]')],n=a.filter(x=>x.checked).length;$('bar').style.width=(a.length?n/a.length*100:0)+'%';$('count').textContent=`${n} of ${a.length} ticked`}
 $('type').addEventListener('change',e=>{type=e.target.value;render();progress()});
 
+
+/* ---------- Promotion dossier: a fillable form built from BU CAMed FAP requirements ---------- */
+const BU_LINKS={cv:['BU CV template (revised 11.25.2026)','https://www.bumc.bu.edu/camed/files/2026/11/BU-CV-format-Faculty-Full-name.2026.11.25.doc'],ps:['Personal statement template','https://www.bumc.bu.edu/camed/files/2026/04/Personal-Statement-Template.pdf'],ev:['Evaluator list example','https://www.bumc.bu.edu/camed/files/2026/10/Evaluator-List-for-INST-and-ASTP-10.08.2026.doc'],arm:['Arm’s length criteria','https://www.bumc.bu.edu/camed/files/2025/01/Arms-Length-criteria-12.15.22.pdf'],chkU:['FAP checklist, unmodified titles','https://www.bumc.bu.edu/camed/files/2025/01/Updated-Checklist_FAP_6.5.2024.pdf'],chkM:['FAP checklist, modified titles','https://www.bumc.bu.edu/camed/files/2026/10/Updated-Checklist_FAP_ModTitles_10.08.2026.pdf'],forms:['BU CAMed criteria, guidelines and forms','https://www.bumc.bu.edu/camed/offices-services/faculty-affairs-office/criteria-guidelines-and-forms/']};
+const DX={action:'promo',tt:'Unmodified',bumg:'no',ev:[]};
+const DXL=(k)=>`<a href="${BU_LINKS[k][1]}" target="_blank" rel="noopener">${esc(BU_LINKS[k][0])} ↗</a>`;
+const RANKS4=['Instructor','Assistant Professor','Associate Professor','Professor'];
+const REL=['None','Co-author','Mentor or former mentor','Active collaborator or co-investigator','Former trainee or supervisor','Close friend or family'];
+const RANKN={'Instructor':1,'Assistant Professor':2,'Associate Professor':3,'Professor':4,'Other':0};
+function dxRank(){const r=$('f_ProposedRank');return r?r.value:'Associate Professor'}
+function dxReq(){
+ const a=DX.action,tt=DX.tt,bumg=DX.bumg==='yes',rk=dxRank(),senior=/Associate|^Professor/.test(rk)&&rk!=='Assistant Professor';
+ let letters=0;
+ if(a==='promo'||a==='appt'){letters=rk==='Instructor'?0:senior?6:(bumg?1:3)}
+ const arm=senior&&tt==='Unmodified'&&letters>0;
+ const docs=[['Log sheet with the department vote','Department',''],['Chair’s cover letter','Chair','']];
+ if(a!=='secondary')docs.push(['CV in BU format','You','cv'],['Personal statement','You','ps']);else docs.push(['Updated CV in BU format','You','cv']);
+ if(letters>=3)docs.push(['Evaluator list','You suggest, the Chair finalizes','ev']);
+ if(letters>0)docs.push(['Solicitation letter','Chair',''],[letters+' letter'+(letters>1?'s':'')+' of evaluation','Evaluators, requested by the Chair','']);
+ if(a==='appt')docs.push(['Offer letter and affirmative action documents','Department (not needed for voluntary or non-compensated faculty)','']);
+ if(a==='appt'&&bumg)docs.push(['Salary letter and practice agreement','Department and BUMG','']);
+ if(a==='secondary')docs.push(['Votes from the secondary department on the log sheet','Department','']);
+ return {letters,arm,senior,docs,modified:tt!=='Unmodified'};
+}
+function dxBuild(){
+ const L=$('list');if(!L||$('dxtop'))return;
+ const g2=L.querySelector('.g2');
+ L.insertAdjacentHTML('afterbegin',`<div class="dx" id="dxtop"><h3 class="dxh">1. Your action</h3><div class="dxg"><label>What is this for?<select id="dx_action"><option value="promo">Promotion</option><option value="appt">Initial appointment</option><option value="title">Change in title</option><option value="secondary">Secondary appointment</option></select></label><label>Title type<select id="dx_tt"><option>Unmodified</option><option>Clinical</option><option>Research</option></select></label><label>Employed through BUMG?<select id="dx_bumg"><option value="no">No</option><option value="yes">Yes</option></select></label></div><div id="dxfields"></div><div class="dxreq" id="dxreq"></div><h3 class="dxh">2. What you send</h3></div>`);
+ if(g2){g2.style.marginTop='0';$('dxfields').appendChild(g2)}
+ ['dx_action','dx_tt','dx_bumg'].forEach(id=>{const k={dx_action:'action',dx_tt:'tt',dx_bumg:'bumg'}[id];$(id).value=DX[k];$(id).onchange=()=>{DX[k]=$(id).value;dxDraw()}});
+ const pr=$('f_ProposedRank');if(pr&&!pr.querySelector('option[value="Instructor"]')&&!/Instructor/.test(pr.innerHTML))pr.insertAdjacentHTML('afterbegin','<option>Instructor</option>');if(pr)pr.addEventListener('change',dxDraw);
+ const fp=$('f_TargetFAPMeeting');if(fp)fp.addEventListener('change',dxDraw);
+ const it0=$('it0'),it1=$('it1'),it2=$('it2');
+ const put=(it,html)=>{if(!it)return;const up=it.querySelector('.up');if(up)up.insertAdjacentHTML('beforebegin',html);else it.insertAdjacentHTML('beforeend',html)};
+ const ck=(id,items)=>`<div class="dxck">${items.map((t,j)=>`<label><input type="checkbox" data-dxc="${id}${j}"> ${esc(t)}</label>`).join('')}</div>`;
+ put(it0,`<div class="dxin"><label class="dxdate">Date on your CV <input type="date" id="dx_cvdate"></label><span id="dx_cvmsg" class="dxmsg"></span>${ck('cv',['Uses the current BU CV template','Every BU entry says “Boston University Chobanian & Avedisian School of Medicine”','Items run oldest to newest, 12-point font','Your name in bold in publications','No submitted or in-revision manuscripts listed'])}<p class="dxlink">${DXL('cv')}</p></div>`);
+ put(it1,`<div class="dxin">${ck('ps',['One page (two only in extraordinary cases)','Written in the first person','Covers only the time since your last promotion','Includes CAMed or BU committee service'])}<p class="dxlink">${DXL('ps')}</p></div>`);
+ put(it2,`<div class="dxin"><p class="dxnote"><b>Do not contact evaluators yourself.</b> The Chair or the committee sends every request. Fill in the table, then select Save.</p><div class="dxsum" id="dx_evsum"></div><div class="dxtw"><table class="dxt"><thead><tr><th>Name</th><th>Rank</th><th>Institution</th><th>Email</th><th>Relationship to you</th><th></th></tr></thead><tbody id="dx_evb"></tbody></table></div><button type="button" class="btn ghost sm" id="dx_add">+ Add an evaluator</button><p class="dxlink">${DXL('ev')} · ${DXL('arm')}</p></div>`);
+ if(!DX.ev.length)DX.ev=[{},{},{}];
+ $('dx_add').onclick=()=>{DX.ev.push({});dxEv()};
+ $('dx_evb').addEventListener('input',e=>{const el=e.target.closest('[data-ev]');if(!el)return;const [r,k]=el.dataset.ev.split('|');DX.ev[+r][k]=el.value;dxEvSum();dxEvFlags(+r)});
+ $('dx_evb').addEventListener('change',e=>{const el=e.target.closest('[data-ev]');if(!el)return;const [r,k]=el.dataset.ev.split('|');DX.ev[+r][k]=el.value;dxEvSum();dxEvFlags(+r)});
+ $('dx_evb').addEventListener('click',e=>{const b=e.target.closest('[data-evdel]');if(!b)return;DX.ev.splice(+b.dataset.evdel,1);if(!DX.ev.length)DX.ev.push({});dxEv()});
+ $('dx_cvdate').addEventListener('change',dxCv);
+ dxEv();dxDraw();
+}
+function dxEv(){const b=$('dx_evb');if(!b)return;b.innerHTML=DX.ev.map((r,i)=>`<tr id="dxr${i}"><td><input data-ev="${i}|n" value="${esc(r.n||'')}" aria-label="Evaluator ${i+1} name" placeholder="Full name"></td><td><select data-ev="${i}|r" aria-label="Evaluator ${i+1} rank">${['','Assistant Professor','Associate Professor','Professor','Other'].map(o=>`<option${(r.r||'')===o?' selected':''}>${o}</option>`).join('')}</select></td><td><input data-ev="${i}|i" value="${esc(r.i||'')}" aria-label="Evaluator ${i+1} institution" placeholder="University"></td><td><input type="email" data-ev="${i}|e" value="${esc(r.e||'')}" aria-label="Evaluator ${i+1} email" placeholder="name@university.edu"></td><td><select data-ev="${i}|rel" aria-label="Evaluator ${i+1} relationship">${REL.map(o=>`<option${(r.rel||'None')===o?' selected':''}>${o}</option>`).join('')}</select><span class="dxflag" id="dxf${i}"></span></td><td><button type="button" class="dxdel" data-evdel="${i}" aria-label="Remove evaluator ${i+1}">×</button></td></tr>`).join('');DX.ev.forEach((r,i)=>dxEvFlags(i));dxEvSum()}
+function dxEvOk(r){const q=dxReq(),need=RANKN[dxRank()]||0,flags=[];if(!r.n)return {ok:false,flags};if(r.r&&RANKN[r.r]<need)flags.push('Below the proposed rank');if(q.arm&&r.rel&&r.rel!=='None')flags.push('Not arm’s length');if(q.arm&&/boston university|\bbu\b|bumc/i.test(r.i||''))flags.push('Inside BU');return {ok:!flags.length,flags}}
+function dxEvFlags(i){const f=$('dxf'+i);if(!f)return;const o=dxEvOk(DX.ev[i]);f.innerHTML=o.flags.map(x=>`<em>${esc(x)}</em>`).join('');$('dxr'+i)&&$('dxr'+i).classList.toggle('bad',o.flags.length>0)}
+function dxEvSum(){const s=$('dx_evsum');if(!s)return;const q=dxReq(),named=DX.ev.filter(r=>r.n),ok=named.filter(r=>dxEvOk(r).ok).length;
+ const us=$('us2');if(us&&!MS)us.disabled=!(named.length||($('u2')&&$('u2').files.length));
+ s.innerHTML=q.letters>=3?`<b>${ok}</b> eligible of <b>${named.length}</b> named. BU needs <b>${q.letters} letters</b>${q.arm?', all <b>arm’s length</b> from outside BU':q.modified&&q.senior?', 3 from outside BU (arm’s length not required)':''}. Suggest about <b>${q.letters*2}</b> names, since some evaluators decline.`:'An evaluator list is not required for this action.'}
+function dxCv(){const v=$('dx_cvdate')&&$('dx_cvdate').value,m=$('dx_cvmsg');if(!m)return;const fp=$('f_TargetFAPMeeting'),sch=fp&&CYC[fp.value];if(!v){m.textContent='';return}
+ if(sch){const lim=add(sch,-91),okd=v>=lim;m.innerHTML=okd?`<span class="ok">✓ Recent enough for the ${fmt(fp.value)} meeting.</span>`:`<span class="bad">Too old. For the ${fmt(fp.value)} meeting, date it on or after ${fmt(lim)}.</span>`}else m.innerHTML='<span>Choose your target FAP meeting to check the date.</span>'}
+function dxDraw(){const q=dxReq(),r=$('dxreq');if(!r)return;
+ r.innerHTML=`<p class="dxrh">What BU requires for this action</p><ul>${q.docs.map(d=>`<li class="${d[1]==='You'||/^You/.test(d[1])?'you':''}"><span>${esc(d[0])}</span><em>${esc(d[1])}</em></li>`).join('')}</ul><p class="dxsrc">From the ${DXL(DX.tt==='Unmodified'?'chkU':'chkM')} and ${DXL('forms')}. Department administrators upload the full dossier to ADAPT.</p>`;
+ const it1=$('it1'),it2=$('it2');if(it1)it1.style.display=DX.action==='secondary'?'none':'';if(it2)it2.style.display=q.letters>=3?'':'none';
+ const lp=document.querySelector('[data-dxc="ps2"]');if(lp)lp.closest('label').style.display=DX.action==='promo'?'':'none';
+ dxEvSum();DX.ev.forEach((x,i)=>dxEvFlags(i));dxCv()}
+function dxCsv(){const rows=[['Name','Rank','Institution','Email','Relationship','Flags']].concat(DX.ev.filter(r=>r.n).map(r=>[r.n,r.r||'',r.i||'',r.e||'',r.rel||'None',dxEvOk(r).flags.join('; ')]));return rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function dxData(){if(type!=='dossier')return null;const c=p=>[...document.querySelectorAll(`[data-dxc^="${p}"]`)].filter(x=>x.checked).map(x=>x.parentElement.textContent.trim());return {action:DX.action,titleType:DX.tt,bumg:DX.bumg,proposedRank:dxRank(),cvDate:($('dx_cvdate')||{}).value||'',cvChecks:c('cv'),psChecks:c('ps'),evaluators:DX.ev.filter(r=>r.n),required:dxReq().docs.map(d=>d[0]+' ('+d[1]+')')}}
 
 /* ---------- attach a file to an item, then Save ---------- */
 const FMAX = 10 * 1024 * 1024;
@@ -196,13 +294,15 @@ async function saveItem(i, btn) {
  const fac = {id: $('fid').value.trim().toUpperCase(), first: $('fn').value.trim(), last: $('ln').value.trim(), email: $('em').value.trim(), dept: $('dept').value};
  const say = (h, k) => { m.innerHTML = h; m.className = 'upm ' + (k || ''); };
  if (!/^F-\d{4}$/.test(fac.id) || !fac.last) { say('Add your <b>name and Faculty ID</b> at the top first.', 'bad'); return; }
- if (!fs.length) return;
+ const evRows = type === 'dossier' && i === 2 && DX.ev.some(r => r.n);
+ if (!fs.length && !evRows) return;
  if (fs.some(x => x.size > FMAX)) { say('Each file must be <b>under 10 MB</b>.', 'bad'); return; }
  btn.disabled = true; btn.textContent = 'Saving…';
  const tick = () => { const c = $('c' + i); c.checked = true; if (!$('d' + i).value) $('d' + i).value = today(); c.dispatchEvent(new Event('change', {bubbles: true})); };
  const who = fac.first + ' ' + fac.last + ' (' + fac.id + ')', subj = it[0] + ' · ' + who;
  try {
   const files = await Promise.all(fs.map(async x => ({name: x.name, mime: x.type || 'application/octet-stream', data: await b64f(x)})));
+  if (evRows) files.push({name: 'Evaluator suggestions - ' + fac.last + '.csv', mime: 'text/csv', data: btoa(unescape(encodeURIComponent(dxCsv())))});
   if (API) {
    const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'file', type, typeLabel: v.t, item: it[0], faculty: fac, files})});
    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Not saved');
@@ -214,7 +314,7 @@ async function saveItem(i, btn) {
    files.forEach(x => { const nm = x.name.replace(/["\r\n]/g, ''); parts.push('--' + B, `Content-Type: ${x.mime}; name="${nm}"`, `Content-Disposition: attachment; filename="${nm}"`, 'Content-Transfer-Encoding: base64', '', wrap76(x.data)); });
    parts.push('--' + B + '--', '');
    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([parts.join('\r\n')], {type: 'message/rfc822'})); a.download = ('Send to Faculty Affairs - ' + it[0]).replace(/[^\w ,.-]+/g, '').slice(0, 70) + '.eml'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-   tick(); say('✓ <b>Ready to send.</b> Open the email that just downloaded and select <b>Send</b>. It goes to Faculty Affairs with your file attached.', 'ok');
+   tick(); say('✓ <b>Ready to send.</b> Open the email that just downloaded. It opens in Outlook as a ready message to Faculty Affairs with your file attached. Select <b>Send</b>.', 'ok');
   }
  } catch (err) { say('Not saved: ' + esc(err.message) + '. Try again, or email it to <b>' + esc(TO) + '</b>.', 'bad'); }
  btn.disabled = false; btn.textContent = 'Save';
@@ -225,7 +325,7 @@ function collect(){
  v.items.forEach((it,i)=>{items[it[0]]=$('c'+i).checked?($('d'+i).value||today()):''});
  (v.fields||[]).forEach(f=>{const el=$('f_'+f[0]);items[f[0]]=el?String(el.value).trim():''});
  const c=ctx(),due={};v.items.forEach(it=>{const x=dueOf(type,it[0],c);if(x)due[it[0]]=x});
- return {v:1,type,typeLabel:v.t,due,submitted:new Date().toISOString(),faculty:{id:$('fid').value.trim().toUpperCase(),first:$('fn').value.trim(),last:$('ln').value.trim(),email:$('em').value.trim(),dept:$('dept').value},items};
+ return {v:1,type,typeLabel:v.t,due,submitted:new Date().toISOString(),faculty:{id:$('fid').value.trim().toUpperCase(),first:$('fn').value.trim(),last:$('ln').value.trim(),email:$('em').value.trim(),dept:$('dept').value},items,dossierForm:dxData()||undefined};
 }
 function validate(){
  const m=[];if(!/^F-\d{4}$/i.test($('fid').value.trim()))m.push('a Faculty ID like F-1001');if(!$('fn').value.trim()||!$('ln').value.trim())m.push('your first and last name');
@@ -284,7 +384,7 @@ function allDue(){const c=ctx(),r=c.r,L=[];
  return L.sort((a,b)=>a.due.localeCompare(b.due))}
 function progress(){const id=$('fid').value.trim().toUpperCase(),pc=$('progCard');if(!/^F-\d{4}$/.test(id)){pc.style.display='none';return}
  const c=ctx(),r=c.r,T=[];
- const curN=()=>{const a=[...document.querySelectorAll('#list input[type=checkbox]')];return [a.filter(x=>x.checked).length,a.length]};
+ const curN=()=>{const a=[...document.querySelectorAll('#list .item>input[type=checkbox]')];return [a.filter(x=>x.checked).length,a.length]};
  const tile=(k,lab,val,p)=>`<button class="tile" type="button" data-t="${k}"><span class="l">${lab}</span><b>${esc(val)}</b><div class="mbar"><i style="width:${Math.round(p*100)}%"></i></div></button>`;
  {const v=TYPES.onboarding,n=type==='onboarding'?curN()[0]:(r&&r.onb?v.items.filter(it=>r.onb[it[0]]).length:0);T.push(tile('onboarding','Onboarding',(type==='onboarding'||(r&&r.onb))?`${n} of ${v.items.length} steps`:'Not open',n/v.items.length))}
  {const s=type==='eiar'?($('c0')&&$('c0').checked?'Submitted (this form)':'Not started'):(r&&r.eiar?r.eiar.status:'Not started');T.push(tile('eiar','Outside activities 2026',s,s==='Not started'?0:1))}
