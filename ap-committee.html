@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A&amp;P Committee · Dossiers and email kit · Department of Medicine</title>
+<style>
+:root{--red:#7a1622;--red2:#9c2333;--pale:#f7e9eb;--ink:#1f2a30;--muted:#56626a;--line:#e3dfda;--bg:#f7f6f3;--ok:#1f6b4f;--okp:#e6f2ec;--warn:#8a5a00;--warnp:#fbf1dc;--bad:#9b1c1c;--badp:#fbeaea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cambria,Georgia,'Times New Roman',serif}
+a{color:var(--red)}
+button{font:inherit;cursor:pointer}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.hd{max-width:1120px;margin:0 auto;padding:22px 24px 0}
+.eyebrow{margin:0;font-size:13px;font-weight:700;color:var(--red)}
+h1{margin:4px 0 2px;font-size:30px;line-height:1.2}
+.lead{margin:0 0 4px;color:var(--muted);max-width:760px}
+.by{font-size:13.5px;color:var(--muted);margin:0 0 12px}.by b{color:var(--ink)}
+nav.tabs{display:flex;gap:4px;max-width:1120px;margin:0 auto;padding:0 24px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px 10px;font-size:16.5px;color:var(--muted);white-space:nowrap}
+nav.tabs button.on{color:var(--red);border-color:var(--red);font-weight:700}
+main{max-width:1120px;margin:0 auto;padding:22px 24px 60px}
+.view{display:none;transition:opacity .16s ease}.view.on{display:block}.view.fade{opacity:0}
+h2{margin:0 0 4px;font-size:24px}
+.sub{margin:0 0 16px;color:var(--muted)}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.sum span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.sum b{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.dos h3{margin:0;font-size:19px}
+.dos .meta{color:var(--muted);font-size:14.5px;margin:2px 0 10px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.chip.risk{background:var(--badp);color:var(--bad)}.chip.watch{background:var(--warnp);color:var(--warn)}.chip.ok{background:var(--okp);color:var(--ok)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:15px;margin:0 0 10px}.dl dt{color:var(--muted)}.dl dd{margin:0}
+.bar{height:8px;background:#eee7e4;border-radius:4px;overflow:hidden;margin:3px 0 0;max-width:180px}.bar i{display:block;height:100%;background:var(--red)}
+.open{margin:0 0 10px;padding-left:18px;font-size:15px}.open li{margin:2px 0}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.btn{background:var(--red);color:#fff;border:1px solid var(--red);border-radius:8px;padding:7px 13px;font-size:14.5px}
+.btn.ghost{background:#fff;color:var(--red)}
+.btn:hover{background:var(--red2)}.btn.ghost:hover{background:var(--pale)}
+.btn:focus-visible,nav.tabs button:focus-visible,.scn:focus-visible,.tone button:focus-visible{outline:3px solid #d58d97;outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.filters button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14.5px;color:var(--ink)}
+.filters button.on{background:var(--red);border-color:var(--red);color:#fff}
+.scn{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink)}
+.scn:hover{border-color:#d9b3b9;background:#fffafa}
+.scn .aud{font-size:12.5px;font-weight:700;color:var(--red)}
+.scn b{display:block;font-size:17px;margin:2px 0 4px}
+.scn span.s{display:block;font-size:14.5px;color:var(--muted)}
+.scn span.go{display:block;font-size:13.5px;color:var(--red);margin-top:8px;font-weight:700}
+dialog{overflow:auto;border:0;border-radius:14px;padding:0;width:min(920px,96vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink)}
+dialog::backdrop{background:rgba(31,42,48,.45)}
+.dh{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:12px;align-items:flex-start;z-index:2}
+.dh h3{margin:0;font-size:21px;flex:1}.dh .aud{display:block;font-size:13px;color:var(--red);font-weight:700}
+.x{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px}
+.db{padding:16px 20px 20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.two .card{padding:12px 14px}.two h4{margin:0 0 4px;font-size:15.5px;color:var(--red)}.two ul{margin:0;padding-left:18px;font-size:14.5px}
+.lbl{font-size:13.5px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.tone{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.tone button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14.5px;color:var(--ink)}
+.tone button.on{background:var(--red);border-color:var(--red);color:#fff}
+.tone button small{font-size:11.5px;opacity:.85}
+.when{font-size:14px;color:var(--muted);margin:0 0 12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 12px;margin:0 0 12px}
+.fields label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.fields input,.fields select{font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--ink);background:#fff}
+.mail{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.mh{background:#faf8f6;border-bottom:1px solid var(--line);padding:10px 16px;font-size:14.5px}
+.mh div{margin:2px 0}.mh span{display:inline-block;width:62px;color:var(--muted)}
+.mb{padding:14px 16px;font-size:15.5px}.mb p{margin:0 0 11px}.mb b{color:var(--red)}
+mark.ph{background:#fff1b8;color:var(--ink);border-radius:3px;padding:0 2px}
+.mact{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;align-items:center}
+.ok-msg{font-size:14px;color:var(--ok);font-weight:700}
+.srcs{font-size:13px;color:var(--muted);margin:12px 0 0}.srcs a{margin-right:10px}
+.guide h3{margin:0 0 6px;font-size:19px}
+.habits{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.habits .card b{display:block;font-size:16.5px;color:var(--red);margin:0 0 4px}.habits .card p{margin:0;font-size:14.5px}
+.rhythm{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:8px 0 18px;counter-reset:r}
+.rhythm div{position:relative;padding:34px 12px 10px;border-top:4px solid var(--red);font-size:14.5px}
+.rhythm div::before{counter-increment:r;content:counter(r);position:absolute;top:-16px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.rhythm b{display:block;font-size:16px}
+.rhythm div:nth-child(2){border-color:#b4505d}.rhythm div:nth-child(3){border-color:#c98a1a}.rhythm div:nth-child(4){border-color:#5b2a33}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 18px}
+table.t th,table.t td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{background:#faf8f6;font-size:13.5px;color:var(--muted)}
+.cause{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:0 0 18px}
+.cause .card b{display:block;font-size:16px;margin:0 0 3px}.cause .card p{margin:0 0 6px;font-size:14.5px}.cause .card small{font-size:12.5px}
+footer{max-width:1120px;margin:0 auto;padding:0 24px 30px;font-size:13px;color:var(--muted)}
+@media(max-width:700px){h1{font-size:24px}.two{grid-template-columns:1fr}.rhythm{grid-template-columns:1fr 1fr;row-gap:22px}.grid{grid-template-columns:1fr}main,.hd{padding-left:14px;padding-right:14px}nav.tabs{padding:0 8px}.db{padding:14px}.dh{padding:12px 14px}}
+
+.rts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 16px}
+.rt .rth{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px}.rt .rth b{font-size:19px;color:var(--red)}.rt .rth span{font-size:14px;color:var(--muted)}.rt .rth em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--ok)}
+.rt ul{list-style:none;margin:0;padding:0}.rt li{border-top:1px solid var(--line);padding:7px 0}
+.rt label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}.rt input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--red)}
+.rt label b{display:block;font-size:15px}.rt label small{display:block;font-size:13.5px;color:var(--muted)}
+.rt input:checked+span b{text-decoration:line-through;color:var(--muted)}
+.rtcal{margin:8px 0 0;font-size:13.5px;border-top:1px solid var(--line);padding-top:8px}
+.two2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.ch{margin:0 0 8px;font-size:19px}
+.plist{list-style:none;margin:0;padding:0}.plist li{display:grid;grid-template-columns:150px 1fr auto;gap:10px;padding:9px 4px;border-top:1px solid var(--line);align-items:start}
+.plist li.soon{background:#fdf6f7}
+.pd b{display:block;color:var(--red);font-size:15px}.kd{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.k-due{background:var(--warnp);color:var(--warn)}.k-meet{background:var(--pale);color:var(--red)}.k-dead{background:var(--badp);color:var(--bad)}.k-fap{background:#e8eef5;color:#2c4a6b}
+.pt b{display:block;font-size:15px}.pt small b{display:inline;font-size:inherit;color:var(--ink)}.pt small{display:block;font-size:13.5px;color:var(--muted)}
+.cal-one{display:flex;gap:5px}.cal-one a{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;text-decoration:none;white-space:nowrap}
+.calset{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;margin:0 0 10px}.calset label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.calset input,.calset select{font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff;color:var(--ink)}
+.calinc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:14.5px}.calinc input{accent-color:var(--red)}
+.howto summary{cursor:pointer;font-weight:700;color:var(--red);font-size:14.5px}.howto ul{margin:6px 0 0;padding-left:20px;font-size:14px}
+.pf{margin:2px 0 14px;border:1px solid var(--line);border-radius:10px;background:#faf8f6;overflow:hidden}
+.pfh{display:block;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--red);font-size:14.5px}
+.pf table{border-collapse:collapse;width:100%;font-size:14.5px}.pf th{text-align:left;font-weight:400;color:var(--muted);padding:5px 12px;white-space:nowrap;vertical-align:top;width:1%}.pf td{padding:5px 12px;word-break:break-word}
+@media(max-width:900px){.rts{grid-template-columns:1fr}.two2{grid-template-columns:1fr}}
+@media(max-width:700px){.plist li{grid-template-columns:1fr}.calset{grid-template-columns:1fr 1fr}.pf th{white-space:normal}}
+
+.plist li{display:block;padding:0;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:160px 1fr auto;gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;padding:11px 6px;color:var(--ink)}
+.prow:hover{background:#fffafa}.prow.soon{background:#fdf6f7}
+.pd small{display:block;font-size:13px;color:var(--muted)}
+.pgo{font-size:13.5px;color:var(--red);font-weight:700;white-space:nowrap}
+.hint2{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+.dsum{font-size:16px;margin:0 0 14px}
+.mtg{margin:0 0 14px;padding:12px 14px}
+.pitems{display:grid;gap:10px;margin:0 0 14px}
+.pit{padding:12px 14px}.pith{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.pith b{font-size:17px}.pith small{width:100%;color:var(--muted);font-size:13.5px}
+.pitw{margin:6px 0 8px;font-size:15px}.pitw span{color:var(--muted)}
+.pfd{margin:0 0 10px}.pfd summary{cursor:pointer;font-weight:700;color:var(--red);font-size:14.5px;margin:0 0 6px}
+.dpre{white-space:pre-wrap;font:13.5px/1.5 Cambria,Georgia,serif;background:#faf8f6;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+a.btn{text-decoration:none;display:inline-block}
+.bk{margin:0 0 12px}
+.pfa{font-weight:700;text-decoration:none;border-bottom:1px solid #d9b3b9}
+.att{font-size:14px;display:inline-flex;gap:6px;align-items:center}.att input{accent-color:var(--red)}
+@media(max-width:700px){.prow{grid-template-columns:1fr}.pgo{justify-self:start}}
+
+.stake{border:1px solid #e9b8bd;background:#fdf1f2;border-left:5px solid var(--bad);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.stake.watch{border-color:#ecd5a6;border-left-color:var(--warn);background:#fdf8ee}
+.stake>b{display:block;color:var(--bad);font-size:15.5px;margin:0 0 4px}.stake.watch>b{color:var(--warn)}
+.stake ul{margin:0 0 4px;padding-left:18px;font-size:14.5px}.stake li{margin:3px 0}.stake li b{color:var(--ink)}
+.stake small{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.view{transition:none}}
+@media print{header nav,.acts,.mact{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hd">
+  <p class="eyebrow">Department of Medicine · Appointments and Promotions Committee</p>
+  <h1>Dossiers and email kit for the Co-Chairs</h1>
+  <p class="lead">Where each open dossier stands, what is holding it, and a ready email for each situation, in the tone you choose.</p>
+  <p class="by"><b>Work sample by Narissara Khomkhai</b> · Synthetic data, as of December 11, 2026 · Policies cited link to BU’s own pages</p>
+ </div>
+ <nav class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" data-v="pri" class="on" aria-selected="true">Coming dates</button>
+  <button type="button" role="tab" data-v="dos" aria-selected="false">Dossiers</button>
+  <button type="button" role="tab" data-v="mail" aria-selected="false">Email templates</button>
+  <button type="button" role="tab" data-v="guide" aria-selected="false">Communication guide</button>
+ </nav>
+</header>
+<main>
+ <section class="view on" id="v-pri" role="tabpanel">
+  <h2>Coming dates</h2>
+  <p class="sub">Select a date for <b>the details</b>, <b>each faculty profile</b>, <b>a ready email for that case</b>, and <b>an invite with everything in it</b>, including the meeting link.</p>
+  <div class="sum" id="psum"></div>
+  <div class="two2"><div class="card"><ol class="plist" id="pdates"></ol></div><div class="card"><h3 class="ch">Add to your calendars</h3><div id="pcal"></div></div></div>
+ </section>
+ <section class="view" id="v-dos" role="tabpanel">
+  <h2>Open dossiers</h2>
+  <p class="sub">Each card shows the <b>department deadline</b>, the letters and <b>what is still missing</b>. Select an action to open a ready email, already filled in.</p>
+  <div class="sum" id="dsum"></div>
+  <div class="grid" id="dgrid"></div>
+ </section>
+ <section class="view" id="v-mail" role="tabpanel">
+  <h2>Email templates</h2>
+  <p class="sub">21 situations that often meet pushback. Each one opens with <b>why it happens</b>, <b>how to respond</b>, and the email in five tones. <b>Diplomatic</b> is the default.</p>
+  <div class="filters" id="filt"></div>
+  <div class="grid" id="sgrid"></div>
+ </section>
+ <section class="view guide" id="v-guide" role="tabpanel">
+  <h2>Communication guide</h2>
+  <p class="sub">A short guide for any dossier email: four habits, a follow-up rhythm, and how to pick a tone.</p>
+  <h3>Four habits that lower pushback</h3>
+  <div class="habits">
+   <div class="card"><b>One ask, one date</b><p>Put the single item and the date in the first two lines, in bold. Long emails with several asks get answered last.</p></div>
+   <div class="card"><b>Say what the date protects</b><p>“So your dossier stays in Cycle 7” lands better than “the deadline is firm.”</p></div>
+   <div class="card"><b>Offer one concrete help</b><p>A 15-minute call, a template, or a draft to react to. It turns a demand into support.</p></div>
+   <div class="card"><b>Assume good intent</b><p>Most delays come from clinical load or unclear rules, not resistance. Start from that, and save firm wording for the third touch.</p></div>
+  </div>
+  <h3>Follow-up rhythm</h3>
+  <div class="rhythm">
+   <div><b>Day 0 · Ask</b>Diplomatic. The item, the date and why.</div>
+   <div><b>Day 7 · Reminder</b>Warm or Neutral. Offer help.</div>
+   <div><b>Day 14 · Firm</b>Say what happens if the date passes.</div>
+   <div><b>Day 21 · Escalate</b>Copy the Chair. Ask for a decision, not blame.</div>
+  </div>
+  <h3>Choosing a tone</h3>
+  <table class="t"><thead><tr><th>Tone</th><th>Use it when</th><th>Best for</th></tr></thead><tbody id="tonet"></tbody></table>
+  <h3>Where pushback usually comes from</h3>
+  <p class="sub">What faculty affairs offices and published studies most often name.</p>
+  <div class="cause" id="causes"></div>
+ </section>
+</main>
+<footer>Synthetic data for illustration. Email addresses and names are placeholders. BU policy details link to the school’s Faculty Affairs pages. Check the current version before relying on them.</footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button class="x" type="button" id="dx">Close ×</button></div><div class="db" id="dbody"></div></dialog>
+<script>
+/* Scenarios: why pushback happens, how to respond, and the email in five tones.
+   **bold** marks the keys a reader scans for. [Field] is filled from the boxes above the email. */
+const SRC = {
+ faq: ['BU CAMed Promotions FAQs (2026)', 'https://www.bumc.bu.edu/facdev-medicine/files/2026/07/BU-CAMed-Promotions_FAQs_2026.07.27.V4.pdf'],
+ arm: ['BU CAMed arm’s length criteria', 'https://www.bumc.bu.edu/camed/files/2025/01/Arms-Length-criteria-12.15.22.pdf'],
+ forms: ['BU CAMed FAP criteria, guidelines and forms', 'https://www.bumc.bu.edu/camed/offices-services/faculty-affairs-office/criteria-guidelines-and-forms/'],
+ guide: ['BU CAMed Guidelines for Faculty Appointments and Promotions', 'https://www.bumc.bu.edu/camed/guidelines-for-faculty-appointments-promotions-in-the-bu-chobanian-avedisian-school-of-medicine/'],
+ az: ['University of Arizona: common problems on promotion dossiers', 'https://facultyaffairs.arizona.edu/content/common-problems-promotion-dossiers'],
+ psu: ['Penn State HHD: external reviewer FAQ', 'https://hhd.psu.edu/node/125601'],
+ unc: ['UNC Faculty Affairs: dossier preparation tips', 'https://facultyaffairs.unc.edu/wp-content/uploads/sites/1353/2023/10/Dossier-Preparation-Tips.pdf'],
+ osu: ['Oregon State: promotion and tenure FAQ', 'https://facultyaffairs.oregonstate.edu/promotion-and-tenure-frequently-asked-questions'],
+ stanfordCoi: ['Stanford Medicine: leading review actions (conflict of interest)', 'https://med.stanford.edu/academicaffairs/faculty/resources-for-department-chairs-and-AP-leads/Leading-Professoriate-and-Clinician-Educator-Review-Actions.html'],
+ stanfordAnn: ['Stanford Medicine: preparing for promotion review', 'https://med.stanford.edu/academicaffairs/faculty/promotion-reappointment/promotion-review.html'],
+ cte: ['CJEM: the promotion dilemma for clinician teachers', 'https://www.cambridge.org/core/product/9E62D29B77AA8816BB188580E8668F21'],
+ stfm: ['Family Medicine (2023): what chairs can do to raise promotion rates', 'https://journals.stfm.org/familymedicine/2023/may/schiel-2022-0135/']
+};
+const AUD = {fac: 'Faculty member', chief: 'Section chief', admin: 'Section administrator', eval: 'Evaluator', comm: 'Committee member', lead: 'Chair and school'};
+const F = (k, label, def) => ({k, label, def});
+const SCN = [
+/* ---------- faculty member ---------- */
+{id: 'f-late', aud: 'fac', t: 'Materials are late before the department deadline', s: 'A personal statement, CV or other item has not arrived and the department deadline is close.',
+ why: ['Clinical schedules leave little protected time, so paperwork slides.', 'The faculty member may not know the department deadline is earlier than the school’s.', 'A one-page personal statement feels hard to start.'],
+ how: ['Lead with the date and the single item needed.', 'Explain what the date protects: their place in this cycle.', 'Offer a concrete help, such as a 15-minute call or an example.'],
+ f: [F('name', 'Faculty member', 'Dr. Flores'), F('item', 'Item needed', 'your one-page personal statement'), F('date', 'Due', 'Friday, December 18'), F('cycle', 'Cycle', 'Cycle 7'), F('dept', 'Department deadline', 'January 4')],
+ subj: 'One item for your [cycle] dossier',
+ core: 'To keep your dossier on track for **[cycle]**, we need **[item]** by **[date]**. The department deadline is **[dept]**, and the committee needs a few days to read everything before it meets.',
+ help: 'a 15-minute call, an example statement, or a quick read of a draft',
+ cons: 'If it arrives after [date], the dossier moves to the next cycle, which adds about a month.',
+ hist: 'requested on [first ask], reminder on [second ask]', dec: 'whether we hold the dossier for the next cycle',
+ op: {dip: 'I hope your week is going well. I know clinical weeks leave little room for paperwork, so I’ll keep this short.', warm: 'Thank you for everything you have already pulled together for your dossier. You are very close.', neu: 'This is a reminder about one item for your dossier.', firm: 'One item is still needed for your dossier, and the date is firm.', esc: 'I’m following up on one item for your dossier and have copied the Chair so we can agree the next step together.'},
+ src: ['faq', 'stfm']},
+{id: 'f-cv', aud: 'fac', t: 'CV is not in the BU format, or is too old', s: 'The CV uses an old template, old school names, or is dated too long before the deadline.',
+ why: ['Faculty keep one CV for grants and jobs and don’t want a second one.', 'The format rules feel cosmetic, so they seem optional.', 'Earlier entries still say BUSM or School of Medicine.'],
+ how: ['Name the two or three specific fixes, not “the format”.', 'Explain that the school returns CVs that don’t follow the template.', 'Offer the template and a check before submission.'],
+ f: [F('name', 'Faculty member', 'Dr. Wang'), F('fixes', 'Fixes needed', 'a new date in the footer, and “Boston University Chobanian & Avedisian School of Medicine” in place of BUSM'), F('date', 'Due', 'Friday, December 18'), F('dept', 'Department deadline', 'December 28')],
+ subj: 'Two quick fixes to your CV',
+ core: 'Your CV needs **[fixes]**. The school asks every dossier to use the **CAMed CV template**, and it returns CVs that don’t, which can cost a cycle. Could you send the updated CV by **[date]**? The department deadline is **[dept]**.',
+ help: 'a check of your CV against the template before you send it',
+ cons: 'If the updated CV is not in by [date], we can’t upload the dossier for this cycle.',
+ hist: 'fixes requested on [first ask]', dec: 'whether to move the dossier to the next cycle',
+ op: {dip: 'Thank you for sending your CV. It is strong, and two small changes will keep the school from sending it back.', warm: 'Thank you for your CV. Everything that matters is there, and only a couple of format details are left.', neu: 'Your CV needs a few format changes before the dossier can be uploaded.', firm: 'Your CV needs changes before the dossier can be uploaded, and the deadline is close.', esc: 'I’m following up on the CV changes and have copied the Chair so we can agree how to proceed.'},
+ src: ['faq', 'forms']},
+{id: 'f-ready', noMid: true, aud: 'fac', t: 'Faculty member disagrees with the readiness view', s: 'They want to go up now. The section chief or committee feels the record needs more time.',
+ why: ['Years at rank feel like enough, even when the criteria are not yet met.', 'They compare themselves with a colleague who was promoted.', 'Readiness was not discussed at earlier annual reviews, so it feels sudden.'],
+ how: ['Acknowledge their contributions first, specifically.', 'Tie the view to the written criteria, not to opinion.', 'Offer a plan with a date to revisit, and a meeting.'],
+ f: [F('name', 'Faculty member', 'Dr. Gupta'), F('rank', 'Proposed rank', 'Clinical Associate Professor'), F('gaps', 'What would strengthen it', 'evidence of regional teaching impact and one more first- or senior-author paper'), F('revisit', 'Revisit date', 'your June annual review')],
+ subj: 'Your path to [rank]',
+ core: 'The committee looked carefully at your record against the school’s criteria for **[rank]**. Your clinical and teaching work is valued, and the record would be strongest with **[gaps]**. I’d like to agree a plan with you and revisit it at **[revisit]**.',
+ help: 'a meeting with you and your section chief to map the next steps',
+ cons: 'The dossier will not go forward this cycle. We will revisit it at [revisit].',
+ hist: 'discussed at the annual review on [first ask]', dec: 'whether the dossier goes forward this cycle',
+ op: {dip: 'Thank you for talking with us about promotion. I want to share where the committee landed and how we can help.', warm: 'First, thank you. Your commitment to your patients and learners is clear in your record.', neu: 'I’m writing with the committee’s view on timing for your promotion.', firm: 'I’m writing to confirm the committee’s view on timing for your promotion.', esc: 'I’ve copied the Chair, who makes the final recommendation, so we can talk this through together.'},
+ src: ['guide', 'stanfordAnn', 'stfm']},
+{id: 'f-evlist', aud: 'fac', t: 'Evaluator list is short or not arm’s length', s: 'The list has too few names, or includes co-authors, mentors or collaborators.',
+ why: ['Faculty naturally think of the people who know their work best, often collaborators.', 'The arm’s-length rules are not widely known.', 'Some fields are small, so finding independent senior names is hard.'],
+ how: ['Explain why independence matters: letters that don’t qualify don’t count.', 'Give the exact number needed and the rank rule.', 'Suggest where to look for names.'],
+ f: [F('name', 'Faculty member', 'Dr. Hughes'), F('count', 'Names needed', '10 to 12'), F('rank', 'Proposed rank', 'Professor'), F('date', 'Due', 'Wednesday, December 23')],
+ subj: 'Evaluator suggestions for your dossier',
+ core: 'For promotion to **[rank]**, the school needs **at least six arm’s-length letters** from faculty at or above that rank at other institutions. Co-authors, mentors, former trainees and active collaborators don’t count toward the six. Could you send **[count] names** by **[date]**? Good places to look are national society committees, journal editors and people who have invited you to speak.',
+ help: 'a quick review of your list against the arm’s-length rules',
+ cons: 'Without enough independent names by [date], letters can’t be requested in time for this cycle.',
+ hist: 'requested on [first ask]', dec: 'whether to request letters from the section chief’s list instead',
+ op: {dip: 'Thank you for your list of evaluators. A few names may not meet the school’s independence rules, so here is what will help.', warm: 'Thank you for your list. This is one of the trickiest parts of the dossier, and we’re glad to help.', neu: 'Your evaluator list needs more names that meet the school’s arm’s-length rules.', firm: 'Your evaluator list does not yet have enough eligible names, and letters take weeks to arrive.', esc: 'I’ve copied the Chair, because the evaluator list now affects whether the dossier makes this cycle.'},
+ src: ['faq', 'arm']},
+{id: 'f-contact', noMid: true, aud: 'fac', t: 'Faculty member contacted evaluators directly', s: 'They emailed possible evaluators to ask if they would write.',
+ why: ['They want to help and speed things up.', 'In grant and job settings, asking people yourself is normal.', 'They are not aware the request must come from the department.'],
+ how: ['Assume good intent and thank them.', 'Explain the rule simply: the Chair or committee asks, so letters stay independent.', 'Ask them not to contact evaluators again, and tell them what happens next.'],
+ f: [F('name', 'Faculty member', 'Dr. Wang')],
+ subj: 'A note about evaluator letters',
+ core: 'I understand you reached out to some possible evaluators. The school asks that **only the Chair or the committee contact evaluators**, so every letter is clearly independent. Please **don’t contact evaluators about your dossier**. We will take it from here, and may need to choose other names for anyone already contacted.',
+ help: 'an update as letters come in',
+ cons: 'Further contact with evaluators may mean those letters can’t be used.',
+ hist: 'raised on [first ask]', dec: 'which evaluators to replace',
+ op: {dip: 'Thank you for helping to move your dossier along. I want to share one rule that protects it.', warm: 'Thank you for wanting to help with your letters. It’s a very natural thing to do.', neu: 'I’m writing about the evaluator process for your dossier.', firm: 'I’m writing about an evaluator rule that affects your dossier.', esc: 'I’ve copied the Chair, as the Chair sends the letter requests.'},
+ src: ['faq']},
+{id: 'f-slow', aud: 'fac', t: 'Frustrated that the process is slow', s: 'They ask why it is taking so long, or why it moved to a later cycle.',
+ why: ['They can’t see where the dossier is.', 'Evaluator letters can take many weeks, and declines restart the clock.', 'Several review levels follow the department.'],
+ how: ['Say exactly where it is and what is next, with dates.', 'Name what is outside anyone’s control, without blame.', 'Point them to their own page for updates.'],
+ f: [F('name', 'Faculty member', 'Dr. Flores'), F('where', 'Where it is now', 'waiting for one evaluator letter'), F('next', 'Next date', 'the department deadline on January 4'), F('fap', 'FAP meeting', 'February 11')],
+ subj: 'Where your dossier stands',
+ core: 'Your dossier is **[where]**. The next step is **[next]**, and the school’s FAP Committee meets on **[fap]**. Evaluator letters are the part that takes longest, because each evaluator writes on their own schedule, and we follow up with them weekly.',
+ help: 'a check-in call or a written update every two weeks',
+ cons: 'If the last letter does not arrive by [next], the dossier moves to the following cycle.',
+ hist: 'last update on [first ask]', dec: 'whether to request a backup letter now',
+ op: {dip: 'Thank you for asking. You should always know where your dossier stands, so here is the full picture.', warm: 'Thank you for your patience. I know waiting is hard, especially when so much rides on it.', neu: 'Here is an update on your dossier.', firm: 'Here is where your dossier stands and what has to happen next.', esc: 'I’ve copied the Chair so we can agree whether to ask for a backup letter now.'},
+ src: ['faq', 'psu']},
+{id: 'f-burden', aud: 'fac', t: 'No time for the paperwork', s: 'A clinician educator says the dossier work is too much on top of clinical duties.',
+ why: ['Clinical duty leaves little protected time.', 'Teaching and service are often not written down as they happen.', 'The value of promotion for a clinician educator can feel unclear.'],
+ how: ['Acknowledge the real load.', 'Split the work into small steps with dates, and say what the office will do.', 'Offer templates and a drafting session.'],
+ f: [F('name', 'Faculty member', 'Dr. Shah'), F('step', 'First small step', 'a list of your teaching from the last three years'), F('date', 'Due', 'Monday, January 11')],
+ subj: 'Making your dossier lighter to put together',
+ core: 'Let’s break the dossier into small pieces. The first one is **[step]** by **[date]**. Faculty Affairs will **pull what we already hold**, format it, and send you a draft to check, so you only fill the gaps.',
+ help: 'a 30-minute drafting session, at a time that fits your clinical schedule',
+ cons: 'If we can’t start by [date], the dossier moves to a later cycle. Your place is kept, and nothing is lost.',
+ hist: 'first discussed on [first ask]', dec: 'whether to plan for a later cycle',
+ op: {dip: 'Thank you for being honest about your schedule. That helps us plan the dossier around it.', warm: 'You give so much to patients and learners. We want the dossier to take as little from you as possible.', neu: 'Here is a simpler plan for your dossier.', firm: 'To keep your dossier in this cycle, we need to start with one small step.', esc: 'I’ve copied the Chair so we can agree the right cycle for your dossier.'},
+ src: ['cte', 'faq']},
+{id: 'f-defer', noMid: true, aud: 'fac', t: 'Sharing a deferral or a request for more', s: 'The committee asks for more evidence, or recommends a later cycle.',
+ why: ['It feels like a judgment on them, not on the timing.', 'They may hear it first from someone else.', 'They don’t know what would change the outcome.'],
+ how: ['Tell them promptly and privately, ideally by phone first, then in writing.', 'Be specific about what would strengthen the record.', 'Offer a plan, a mentor and a date to revisit.'],
+ f: [F('name', 'Faculty member', 'Dr. Hughes'), F('ask', 'What the committee asked for', 'two more arm’s-length letters and an updated teaching summary'), F('revisit', 'New target', 'Cycle 9, with the department deadline on February 22')],
+ subj: 'Next steps for your dossier',
+ core: 'The committee reviewed your dossier and asked for **[ask]** before it goes forward. This is about **completing the record, not about its quality**. The new target is **[revisit]**, and I’d like to meet to plan the next steps with you.',
+ help: 'a meeting this week with you and your mentor',
+ cons: 'The dossier will not go forward this cycle. The new target is [revisit].',
+ hist: 'committee meeting on [first ask]', dec: 'the new cycle and who leads each step',
+ op: {dip: 'Thank you for your patience while the committee met. I’d like to share the outcome and the path forward.', warm: 'I wanted you to hear this from me directly, and I want to start with how much the committee values your work.', neu: 'I’m writing with the committee’s outcome on your dossier.', firm: 'I’m writing with the committee’s outcome and what is needed next.', esc: 'I’ve copied the Chair, who will also be part of the plan.'},
+ src: ['unc', 'stanfordAnn']},
+{id: 'f-move', aud: 'fac', t: 'Moving a dossier to the next cycle', s: 'Something is still missing and the deadline has passed.',
+ why: ['It feels like a delay caused by others.', 'They worry about the effective date and salary.', 'They aren’t sure anything else is needed from them.'],
+ how: ['Say what is missing and that nothing is lost.', 'Give the new dates.', 'Say clearly what, if anything, they need to do.'],
+ f: [F('name', 'Faculty member', 'Dr. Flores'), F('missing', 'What is still missing', 'one evaluator letter'), F('cycle', 'New cycle', 'Cycle 8'), F('dept', 'New department deadline', 'January 25'), F('fap', 'New FAP meeting', 'March 11')],
+ subj: 'Your dossier moves to [cycle]',
+ core: 'Because **[missing]** has not arrived, your dossier will go to **[cycle]**. The new department deadline is **[dept]**, and the FAP Committee meets on **[fap]**. **Nothing you sent is lost**, and there is nothing new for you to do right now.',
+ help: 'a call if you have questions about timing',
+ cons: 'If it is not in by [dept], it will move again.',
+ hist: 'reminders on [first ask]', dec: 'whether to request a backup letter',
+ op: {dip: 'Thank you for everything you have sent. I want to let you know about a change in timing.', warm: 'Thank you for your patience. This change is about one missing piece, not about your record.', neu: 'Your dossier’s timing has changed.', firm: 'Your dossier will go to a later cycle.', esc: 'I’ve copied the Chair so everyone has the same dates.'},
+ src: ['faq']},
+/* ---------- section chief ---------- */
+{id: 'c-signoff', aud: 'chief', t: 'Section chief’s input is late', s: 'Readiness sign-off, the chief’s letter or evaluator suggestions are overdue.',
+ why: ['Chiefs carry clinical, research and leadership load at once.', 'The ask may be buried in a long email.', 'They may have concerns about readiness they haven’t voiced.'],
+ how: ['One email, one ask, one date.', 'Make it easy: a template, or a 10-minute call to dictate.', 'Leave room for a concern: “If you have reservations, let’s talk.”'],
+ f: [F('name', 'Section chief', 'Dr. Patel'), F('fm', 'Faculty member', 'Dr. Wang'), F('item', 'What is needed', 'your letter of support'), F('date', 'Due', 'Tuesday, December 22'), F('dept', 'Department deadline', 'December 28')],
+ subj: '[item] for [fm]',
+ core: 'We need **[item]** for **[fm]**’s dossier by **[date]**, ahead of the department deadline on **[dept]**. A template is attached. If it’s easier, I can take ten minutes by phone and draft it for your review. **If you have any reservations about timing, I’d welcome that conversation too.**',
+ help: 'a draft from a short call, for your review',
+ cons: 'Without it by [date], [fm]’s dossier moves to the next cycle.',
+ hist: 'requested on [first ask], reminder on [second ask]', dec: 'whether the dossier goes forward this cycle',
+ op: {dip: 'I know how full your schedule is, so I’ll keep this to one ask.', warm: 'Thank you for all you do for the faculty in your section.', neu: 'One item is needed from you for a dossier in your section.', firm: 'One item from you is now the last thing holding a dossier in your section.', esc: 'I’ve copied the Chair, as this item now decides the cycle.'},
+ src: ['faq', 'stfm']},
+{id: 'c-evlist', aud: 'chief', t: 'Evaluator suggestions are too few or not arm’s length', s: 'The chief’s list is short, or names collaborators.',
+ why: ['Chiefs suggest the people they know best in the field.', 'They may not know letters are requested at about double the number needed.', 'Small fields make independent senior names hard to find.'],
+ how: ['Give the numbers: needed, and asked for.', 'List which names don’t qualify and why, briefly.', 'Offer to help search.'],
+ f: [F('name', 'Section chief', 'Dr. Patel'), F('fm', 'Faculty member', 'Dr. Hughes'), F('count', 'More names needed', 'four'), F('rank', 'Proposed rank', 'Professor'), F('date', 'Due', 'Friday, December 18')],
+ subj: 'More evaluator names for [fm]',
+ core: 'For **[fm]**’s promotion to **[rank]**, the school needs **at least six arm’s-length letters**, and departments usually ask about **twice that number** because some decline. Two names on the list are co-authors, so they can’t count. Could you suggest **[count] more names** by **[date]**?',
+ help: 'a search of society committees and editorial boards in the field',
+ cons: 'Without more names by [date], the dossier is unlikely to have six letters in time.',
+ hist: 'requested on [first ask]', dec: 'whether to use the committee’s backup list',
+ op: {dip: 'Thank you for your evaluator suggestions. A few won’t meet the school’s independence rules, so we need a little more help.', warm: 'Thank you for helping with evaluators. This is one of the hardest parts, and your knowledge of the field matters.', neu: 'More evaluator names are needed for a dossier in your section.', firm: 'The evaluator list for a dossier in your section is now short of what the school requires.', esc: 'I’ve copied the Chair, because the letter count now affects the cycle.'},
+ src: ['faq', 'arm', 'az']},
+{id: 'c-rush', aud: 'chief', t: 'Request to rush a dossier into an earlier cycle', s: 'A chief asks to fast-track a dossier close to the deadline.',
+ why: ['Retention or recruitment pressure.', 'A promise made to the faculty member.', 'The time letters take is underestimated.'],
+ how: ['Say yes to the goal.', 'Show the dates that make it possible or not.', 'Offer the fastest realistic option and what it needs from them.'],
+ f: [F('name', 'Section chief', 'Dr. Patel'), F('fm', 'Faculty member', 'Dr. Shah'), F('cycle', 'Requested cycle', 'Cycle 7'), F('dept', 'Its department deadline', 'January 4'), F('need', 'What it would take', 'the CV and personal statement by December 21 and the evaluator letter by December 30')],
+ subj: '[fm] and [cycle]',
+ core: 'I’d like to help make **[cycle]** work for **[fm]**. The department deadline is **[dept]**. It’s possible if we have **[need]**. If any piece can’t land by then, the **next cycle** is the safer choice, and I can hold a place now.',
+ help: 'a daily check-in on the open items until the deadline',
+ cons: 'If the items are not in by [dept], the dossier will go to the next cycle.',
+ hist: 'requested on [first ask]', dec: 'which cycle to commit to',
+ op: {dip: 'Thank you for flagging this early. I share the goal, so here is what it would take.', warm: 'Thank you for advocating for your faculty. Let’s see how we can get there.', neu: 'Here are the dates for the cycle you asked about.', firm: 'Here are the dates that decide whether this cycle is possible.', esc: 'I’ve copied the Chair so we can agree the cycle together.'},
+ src: ['faq']},
+/* ---------- section administrator ---------- */
+{id: 'a-docs', aud: 'admin', cc: 'the section chief', t: 'Documents missing or in the wrong template, again', s: 'Packets arrive incomplete or on old forms.',
+ why: ['Templates change and old copies are saved locally.', 'Administrators support many faculty at once.', 'Nobody told them what was wrong last time.'],
+ how: ['List exactly what is missing or wrong.', 'Link the current template, not an attachment that will age.', 'Offer a short walkthrough and a checklist.'],
+ f: [F('name', 'Section administrator', 'Ms. Rivera'), F('fm', 'Faculty member', 'Dr. Gupta'), F('fix', 'What is missing or wrong', 'the log sheet is on the 2023 form, and the CV footer has no update date'), F('date', 'Due', 'Monday, December 21')],
+ subj: '[fm]’s packet: two fixes',
+ core: 'For **[fm]**’s packet, **[fix]**. The current forms are always on the school’s Faculty Affairs page. Could you send the corrected items by **[date]**? I’ve attached a one-page checklist that catches most returns.',
+ help: 'a 15-minute walkthrough of the checklist',
+ cons: 'If the corrected items are not in by [date], the packet can’t be uploaded this cycle.',
+ hist: 'returned on [first ask]', dec: 'whether to hold the packet',
+ op: {dip: 'Thank you for pulling this packet together. Two items need a fix before it can go forward.', warm: 'Thank you for all your work on this packet. You’re nearly there.', neu: 'Two items in a packet need correcting.', firm: 'Two items in this packet need correcting before the deadline.', esc: 'I’ve copied the section chief, as these items now affect the cycle.'},
+ src: ['forms', 'az']},
+{id: 'a-roles', aud: 'admin', cc: 'the section chief', t: 'Pushback on who does which step', s: '“That’s not my job” or “I thought Faculty Affairs did that.”',
+ why: ['Roles were never written down.', 'Staff turnover lost the handoff.', 'The extra step lands in a busy season.'],
+ how: ['Thank them, then share a simple who-does-what list.', 'Say what Faculty Affairs will take on.', 'Agree one contact person per section.'],
+ f: [F('name', 'Section administrator', 'Ms. Rivera'), F('step', 'The step in question', 'formatting CVs into the CAMed template'), F('date', 'Meeting by', 'Friday, January 8')],
+ subj: 'Who does which dossier step',
+ core: 'To make this easier for everyone, here is a **one-page list of who does each dossier step**. For **[step]**, Faculty Affairs will **do the formatting** and send it to you to check with the faculty member. Could we meet for 20 minutes by **[date]** to confirm the rest?',
+ help: 'taking on the formatting step this cycle',
+ cons: 'Until the steps are agreed, dossiers in your section may miss deadlines.',
+ hist: 'raised on [first ask]', dec: 'who owns each step',
+ op: {dip: 'Thank you for raising this. You’re right that the steps haven’t been clear.', warm: 'Thank you for being so candid. Let’s make this lighter for you.', neu: 'Here is how the dossier steps are divided.', firm: 'We need to agree who does each dossier step before the next deadline.', esc: 'I’ve copied the section chief so we can agree the steps together.'},
+ src: ['az']},
+/* ---------- evaluators ---------- */
+{id: 'e-nudge', aud: 'eval', t: 'No reply to the letter request', s: 'An evaluator has not answered the request.',
+ why: ['Senior faculty get many requests and emails get buried.', 'The request may have gone to spam.', 'They may be unsure they are the right person.'],
+ how: ['Keep it short and gracious.', 'Ask for a yes or no by a date, so you can plan.', 'Make it easy to decline.'],
+ f: [F('name', 'Evaluator', 'Professor Lee'), F('fm', 'Faculty member', 'Dr. Wang'), F('rank', 'Proposed rank', 'Associate Professor'), F('date', 'Reply by', 'Friday, December 18')],
+ subj: 'Evaluation for [fm], Boston University',
+ core: 'We wrote recently to ask if you would evaluate **[fm]** for promotion to **[rank]** at the Boston University Chobanian & Avedisian School of Medicine. Could you let us know **yes or no by [date]**? **A no is completely fine** and helps us plan.',
+ help: 'any materials you need, or a call',
+ cons: 'If we don’t hear by [date], we will understand and ask another evaluator.',
+ hist: '', dec: '',
+ op: {dip: 'I hope this finds you well. I’m following up on our request below.', warm: 'Thank you for considering our request. I know how many you receive.', neu: 'Following up on our request below.', firm: 'Following up on our request below, as our deadline is close.', esc: 'Following up on our request below, as our deadline is close.'},
+ noEsc: true, src: ['psu', 'faq']},
+{id: 'e-late', aud: 'eval', t: 'Agreed, but the letter is overdue', s: 'The evaluator said yes but has not sent the letter.',
+ why: ['Competing deadlines.', 'The materials feel long to read.', 'They don’t know the exact date that matters.'],
+ how: ['Thank them for agreeing.', 'Give one hard date and why.', 'Offer a short extension if it truly helps, or to release them.'],
+ f: [F('name', 'Evaluator', 'Professor Lee'), F('fm', 'Faculty member', 'Dr. Wang'), F('date', 'Letter needed by', 'Monday, December 21')],
+ subj: 'Your letter for [fm]',
+ core: 'Thank you again for agreeing to evaluate **[fm]**. To include your letter in this review, we need it by **[date]**. If that date is no longer possible, **please tell us** and we will either adjust or release you, with our thanks.',
+ help: 'resending the materials or the request letter',
+ cons: 'After [date], we may not be able to include your letter in this review.',
+ hist: '', dec: '',
+ op: {dip: 'I hope your semester is winding down well.', warm: 'Thank you so much for your generosity in agreeing to write.', neu: 'A reminder about your evaluation letter.', firm: 'A reminder that your evaluation letter is now due.', esc: 'A reminder that your evaluation letter is now due.'},
+ noEsc: true, src: ['psu', 'faq']},
+{id: 'e-decline', aud: 'eval', t: 'Evaluator declines', s: 'An evaluator says no.',
+ why: ['Time.', 'A relationship that would make the letter not independent.', 'Not close enough to the field.'],
+ how: ['Thank them sincerely.', 'Record the decline and reason for the dossier.', 'Optionally ask for a name, which the committee will still check.'],
+ f: [F('name', 'Evaluator', 'Professor Lee'), F('fm', 'Faculty member', 'Dr. Wang')],
+ subj: 'Thank you',
+ core: 'Thank you for letting us know you’re unable to evaluate **[fm]**. We appreciate the quick reply. If a colleague at or above the rank comes to mind who **does not work closely with [fm]**, we would welcome the name, though there is no need.',
+ help: '', cons: '', hist: '', dec: '',
+ op: {dip: 'Thank you for your reply.', warm: 'Thank you so much for getting back to us.', neu: 'Thank you for your reply.', firm: 'Thank you for your reply.', esc: 'Thank you for your reply.'},
+ noEsc: true, noFirm: true, src: ['unc', 'osu']},
+{id: 'e-coi', aud: 'eval', t: 'Evaluator mentions a relationship with the faculty member', s: 'They mention co-authorship, mentoring or collaboration.',
+ why: ['They want to be transparent.', 'They are unsure whether it disqualifies them.', 'Rules differ between institutions.'],
+ how: ['Thank them for disclosing.', 'Apply the rule kindly and clearly.', 'Release them, or keep the letter as additional and not counted, as the rules allow.'],
+ f: [F('name', 'Evaluator', 'Professor Lee'), F('fm', 'Faculty member', 'Dr. Hughes')],
+ subj: 'Your evaluation for [fm]',
+ core: 'Thank you for telling us about your work with **[fm]**. Under our school’s rules, **co-authors and active collaborators can’t serve as arm’s-length evaluators**. If you have not started the letter, **please don’t**, and we will ask another evaluator. If you have, we can include it as an additional letter that does not count toward the required number.',
+ help: '', cons: '', hist: '', dec: '',
+ op: {dip: 'Thank you for your openness.', warm: 'Thank you so much for flagging this. It is exactly what helps us keep the review fair.', neu: 'Thank you for your note.', firm: 'Thank you for your note.', esc: 'Thank you for your note.'},
+ noEsc: true, noFirm: true, src: ['arm', 'osu']},
+/* ---------- committee members ---------- */
+{id: 'm-report', aud: 'comm', cc: 'my Co-Chair', t: 'Primary reviewer’s report is late', s: 'A committee member has not sent the review before the meeting.',
+ why: ['Committee work is service on top of everything else.', 'The dossier is long.', 'They don’t know the date the Co-Chairs need it.'],
+ how: ['Thank them for serving.', 'Give the date and the shortest acceptable form.', 'Offer to swap the case if the timing doesn’t work.'],
+ f: [F('name', 'Committee member', 'Dr. Okafor'), F('fm', 'Faculty member', 'Dr. Wang'), F('date', 'Review needed by', 'Friday, December 18'), F('meet', 'Committee meeting', 'Tuesday, December 22')],
+ subj: 'Your review of [fm]',
+ core: 'Could you send your review of **[fm]** by **[date]**, before we meet on **[meet]**? **A one-page summary against the criteria is enough**. If the timing doesn’t work, tell us and we will reassign the case, no problem at all.',
+ help: 'the review template and the criteria page',
+ cons: 'Without the review by [date], the case may need to come off the agenda.',
+ hist: 'requested on [first ask]', dec: 'whether to reassign the case',
+ op: {dip: 'Thank you for serving on the committee. I know reviews take real time.', warm: 'Thank you for giving your time to the committee. It makes a difference for our faculty.', neu: 'A reminder about your review.', firm: 'Your review is needed before the meeting.', esc: 'I’ve copied my Co-Chair so we can plan the agenda.'},
+ src: ['stanfordCoi']},
+{id: 'm-coi', aud: 'comm', t: 'Possible conflict of interest, recusal', s: 'A member may be a collaborator, mentor or close colleague of the faculty member.',
+ why: ['Members don’t want to seem unhelpful.', 'They are unsure whether the relationship counts.', 'Recusal feels like a statement about the case.'],
+ how: ['Ask privately and neutrally.', 'Explain recusal protects the faculty member and the member.', 'Make it routine: step out for that case only.'],
+ f: [F('name', 'Committee member', 'Dr. Okafor'), F('fm', 'Faculty member', 'Dr. Hughes'), F('meet', 'Committee meeting', 'Tuesday, December 22')],
+ subj: 'Agenda for [meet]',
+ core: 'Before we meet on **[meet]**, could you let me know if you have **any collaboration, mentoring or close working relationship with [fm]**? If so, we’ll ask you to **step out for that case only**. It is routine and protects both the faculty member and you.',
+ help: '', cons: '', hist: '', dec: '',
+ op: {dip: 'Thank you for your service on the committee. One quick check before we meet.', warm: 'Thank you for your time on the committee. One quick, routine check.', neu: 'A routine check before the committee meets.', firm: 'A required check before the committee meets.', esc: 'A required check before the committee meets.'},
+ noEsc: true, src: ['stanfordCoi', 'osu']},
+/* ---------- Chair and school ---------- */
+{id: 'l-return', noMid: true, aud: 'lead', cc: 'the section chief', t: 'School returned a dossier for corrections', s: 'The school’s Faculty Affairs Office sent a dossier back.',
+ why: ['Format or template issues.', 'A letter didn’t meet the arm’s-length rule.', 'A document was older than allowed or missing.'],
+ how: ['Tell the Chair and section promptly, with no blame.', 'List the fixes, owners and dates.', 'Say whether the cycle is still possible.'],
+ f: [F('name', 'Chair', ''), F('fm', 'Faculty member', 'Dr. Gupta'), F('fix', 'What the school asked for', 'a CV in the CAMed template and one replacement arm’s-length letter'), F('date', 'Corrections due', 'Monday, January 18'), F('cycle', 'Cycle', 'Cycle 8')],
+ subj: '[fm]’s dossier: corrections requested',
+ core: 'The school’s Faculty Affairs Office returned **[fm]**’s dossier and asked for **[fix]**. We can still make **[cycle]** if the corrections are in by **[date]**. Owners and dates for each fix are in the tracker. **No action is needed from you yet**. I’ll update you if the cycle is at risk.',
+ help: '', cons: 'If the corrections are not in by [date], the dossier moves to the next cycle.',
+ hist: '', dec: 'whether to hold the dossier for the next cycle',
+ op: {dip: 'I want to keep you informed about one dossier.', warm: 'A quick update on one dossier, with a plan.', neu: 'An update on one dossier.', firm: 'One dossier needs corrections before the deadline.', esc: 'One dossier needs a decision from you.'},
+ src: ['az', 'forms']}
+];
+
+</script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const store = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
+const TONES = [
+ {k: 'dip', n: 'Diplomatic', tag: 'recommended', when: 'The first ask, and most situations. Acknowledges their side, keeps the date clear.', best: 'Faculty, chiefs and anyone senior'},
+ {k: 'warm', n: 'Warm and supportive', when: 'Someone is stretched, worried or new to the process.', best: 'Faculty under clinical load, faculty going up for the first time'},
+ {k: 'neu', n: 'Neutral and factual', when: 'A routine reminder, or when emotion would distract.', best: 'Routine follow-ups, administrators'},
+ {k: 'firm', n: 'Firm, deadline-focused', when: 'The second or third reminder, close to a deadline.', best: 'Late items that decide the cycle'},
+ {k: 'esc', n: 'Escalation, copy the Chair', when: 'After two reminders, or when a decision is needed from the Chair.', best: 'Items that now decide the cycle'}
+];
+const CLOSE = {dip: 'Thank you for your partnership on this.', warm: 'Thank you so much, and please reach out anytime.', neu: 'Thank you.', firm: 'Thank you for your prompt attention.', esc: 'Thank you both.'};
+const MID = {dip: 'If anything is getting in the way, just tell me and we’ll work it out together.'};
+const DOS = [
+ {id: 'F-2041', cur: 'Assistant Professor', track: 'unmodified', you: ['An updated CV in the CAMed template, dated after October 4'], name: 'Sofia Wang', sec: 'Cardiovascular Medicine', act: 'Promotion to Associate Professor', cycle: 7, dept: 'Mon, Dec 28, 2026', fap: 'Feb 11, 2027', got: 4, need: 6, st: 'risk', open: ['CV dated 9/15/26 will be over three months old at the deadline', 'Two arm’s-length letters still needed'],
+  acts: [['Ask for an updated CV', 'f-cv', {name: 'Dr. Wang', fixes: 'an update date after October 4, and the CAMed template format', date: 'Friday, December 18', dept: 'December 28'}], ['Remind the late evaluators', 'e-late', {name: 'Professor [name]', fm: 'Dr. Wang', date: 'Monday, December 21'}], ['Ask the chief for backup names', 'c-evlist', {name: 'Dr. [chief]', fm: 'Dr. Wang', count: 'four', rank: 'Associate Professor', date: 'Friday, December 18'}]]},
+ {id: 'F-2210', cur: 'New appointment', track: 'unmodified', you: ['Your one-page personal statement'], name: 'Theo Flores', sec: 'Infectious Diseases', act: 'Appointment as Assistant Professor', cycle: 7, dept: 'Mon, Jan 4, 2027', fap: 'Feb 11, 2027', got: 2, need: 3, st: 'risk', open: ['Personal statement not received', 'One evaluator letter outstanding, asked 9/29'],
+  acts: [['Ask for the personal statement', 'f-late', {name: 'Dr. Flores', item: 'your one-page personal statement', date: 'Friday, December 18', cycle: 'Cycle 7', dept: 'January 4'}], ['Follow up on the late letter', 'e-late', {name: 'Professor [name]', fm: 'Dr. Flores', date: 'Monday, December 28'}], ['Update Dr. Flores on where it stands', 'f-slow', {name: 'Dr. Flores', where: 'waiting for one evaluator letter and your personal statement', next: 'the department deadline on January 4', fap: 'February 11'}]]},
+ {id: 'F-1650', cur: 'Associate Professor', track: 'unmodified', you: [], name: 'Andre Hughes', sec: 'Endocrinology, Diabetes & Nutrition', act: 'Promotion to Professor', cycle: 8, dept: 'Mon, Jan 25, 2027', fap: 'Mar 11, 2027', got: 5, need: 6, st: 'watch', open: ['One letter is from an active collaborator and does not count toward the six'],
+  acts: [['Ask the chief for more names', 'c-evlist', {name: 'Dr. [chief]', fm: 'Dr. Hughes', count: 'two', rank: 'Professor', date: 'Friday, December 18'}], ['Reply to the collaborator', 'e-coi', {name: 'Professor [name]', fm: 'Dr. Hughes'}], ['Recusal check before the meeting', 'm-coi', {name: 'Dr. [member]', fm: 'Dr. Hughes', meet: 'Tuesday, December 22'}]]},
+ {id: 'F-1590', cur: 'Clinical Assistant Professor', track: 'clinical', you: [], name: 'Uma Gupta', sec: 'Gastroenterology', act: 'Promotion to Clinical Associate Professor', cycle: 8, dept: 'Mon, Jan 25, 2027', fap: 'Mar 11, 2027', got: 0, need: 6, st: 'watch', open: ['Letter requests go out 12/21 to twelve evaluators, for six letters', 'Packet still on the 2023 log sheet form'],
+  acts: [['Ask for the current forms', 'a-docs', {name: 'Ms. [name]', fm: 'Dr. Gupta', fix: 'the log sheet is on the 2023 form', date: 'Monday, December 21'}], ['Offer help with the paperwork', 'f-burden', {name: 'Dr. Gupta', step: 'a list of your teaching from the last three years', date: 'Monday, January 11'}]]},
+ {id: 'F-2433', cur: 'New appointment', track: 'clinical', you: [], name: 'Jonah Shah', sec: 'Cardiovascular Medicine', act: 'Appointment as Clinical Assistant Professor', cycle: 7, dept: 'Mon, Jan 4, 2027', fap: 'Feb 11, 2027', got: 0, need: 1, st: 'ok', open: ['The Chair requests the one letter this week'],
+  acts: [['If the evaluator doesn’t reply', 'e-nudge', {name: 'Professor [name]', fm: 'Dr. Shah', rank: 'Clinical Assistant Professor', date: 'Friday, December 18'}]]}
+];
+const ST = {risk: ['At risk', 'risk'], watch: ['Watch', 'watch'], ok: ['On track', 'ok']};
+/* What is at stake if a dossier misses its date. Staff wording (risk) and wording for the faculty member (you). */
+const RISK = {
+ 'F-2041': {by: 'Mon, Dec 28', risk: ['**Moves to Cycle 8.** FAP review shifts from Feb 11 to Mar 11, so the new rank takes effect later.', '**The CV must be redone anyway.** The current one will be more than three months old at the deadline.', '**Letters keep aging.** BU asks that letters be no more than six months old at FAP review. A long delay can mean asking evaluators again, which adds weeks.', '**Committee time is lost.** The dossier comes off the Dec 22 agenda and waits a month for the next meeting.'], you: ['Your review moves to the next cycle (March 11 instead of February 11), so your promotion takes effect later.', 'Your CV would need updating again, and letters already in could need to be asked for again.']},
+ 'F-2210': {by: 'Mon, Jan 4', risk: ['**Moves to Cycle 8.** FAP review shifts from Feb 11 to Mar 11.', '**The appointment starts later.** BU does not issue retroactive appointments, so the faculty title begins only after approval.', '**The last letter may never come.** The evaluator was asked on 9/29 with no reply. Without a backup now, the dossier can slip twice.'], you: ['Your review moves to the next cycle (March 11 instead of February 11).', 'Your appointment would start later. BU does not issue retroactive appointments.']},
+ 'F-1650': {by: 'Mon, Jan 25', risk: ['**Five letters are not six.** A collaborator’s letter does not count, and dossiers short of six arm’s-length letters are sent back.', '**Moves to Cycle 9** if the sixth letter misses Jan 25. FAP review shifts from Mar 11 to Apr 15.'], you: ['Your review moves to the following cycle (April 15 instead of March 11).']},
+ 'F-1590': {by: 'Mon, Jan 25', risk: ['**Six letters in five weeks, over the holidays.** Requests go out Dec 21. Slow replies push the dossier to Cycle 9 (FAP Apr 15).', '**Old forms are sent back.** A packet on the 2023 log sheet is returned by the school.'], you: ['Your review moves to the following cycle (April 15 instead of March 11).']}
+};
+const riskBox = d => { const r = RISK[d.id]; if (!r || d.st === 'ok') return ''; return `<div class="stake ${d.st}"><b>⚠ ${d.st === 'risk' ? 'At stake' : 'Watch for this'} if it misses ${esc(r.by)}</b><ul>${r.risk.map(x => `<li>${esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</li>`).join('')}</ul><small>Based on <a href="https://www.bumc.bu.edu/facdev-medicine/files/2026/07/BU-CAMed-Promotions_FAQs_2026.07.27.V4.pdf" target="_blank" rel="noopener">BU CAMed Promotions FAQs</a> and <a href="https://www.bumc.bu.edu/camed/offices-services/faculty-affairs-office/criteria-guidelines-and-forms/" target="_blank" rel="noopener">BU FAP criteria and forms</a></small></div>`; };
+/* How the faculty member can send each item, in under two minutes */
+const HOWTO = {
+ 'An updated CV in the CAMed template, dated after October 4': ['Use the CAMed CV template, 12-point font. List items oldest to newest. Put your name in bold in publications and today’s date in the footer.', 'https://www.bumc.bu.edu/camed/offices-services/faculty-affairs-office/criteria-guidelines-and-forms/'],
+ 'Your one-page personal statement': ['One page. Cover research or scholarship, teaching and mentoring, and service, with the impact of each. Short paragraphs.', '']
+};
+/* ---------- tabs: fade out, jump, fade in ---------- */
+function go(v) {
+ const cur = $('.view.on'), nxt = $('#v-' + v); if (cur === nxt) return;
+ $$('nav.tabs button').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+ cur.classList.add('fade');
+ setTimeout(() => { cur.classList.remove('on', 'fade'); nxt.classList.add('on', 'fade'); window.scrollTo({top: 0, behavior: 'instant'}); requestAnimationFrame(() => requestAnimationFrame(() => nxt.classList.remove('fade'))); }, 160);
+}
+$$('nav.tabs button').forEach(b => b.onclick = () => go(b.dataset.v));
+/* ---------- dossiers ---------- */
+$('#dsum').innerHTML = `<span><b>${DOS.length}</b> open dossiers</span><span><b>${DOS.filter(d => d.st === 'risk').length}</b> at risk</span><span>Next committee meeting <b>Tue, Dec 22, 2026</b> (sample date)</span><span><b>7</b> more uploaded or approved</span>`;
+$('#dgrid').innerHTML = DOS.map((d, i) => `<article class="card dos"><h3>${esc(d.name)}<span class="chip ${ST[d.st][1]}">${ST[d.st][0]}</span></h3><p class="meta">${esc(d.id)} · ${esc(d.sec)}</p><dl class="dl"><dt>Action</dt><dd><b>${esc(d.act)}</b></dd><dt>Cycle</dt><dd>Cycle ${d.cycle}, FAP meets ${esc(d.fap)}</dd><dt>Department deadline</dt><dd><b>${esc(d.dept)}</b></dd><dt>Letters</dt><dd><b>${d.got} of ${d.need}</b><div class="bar" aria-hidden="true"><i style="width:${d.need ? Math.min(100, d.got / d.need * 100) : 100}%"></i></div></dd></dl><p class="lbl">Still missing</p><ul class="open">${d.open.map(o => `<li>${esc(o)}</li>`).join('')}</ul>${riskBox(d)}<div class="acts">${d.acts.map((a, j) => `<button class="btn ${j ? 'ghost' : ''}" type="button" data-d="${i}" data-a="${j}">✉ ${esc(a[0])}</button>`).join('')}</div></article>`).join('');
+$('#dgrid').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const a = DOS[+b.dataset.d].acts[+b.dataset.a]; openScn(a[1], a[2], b, +b.dataset.d); });
+/* ---------- scenario list ---------- */
+let AF = 'all';
+const drawFilters = () => { $('#filt').innerHTML = [['all', 'All'], ...Object.entries(AUD)].map(([k, n]) => `<button type="button" data-f="${k}" class="${AF === k ? 'on' : ''}">${esc(n)}${k === 'all' ? '' : ` <small>${SCN.filter(s => s.aud === k).length}</small>`}</button>`).join(''); };
+const drawScn = () => { $('#sgrid').innerHTML = SCN.filter(s => AF === 'all' || s.aud === AF).map(s => `<button class="scn" type="button" data-s="${s.id}"><span class="aud">To: ${esc(AUD[s.aud])}</span><b>${esc(s.t)}</b><span class="s">${esc(s.s)}</span><span class="go">Open the email ↗</span></button>`).join(''); };
+drawFilters(); drawScn();
+$('#filt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; AF = b.dataset.f; drawFilters(); drawScn(); });
+$('#sgrid').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) openScn(b.dataset.s, null, b); });
+/* ---------- guide ---------- */
+$('#tonet').innerHTML = TONES.map(t => `<tr><td><b>${esc(t.n)}</b>${t.tag ? ' <small>(' + t.tag + ')</small>' : ''}</td><td>${esc(t.when)}</td><td>${esc(t.best)}</td></tr>`).join('');
+const CAUSES = [
+ ['Clinical time and paperwork', 'Clinician educators carry heavy clinical load and the dossier feels like extra administrative work.', ['cte', 'stfm']],
+ ['Slow or declined evaluator letters', 'Letters take weeks, and each decline restarts the search. BU’s own FAQ warns this can delay a promotion by months, so it suggests asking for about twice the letters needed.', ['faq', 'psu']],
+ ['Confusion about arm’s length', 'Co-authors, mentors and collaborators don’t count toward the required independent letters. Faculty and chiefs often suggest them anyway.', ['arm', 'az']],
+ ['Readiness not discussed early', 'When readiness only comes up at the deadline, a “not yet” feels sudden. Regular annual-review conversations about promotion make it expected.', ['stanfordAnn', 'stfm']],
+ ['Template and format rules', 'CV templates, school names and forms change, so packets get returned for reasons that feel cosmetic.', ['faq', 'forms']],
+ ['Unclear roles', 'When nobody has written down who does each step, steps fall between the section, the department and Faculty Affairs.', ['az']],
+ ['Conflicts of interest', 'Members are unsure when to step out, and evaluators are unsure whether a past collaboration disqualifies them.', ['stanfordCoi', 'osu']]
+];
+$('#causes').innerHTML = CAUSES.map(c => `<div class="card"><b>${esc(c[0])}</b><p>${esc(c[1])}</p><small>${c[2].map(k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join(' · ')}</small></div>`).join('');
+/* ---------- coming dates: popup details, faculty profiles, tailored emails, calendar with full details ---------- */
+const ASOF = '2026-12-11';
+const DATES = [
+ {d: '2026-12-18', k: 'due', t: 'Items due back from faculty and a chief', sum: 'Three items the next department deadlines depend on.', items: [
+  {di: 1, what: 'Personal statement from Dr. Flores', need: 'needed for the January 4 department deadline', scn: 'f-late', pre: () => DOS[1].acts[0][2], label: 'Remind Dr. Flores'},
+  {di: 0, what: 'Updated CV from Dr. Wang, in the CAMed template', need: 'the current CV will be over three months old at the deadline', scn: 'f-cv', pre: () => DOS[0].acts[0][2], label: 'Remind Dr. Wang'},
+  {di: 2, what: 'Two backup evaluator names from the section chief', need: 'one letter is from a collaborator and does not count', scn: 'c-evlist', pre: () => DOS[2].acts[0][2], label: 'Remind the section chief'}]},
+ {d: '2026-12-21', k: 'due', t: 'Letter requests go out, late letters due', sum: 'The Chair’s office sends one dossier’s requests, and another dossier’s overdue letters are due.', items: [
+  {di: 3, what: 'Twelve letter requests go out for Dr. Gupta', need: 'six letters needed by January 25', scn: 'f-slow', pre: () => ({name: 'Dr. Gupta', where: 'ready for evaluator letters, with requests going out on December 21', next: 'the department deadline on January 25', fap: 'March 11'}), label: 'Update Dr. Gupta'},
+  {di: 0, what: 'Overdue letters for Dr. Wang', need: 'two arm’s-length letters still needed', scn: 'e-late', pre: () => DOS[0].acts[1][2], label: 'Remind the late evaluators'}]},
+ {d: '2026-12-22', k: 'meet', t: 'Department A&P Committee meeting', sum: 'Discussion and vote on the dossiers ready for review. The recusal check goes out a week before. Sample date.', meet: {s: '16:00', e: '17:30', loc: 'Zoom'}, items: [
+  {di: 0, what: 'Review and vote on Dr. Wang’s dossier', need: 'primary reviewer’s summary due December 18', scn: 'm-report', pre: () => ({name: 'Dr. [member]', fm: 'Dr. Wang', date: 'Friday, December 18', meet: 'Tuesday, December 22'}), label: 'Remind the primary reviewer'},
+  {di: 2, what: 'Recusal check for Dr. Hughes’s dossier', need: 'ask members about any collaboration first', scn: 'm-coi', pre: () => DOS[2].acts[2][2], label: 'Send the recusal check'}]},
+ {d: '2026-12-28', k: 'dead', t: 'Department deadline, Cycle 7 (Associate Professor and Professor)', sum: 'Dossiers for these ranks must be complete, reviewed and voted. Faculty Affairs uploads them to ADAPT for the school deadline on January 4.', items: [
+  {di: 0, what: 'Dr. Wang’s dossier complete and voted', need: 'updated CV and two letters still open', scn: 'c-signoff', pre: () => ({name: 'Dr. [chief]', fm: 'Dr. Wang', item: 'your letter of support', date: 'Tuesday, December 22', dept: 'December 28'}), label: 'Ask the chief for the support letter'}]},
+ {d: '2027-01-04', k: 'dead', t: 'Department deadline, Cycle 7 (other ranks)', sum: 'Assistant and clinical-rank dossiers must be complete, reviewed and voted, for the school deadline on January 11.', items: [
+  {di: 1, what: 'Dr. Flores’s dossier complete and voted', need: 'personal statement and one letter still open', scn: 'f-move', pre: () => ({name: 'Dr. Flores', missing: 'one evaluator letter', cycle: 'Cycle 8', dept: 'January 25', fap: 'March 11'}), label: 'If it slips, tell Dr. Flores'},
+  {di: 4, what: 'Dr. Shah’s one evaluator letter', need: 'requested by the Chair this week', scn: 'e-nudge', pre: () => DOS[4].acts[0][2], label: 'Nudge the evaluator'}]},
+ {d: '2027-01-14', k: 'fap', t: 'School FAP Committee meets on Cycle 6', sum: 'Three department dossiers are on the agenda: F-1877, F-2302 and F-2118. All were uploaded on time. Nothing for the committee to send.', items: []},
+ {d: '2027-01-25', k: 'dead', t: 'Department deadline, Cycle 8 (Associate Professor and Professor)', sum: 'Complete, reviewed and voted, for the school deadline on February 1.', items: [
+  {di: 2, what: 'Dr. Hughes’s dossier', need: 'one more arm’s-length letter', scn: 'c-evlist', pre: () => DOS[2].acts[0][2], label: 'Ask the chief for more names'},
+  {di: 3, what: 'Dr. Gupta’s dossier', need: 'six letters, and the packet on current forms', scn: 'a-docs', pre: () => DOS[3].acts[0][2], label: 'Ask for the current forms'}]},
+ {d: '2027-02-11', k: 'fap', t: 'School FAP Committee meets on Cycle 7', sum: 'Dossiers on the agenda if complete by their department deadlines. Faculty Affairs tells each faculty member the outcome.', items: [
+  {di: 0, what: 'Dr. Wang’s promotion', need: 'if complete by December 28'}, {di: 1, what: 'Dr. Flores’s appointment', need: 'if complete by January 4'}, {di: 4, what: 'Dr. Shah’s appointment', need: 'if complete by January 4'}]}
+];
+const DK = {due: ['Items due', 'k-due'], meet: ['Committee meeting', 'k-meet'], dead: ['Department deadline', 'k-dead'], fap: ['School FAP', 'k-fap']};
+const pad = n => String(n).padStart(2, '0');
+const iso = dt => dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+const dOf = s => new Date(s + 'T12:00:00');
+const nice = s => dOf(s).toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
+const longD = s => dOf(s).toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+const addD = (s, n) => { const x = dOf(s); x.setDate(x.getDate() + n); return iso(x); };
+const t12 = t => { const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + ':' + pad(m) + (h < 12 ? ' a.m.' : ' p.m.'); };
+const PAGE = location.href.split('#')[0];
+const PFL = d => pLink(d);
+const mOf = x => { if (!x.meet) return null; let v = {}; try { v = JSON.parse(store.get('ap-mt-' + x.d) || '{}'); } catch (e) {} return Object.assign({link: ''}, x.meet, v); };
+let LEAD = (() => { try { const v = JSON.parse(store.get('ap-lead') || 'null'); if (Array.isArray(v)) return v; } catch (e) {} return [7, 1]; })();
+const dname = d => 'Dr. ' + d.name;
+function descOf(x) {
+ const m = mOf(x), L = [x.t, longD(x.d) + (m ? ', ' + t12(m.s) + ' to ' + t12(m.e) : ''), '', x.sum];
+ if (m) L.push('', 'Join: ' + (m.link || '[add the ' + m.loc + ' link]') + (m.loc ? ' (' + m.loc + ')' : ''));
+ if (x.items.length) { L.push('', 'DOSSIERS'); x.items.forEach(it => { const d = DOS[it.di]; L.push('- ' + dname(d) + ' (' + d.id + '), ' + d.sec + '. ' + d.act + '.', '  ' + it.what + (it.need ? ': ' + it.need : '') + '.', '  Status: ' + ST[d.st][0] + '. Department deadline ' + d.dept + '. Letters ' + d.got + ' of ' + d.need + '.', '  Faculty profile: ' + PFL(d)); }); }
+ L.push('', 'Dossiers and email templates: ' + PAGE);
+ return L.join('\n');
+}
+function icsOf(list) {
+ const e2 = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+ const fold = l => { const o = []; while (l.length > 73) { o.push(l.slice(0, 73)); l = ' ' + l.slice(73); } o.push(l); return o.join('\r\n'); };
+ const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', st = (d, t) => d.replace(/-/g, '') + 'T' + t.replace(':', '') + '00';
+ const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DoM A&P Committee//Coming dates//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:A&P Committee dates'];
+ list.forEach(x => {
+  const m = mOf(x);
+  L.push('BEGIN:VEVENT', 'UID:ap-' + x.d + '-' + x.k + '@dom-ap.example.edu', 'DTSTAMP:' + now);
+  if (m) L.push('DTSTART:' + st(x.d, m.s), 'DTEND:' + st(x.d, m.e), 'LOCATION:' + e2(m.link || m.loc)); else L.push('DTSTART;VALUE=DATE:' + x.d.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + addD(x.d, 1).replace(/-/g, ''), 'TRANSP:TRANSPARENT');
+  if (m && m.link) L.push('URL:' + m.link);
+  L.push('SUMMARY:' + e2(x.t), 'DESCRIPTION:' + e2(descOf(x)), 'CATEGORIES:' + e2(DK[x.k][0]));
+  (m ? [0] : LEAD).forEach(n => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e2(x.t), 'TRIGGER:' + (m ? '-PT15M' : n === 1 ? '-PT15H' : '-P' + (n - 1) + 'DT15H'), 'END:VALARM'));
+  if (m) LEAD.forEach(n => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e2(x.t), 'TRIGGER:-P' + n + 'D', 'END:VALARM'));
+  L.push('END:VEVENT');
+ });
+ L.push('END:VCALENDAR');
+ return L.map(fold).join('\r\n') + '\r\n';
+}
+const dlBlob = (name, blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400); };
+const gUrl = x => { const m = mOf(x), dt = m ? x.d.replace(/-/g, '') + 'T' + m.s.replace(':', '') + '00/' + x.d.replace(/-/g, '') + 'T' + m.e.replace(':', '') + '00' : x.d.replace(/-/g, '') + '/' + addD(x.d, 1).replace(/-/g, ''); return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.t) + '&dates=' + dt + (m ? '&location=' + encodeURIComponent(m.link || m.loc) : '') + '&details=' + encodeURIComponent(descOf(x)); };
+const oUrl = x => { const m = mOf(x); return 'https://outlook.office.com/calendar/0/deeplink/compose?subject=' + encodeURIComponent(x.t) + (m ? '&startdt=' + x.d + 'T' + m.s + ':00&enddt=' + x.d + 'T' + m.e + ':00&location=' + encodeURIComponent(m.link || m.loc) : '&allday=true&startdt=' + x.d + '&enddt=' + addD(x.d, 1)) + '&body=' + encodeURIComponent(descOf(x)); };
+function emlOf(list, subj) {
+ const b64 = x => btoa(unescape(encodeURIComponent(x))).replace(/.{76}/g, '$&\r\n'), B = '=_ap_' + Date.now(), c1 = store.get('ap-cc1') || '[Co-Chair 1]', c2 = store.get('ap-cc2') || '[Co-Chair 2]';
+ const blk = x => { const m = mOf(x); return `<tr><td style="padding:8px 12px 8px 0;white-space:nowrap;vertical-align:top"><b style="color:#7a1622">${nice(x.d)}</b>${m ? '<br>' + t12(m.s) + ' to ' + t12(m.e) : ''}</td><td style="padding:8px 0;vertical-align:top"><b>${esc(x.t)}</b><br><span style="color:#56626a">${esc(x.sum)}</span>${m ? `<br>Join: ${m.link ? `<a href="${esc(m.link)}">${esc(m.link)}</a>` : '<span style="background:#fff1b8">[add the ' + esc(m.loc) + ' link]</span>'}` : ''}${x.items.map(it => { const d = DOS[it.di]; return `<br>• <b>${esc(dname(d))}</b> (${d.id}): ${esc(it.what)}${it.need ? ', <b style="color:#7a1622">' + esc(it.need) + '</b>' : ''} · <a href="${esc(PFL(d))}">Faculty Profile</a>`; }).join('')}</td></tr>`; };
+ const html = `<div style="font-family:Cambria,Georgia,serif;font-size:15px;color:#1f2a30"><p>Dear ${esc(c1)} and ${esc(c2)},</p><p>The attached calendar file adds ${list.length === 1 ? 'this date' : 'these dates'} with <b>all the details</b>: what is due, the dossiers involved, each faculty profile link${list.some(x => x.meet) ? ' and the meeting link' : ''}. Open the attachment and select <b>Add</b> or <b>Import</b>.</p><table style="border-collapse:collapse;border-top:1px solid #e3dfda">${list.map(blk).join('')}</table><p>Dossiers and email templates: <a href="${esc(PAGE)}">${esc(PAGE)}</a></p><p>With thanks,<br>Faculty Affairs, Department of Medicine</p></div>`;
+ return new Blob([['X-Unsent: 1', 'To: ', 'Subject: =?UTF-8?B?' + btoa(unescape(encodeURIComponent(subj))) + '?=', 'MIME-Version: 1.0', `Content-Type: multipart/mixed; boundary="${B}"`, '', '--' + B, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(html), '--' + B, 'Content-Type: text/calendar; charset=UTF-8; method=PUBLISH; name="AP Committee dates.ics"', 'Content-Disposition: attachment; filename="AP Committee dates.ics"', 'Content-Transfer-Encoding: base64', '', b64(icsOf(list)), '--' + B + '--', ''].join('\r\n')], {type: 'message/rfc822'});
+}
+const coming = () => DATES.filter(x => x.d > ASOF);
+function drawPri() {
+ const wk = coming().filter(x => x.d <= addD(ASOF, 7));
+ $('#psum').innerHTML = `<span>This week: <b>${wk.length}</b> date${wk.length === 1 ? '' : 's'}</span><span>Next committee meeting <b>${nice('2026-12-22')}</b> (sample date)</span><span>Next department deadline <b>${nice('2026-12-28')}</b></span>`;
+ $('#pdates').innerHTML = coming().map((x, i) => { const m = mOf(x); return `<li><button type="button" class="prow${x.d <= addD(ASOF, 7) ? ' soon' : ''}" data-pd="${DATES.indexOf(x)}"><span class="pd"><b>${nice(x.d)}</b>${m ? `<small>${t12(m.s)} to ${t12(m.e)}</small>` : ''}<span class="kd ${DK[x.k][1]}">${DK[x.k][0]}</span></span><span class="pt"><b>${esc(x.t)}</b><small>${x.items.length ? x.items.map(it => `<b>${esc(DOS[it.di].id)}</b> ${esc(DOS[it.di].name)}`).join(' · ') : esc(x.sum)}</small></span><span class="pgo">Details ↗</span></button></li>`; }).join('');
+ $('#pcal').innerHTML = `<p class="lbl">Remind before each date</p><div class="calinc">${[[7, '1 week'], [3, '3 days'], [1, '1 day']].map(([n, t]) => `<label><input type="checkbox" data-lead="${n}" ${LEAD.includes(n) ? 'checked' : ''}> ${t}</label>`).join('')}</div><p class="hint2">Meetings also remind 15 minutes before. Each event carries the full details: what is due, the dossiers, faculty profile links and any meeting link.</p>
+  <div class="mact"><button class="btn" type="button" id="pics">⬇ Add all ${coming().length} dates (.ics)</button><button class="btn ghost" type="button" id="peml">✉ Email them to both Co-Chairs</button><span class="ok-msg" id="pok" role="status"></span></div>
+  <details class="howto"><summary>How to add the file to a calendar</summary><ul><li><b>Outlook:</b> open the file, then <b>Add to calendar</b> or <b>Import</b>. On the web: <b>Add calendar</b>, <b>Upload from file</b>.</li><li><b>Google Calendar:</b> Settings, <b>Import and export</b>, choose the file, <b>Import</b>.</li><li><b>Apple Calendar:</b> open the file and select <b>OK</b>.</li><li>If a date or link changes, import the file again. In most calendar apps the events update instead of doubling.</li></ul></details>`;
+}
+function openDate(i, trig) {
+ const x = DATES[i], m = mOf(x);
+ S = null;
+ $('#dt').innerHTML = `<span class="aud">${esc(DK[x.k][0])} · ${esc(longD(x.d))}</span>${esc(x.t)}`;
+ $('#dbody').innerHTML = `<p class="dsum">${esc(x.sum)}</p>
+  ${m ? `<div class="card mtg"><p class="lbl">Meeting details</p><div class="fields"><label>Starts<input type="time" data-m="s" value="${m.s}"></label><label>Ends<input type="time" data-m="e" value="${m.e}"></label><label>Where<select data-m="loc">${['Zoom', 'Teams', 'In person'].map(o => `<option${o === m.loc ? ' selected' : ''}>${o}</option>`).join('')}</select></label><label style="grid-column:span 2">Meeting link<input data-m="link" value="${esc(m.link)}" placeholder="Paste the Zoom or Teams link"></label></div></div>` : ''}
+  ${x.items.length ? `<p class="lbl">Dossiers</p><div class="pitems">${x.items.map((it, j) => { const d = DOS[it.di]; return `<div class="card pit"><div class="pith"><b>${esc(dname(d))}</b><span class="chip ${ST[d.st][1]}">${ST[d.st][0]}</span><small>${d.id} · ${esc(d.sec)}</small></div><p class="pitw"><b>${esc(it.what)}</b>${it.need ? `<br><span>${esc(it.need[0].toUpperCase() + it.need.slice(1))}</span>` : ''}</p>${riskBox(d)}<details class="pfd"><summary>Faculty profile</summary>${profUi(profRows('chief', d))}</details><div class="acts"><a class="btn ghost" href="${esc(PFL(d))}" target="_blank" rel="noopener">Faculty Profile ↗</a><button class="btn ghost" type="button" data-fd="${it.di}">📅 Their dates (.ics)</button>${it.scn ? `<button class="btn" type="button" data-pe="${i}|${j}">✉ ${esc(it.label)}</button>` : ''}</div></div>`; }).join('')}</div>` : ''}
+  <p class="lbl">Add to calendar, with all the details</p><div class="mact" id="dcal"></div>
+  <details class="pfd"><summary>See what the calendar event will say</summary><pre class="dpre" id="dpre"></pre></details>`;
+ const drawCal = () => { const gl = $('#dcal #dg'); if (gl) { gl.href = gUrl(x); $('#dcal #do').href = oUrl(x); $('#dpre').textContent = descOf(x); return; } $('#dcal').innerHTML = `<button class="btn" type="button" id="dics">⬇ Calendar file (.ics)</button><a class="btn ghost" id="dg" href="${esc(gUrl(x))}" target="_blank" rel="noopener">Google</a><a class="btn ghost" id="do" href="${esc(oUrl(x))}" target="_blank" rel="noopener">Outlook</a><button class="btn ghost" type="button" id="deml">✉ Email the invite to both Co-Chairs</button><span class="ok-msg" id="dok" role="status"></span>`; $('#dpre').textContent = descOf(x); };
+ drawCal();
+ $('#dbody').oninput = e => { const f = e.target.closest('[data-m]'); if (!f) return; const v = mOf(x); v[f.dataset.m] = f.value; store.set('ap-mt-' + x.d, JSON.stringify({s: v.s, e: v.e, loc: v.loc, link: v.link})); drawCal(); drawPri(); };
+ $('#dbody').onchange = $('#dbody').oninput;
+ $('#dbody').onclick = e => {
+  if (e.target.closest('#dics')) { dlBlob('AP Committee ' + x.d + '.ics', new Blob([icsOf([x])], {type: 'text/calendar;charset=utf-8'})); $('#dok').textContent = 'Calendar file downloaded.'; return; }
+  if (e.target.closest('#deml')) { dlBlob('AP Committee ' + x.d + '.eml', emlOf([x], x.t + ', ' + nice(x.d))); $('#dok').textContent = 'Draft downloaded with the invite attached.'; return; }
+  const fd = e.target.closest('[data-fd]'); if (fd) { dlFac(DOS[+fd.dataset.fd]); $('#dok').textContent = 'Their calendar file downloaded.'; return; }
+  const b = e.target.closest('[data-pe]'); if (b) { const [a, c] = b.dataset.pe.split('|').map(Number), it = DATES[a].items[c]; openScn(it.scn, it.pre(), trig, it.di, () => openDate(a, trig)); }
+ };
+ const d = $('#dlg'); d._trig = trig; if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+document.addEventListener('change', e => { const l = e.target.closest('[data-lead]'); if (l) { const n = +l.dataset.lead; LEAD = l.checked ? [...new Set([...LEAD, n])].sort((a, b) => b - a) : LEAD.filter(z => z !== n); store.set('ap-lead', JSON.stringify(LEAD)); } });
+document.addEventListener('click', e => {
+ const r = e.target.closest('[data-pd]'); if (r) { openDate(+r.dataset.pd, r); return; }
+ if (e.target.closest('#pics')) { dlBlob('AP Committee dates.ics', new Blob([icsOf(coming())], {type: 'text/calendar;charset=utf-8'})); $('#pok').textContent = 'Calendar file downloaded.'; return; }
+ if (e.target.closest('#peml')) { dlBlob('AP Committee dates.eml', emlOf(coming(), 'A&P Committee: coming dates')); $('#pok').textContent = 'Draft downloaded with the calendar attached.'; }
+});
+
+drawPri();
+/* ---------- email engine ---------- */
+let S = null, TONE = 'dip', FROM = store.get('ap-from') || 'cochair', VALS = {}, PROF = null;
+const SITE = 'https://narissa-pgm.github.io/BU_FacultyAffairs/';
+const pLink = d => SITE + 'tracker.html?me=' + d.id;
+const pCal = d => pLink(d) + '&tab=mycal';
+const DISO = {'F-2041': ['2026-12-28', '2027-02-11', '2026-12-18'], 'F-2210': ['2027-01-04', '2027-02-11', '2026-12-18'], 'F-1650': ['2027-01-25', '2027-03-11'], 'F-1590': ['2027-01-25', '2027-03-11'], 'F-2433': ['2027-01-04', '2027-02-11']};
+const FA = 'Faculty Affairs Manager <fa-manager@example.edu>';
+function facDates(d) {
+ const [dl, fap, due] = DISO[d.id], L = [], nd = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+ if (d.you.length && due) L.push({d: due, k: 'do', t: 'Due: ' + d.you.join('. '), desc: 'WHAT TO SEND: ' + d.you.join('. ') + '\nSEND TO: ' + FA + '\nWHY: your dossier needs to be complete by the department deadline, ' + nd(dl) + '.'});
+ L.push({d: dl, k: 'fyi', t: 'Department deadline for your dossier', desc: 'Your ' + d.act.toLowerCase() + ' dossier needs to be complete, reviewed and voted by today for Cycle ' + d.cycle + '. Faculty Affairs and the committee handle this step.'});
+ L.push({d: fap, k: 'fyi', t: 'School FAP Committee reviews your dossier', desc: 'The school’s Faculty Appointments and Promotions Committee meets. Faculty Affairs will tell you the outcome. Nothing for you to send.'});
+ return L;
+}
+function facIcs(d) {
+ const e2 = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+ const fold = l => { const o = []; while (l.length > 73) { o.push(l.slice(0, 73)); l = ' ' + l.slice(73); } o.push(l); return o.join('\r\n'); };
+ const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', ad = (s, n) => { const x = new Date(s + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
+ const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DoM Faculty Affairs//Faculty dates//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + e2('Faculty Affairs dates, Dr. ' + d.name)];
+ facDates(d).forEach(x => { L.push('BEGIN:VEVENT', 'UID:' + d.id + '-' + x.d + '-' + x.k + '@dom-faculty-affairs.example.edu', 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + x.d.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + ad(x.d, 1), 'SUMMARY:' + e2(x.t), 'DESCRIPTION:' + e2(x.desc + '\n\nYour page: ' + pLink(d) + '\nQuestions: ' + FA), 'TRANSP:TRANSPARENT'); (x.k === 'do' ? [7, 1] : [1]).forEach(n => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e2(x.t), 'TRIGGER:' + (n === 1 ? '-PT15H' : '-P' + (n - 1) + 'DT15H'), 'END:VALARM')); L.push('END:VEVENT'); });
+ L.push('END:VCALENDAR');
+ return L.map(fold).join('\r\n') + '\r\n';
+}
+const facFile = d => 'Faculty Affairs dates - Dr ' + d.name + '.ics';
+const dlFac = d => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([facIcs(d)], {type: 'text/calendar;charset=utf-8'})); a.download = facFile(d); document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400); };
+function profRows(aud, d) {
+ if (aud === 'fac') return {h: 'Your dossier at a glance', rows: [['Action', d.act], ['Cycle', 'Cycle ' + d.cycle + '. The school’s FAP Committee meets ' + d.fap], ['Department deadline', '**' + d.dept + '**'], ['Evaluator letters', d.got + ' of ' + d.need + ' received'], ['Still needed from you', d.you.length ? '**' + d.you.join('. ') + '**' : 'Nothing right now'], ['Your profile', {t: 'Your Profile', u: pLink(d)}], ['Your dates', {t: 'Add to Calendar', u: pCal(d)}], ...(RISK[d.id] && d.st !== 'ok' ? [['If it is late', '**' + RISK[d.id].you.join(' ') + '**']] : [])]};
+ if (aud === 'eval') return {h: 'About the review', rows: [['Faculty member', 'Dr. ' + d.name], ['Current rank', d.cur], ['Under review for', d.act], ['Department', 'Department of Medicine, ' + d.sec]]};
+ return {h: 'Faculty profile', rows: [['Faculty member', 'Dr. ' + d.name + ' (' + d.id + ')'], ['Section', d.sec], ['Current rank', d.cur + ', ' + d.track + ' title'], ['Action', d.act], ['Cycle', 'Cycle ' + d.cycle + ', FAP meets ' + d.fap], ['Department deadline', '**' + d.dept + '**'], ['Letters', d.got + ' of ' + d.need], ['Status', ST[d.st][0]], ['Still missing', d.open.join('. ')], ['Faculty profile', {t: 'Faculty Profile', u: pLink(d)}]]};
+}
+const pmd = v => esc(v).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const profUi = o => `<div class="pf"><b class="pfh">${esc(o.h)}</b><table>${o.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${typeof r[1] === 'object' ? `<a class="pfa" href="${esc(r[1].u)}" target="_blank" rel="noopener">${esc(r[1].t)} ↗</a>` : pmd(r[1])}</td></tr>`).join('')}</table></div>`;
+const profMail = o => `<table style="border-collapse:collapse;margin:4px 0 14px;font-size:14px;border:1px solid #e3dfda;background:#faf8f6"><tr><td colspan="2" style="padding:8px 12px;font-weight:700;color:#7a1622;border-bottom:1px solid #e3dfda">${esc(o.h)}</td></tr>${o.rows.map(r => `<tr><td style="padding:5px 12px;color:#56626a;vertical-align:top;white-space:nowrap">${esc(r[0])}</td><td style="padding:5px 12px">${typeof r[1] === 'object' ? `<a href="${esc(r[1].u)}" style="color:#7a1622;font-weight:700">${esc(r[1].t)}</a>` : pmd(r[1]).replace(/<b>/g, '<b style="color:#7a1622">')}</td></tr>`).join('')}</table>`;
+const profText = o => o.h.toUpperCase() + '\n' + o.rows.map(r => r[0] + ': ' + (typeof r[1] === 'object' ? r[1].t + ' ' + r[1].u : r[1].replace(/\*\*/g, ''))).join('\n');
+function quickRows(d) {
+ if (!d.you.length) return null;
+ const [fn, ...rest] = d.name.split(' '), ln = rest.join(' '), em = (fn + '.' + ln).toLowerCase().replace(/[^a-z.]/g, '') + '@example.edu';
+ const form = SITE + 'faculty-form.html?form=dossier&id=' + d.id + '&fn=' + encodeURIComponent(fn) + '&ln=' + encodeURIComponent(ln) + '&em=' + encodeURIComponent(em) + '&dept=' + encodeURIComponent(d.sec);
+ const rows = [['Easiest', '**Reply to this email with it attached.** That is all.'], ['Or upload it here', {t: 'Open My Dossier Checklist', u: form}]];
+ d.you.forEach(y => { const h = HOWTO[y]; if (h) { rows.push(['What it needs', h[0]]); if (h[1]) rows.push(['Template', {t: 'CAMed CV Template', u: h[1]}]); } });
+ return {h: 'How to send it, in under two minutes', rows};
+}
+function sigFor() {
+ if (FROM === 'both') return '[cc1] and [cc2]\nCo-Chairs, Appointments and Promotions Committee\nDepartment of Medicine';
+ return '[me]\n' + (FROM === 'cochair' ? 'Co-Chair, Appointments and Promotions Committee\nDepartment of Medicine' : 'Faculty Affairs Manager\nDepartment of Medicine');
+}
+const EXTRA = [{k: 'first', label: 'First asked', def: 'December 1'}, {k: 'second', label: 'Reminder sent', def: 'December 8'}, {k: 'decide', label: 'Decide by', def: 'Monday, December 21'}];
+const tonesFor = s => TONES.filter(t => !(t.k === 'esc' && s.noEsc) && !(t.k === 'firm' && s.noFirm));
+function fill(txt, html) {
+ txt = txt.replace(/\[first ask\]/g, '[first]').replace(/\[second ask\]/g, '[second]');
+ const lab = Object.fromEntries([...S.f, ...EXTRA, {k: 'me', label: 'Your name'}, {k: 'cc1', label: 'Co-Chair 1'}, {k: 'cc2', label: 'Co-Chair 2'}].map(f => [f.k, f.label]));
+ const one = (m, k) => { if (/^[a-z][a-z0-9]*$/.test(k)) { const v = (VALS[k] || '').trim(); if (v && !/\[.*\]/.test(v)) return html ? esc(v) : v; const shown = v || '[' + (lab[k] || k) + ']'; return html ? shown.replace(/\[([^\]]+)\]/g, (q, z) => `<mark class="ph">[${esc(z)}]</mark>`).replace(/^([^<]*)$/, x => esc(x)) : shown; } return html ? `<mark class="ph">[${esc(k)}]</mark>` : m; };
+ return txt.replace(/\[([^\]]+)\]/g, one);
+}
+function parts() {
+ const s = S, t = TONE, P = [];
+ P.push('Dear [name],');
+ P.push(s.op[t]);
+ P.push(s.core);
+ if (PROF != null) P.push({prof: profRows(s.aud, DOS[PROF])});
+ if (PROF != null && s.aud === 'fac') { const q = quickRows(DOS[PROF]); if (q) P.push({prof: q}); }
+ if (t === 'dip' && s.aud !== 'eval' && s.cons && !s.noMid) P.push(MID.dip);
+ if (t === 'warm' && s.help) P.push('I’m glad to help with ' + s.help + '.');
+ if (t === 'firm' && s.cons) P.push('**' + s.cons + '**');
+ if (t === 'esc') { if (s.hist) P.push('Where things stand: ' + s.hist + '.'); if (s.cons) P.push('**' + s.cons + '**'); if (s.dec) P.push('Could we decide **' + s.dec + '** by **[decide]**?'); }
+ P.push(CLOSE[t] + '\n\n' + sigFor());
+ let subj = s.subj;
+ if (t === 'firm' && s.f.some(f => f.k === 'date')) subj = 'Action needed by [date]: ' + subj;
+ if (t === 'esc') subj = 'Decision needed: ' + subj;
+ return {subj, P};
+}
+const toHtml = p => fill(esc(p), false).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const toHtmlMark = p => { const raw = p; let out = ''; const segs = raw.split(/(\*\*.+?\*\*)/); segs.forEach(sg => { const bold = /^\*\*.+\*\*$/.test(sg), inner = bold ? sg.slice(2, -2) : sg; const h = fill(inner, true).replace(/\n/g, '<br>'); out += bold ? '<b>' + h + '</b>' : h; }); return out; };
+const toText = p => fill(p.replace(/\*\*/g, ''), false);
+function ccLine() { return TONE === 'esc' && !S.noEsc ? (S.cc || 'the Department Chair').replace(/^the /, '').replace(/^my /, '').replace(/^./, c => c.toUpperCase()) : ''; }
+function drawMail() {
+ const {subj, P} = parts(), cc = ccLine();
+ $('#mail').innerHTML = `<div class="mh"><div><span>To</span>${esc(AUD[S.aud])}: ${fill('[name]', true)}</div>${cc ? `<div><span>Cc</span>${esc(cc)}</div>` : ''}<div><span>Subject</span><b>${toHtmlMark(subj)}</b></div></div><div class="mb">${P.map(p => typeof p === 'object' ? profUi(p.prof) : '<p>' + toHtmlMark(p) + '</p>').join('')}</div>`;
+ const fc = S.aud === 'fac' && PROF != null; if ($('#fics')) { $('#fics').hidden = !fc; $('#attw').hidden = !fc; }
+ $('#when').innerHTML = '<b>Use when:</b> ' + esc(TONES.find(x => x.k === TONE).when);
+ $$('#tone button').forEach(b => { const on = b.dataset.t === TONE; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+function openScn(id, pre, trig, di, back) {
+ S = SCN.find(x => x.id === id); TONE = 'dip'; PROF = di == null ? null : di; VALS = {me: store.get('ap-me') || '', cc1: store.get('ap-cc1') || '', cc2: store.get('ap-cc2') || ''};
+ [...S.f, ...EXTRA].forEach(f => VALS[f.k] = f.def || '');
+ if (pre) Object.assign(VALS, pre);
+ const tf = tonesFor(S);
+ $('#dt').innerHTML = `<span class="aud">To: ${esc(AUD[S.aud])}</span>${esc(S.t)}`;
+ $('#dbody').onclick = null; $('#dbody').oninput = null; $('#dbody').onchange = null;
+ $('#dbody').innerHTML = `${back ? '<button class="btn ghost bk" type="button" id="bk">← Back to the date</button>' : ''}<div class="two"><div class="card"><h4>Why the pushback happens</h4><ul>${S.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div><div class="card"><h4>How to respond</h4><ul>${S.how.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div></div>
+  <p class="lbl">Tone</p><div class="tone" id="tone">${tf.map(t => `<button type="button" data-t="${t.k}">${esc(t.n)}${t.tag ? ' <small>(' + t.tag + ')</small>' : ''}</button>`).join('')}</div><p class="when" id="when"></p>
+  <p class="lbl">Fill in</p><div class="fields" id="fields">${S.f.map(f => `<label>${esc(f.label)}<input data-k="${f.k}" value="${esc(VALS[f.k])}"></label>`).join('')}<label>Your name<input data-k="me" value="${esc(VALS.me)}" placeholder="Your name"></label><label>Signed as<select id="from"><option value="cochair"${FROM === 'cochair' ? ' selected' : ''}>Co-Chair, A&amp;P Committee</option><option value="both"${FROM === 'both' ? ' selected' : ''}>Both Co-Chairs</option><option value="fa"${FROM === 'fa' ? ' selected' : ''}>Faculty Affairs Manager</option></select></label><span id="bothf" style="display:contents"></span><label>Faculty profile in the email<select id="prof"><option value="">None</option>${DOS.map((d, i) => `<option value="${i}"${PROF === i ? ' selected' : ''}>Dr. ${esc(d.name)} · ${d.id}</option>`).join('')}</select></label><span id="escf" style="display:contents"></span></div>
+  <div class="mail" id="mail" aria-live="polite"></div>
+  <div class="mact"><button class="btn" type="button" id="cp">⧉ Copy email (keeps bold)</button><button class="btn ghost" type="button" id="em">✉ Open in my email</button><button class="btn ghost" type="button" id="dl">⬇ Download as a draft (.eml)</button><button class="btn ghost" type="button" id="fics" hidden>📅 Their dates (.ics)</button><label class="att" id="attw" hidden><input type="checkbox" id="att" checked> Attach their dates to the draft</label><span class="ok-msg" id="okm" role="status"></span></div>
+  <p class="hint" style="font-size:13px;color:var(--muted);margin:4px 0 0">Yellow means a detail to fill in. “Open in my email” sends plain text, so use Copy or the draft file to keep the bold.</p>
+  <p class="srcs"><b>Based on</b> ${S.src.map(k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join('')}</p>`;
+ const escFields = () => { $('#escf').innerHTML = TONE === 'esc' && S.hist !== undefined && (S.hist || S.dec) ? EXTRA.filter(f => (f.k !== 'decide' || S.dec) && (f.k === 'decide' || (S.hist || '').includes('[' + (f.k === 'first' ? 'first ask' : 'second ask') + ']'))).map(f => `<label>${esc(f.label)}<input data-k="${f.k}" value="${esc(VALS[f.k])}"></label>`).join('') : ''; };
+ const bothF = () => { $('#bothf').innerHTML = FROM === 'both' ? `<label>Co-Chair 1<input data-k="cc1" value="${esc(VALS.cc1)}" placeholder="Name"></label><label>Co-Chair 2<input data-k="cc2" value="${esc(VALS.cc2)}" placeholder="Name"></label>` : ''; };
+ bothF(); escFields(); drawMail();
+ $('#tone').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; TONE = b.dataset.t; escFields(); drawMail(); };
+ $('#fields').oninput = e => { const i = e.target.closest('[data-k]'); if (!i) return; VALS[i.dataset.k] = i.value; if (['me', 'cc1', 'cc2'].includes(i.dataset.k)) store.set('ap-' + i.dataset.k, i.value); drawMail(); };
+ $('#fields').onchange = e => { if (e.target.id === 'from') { FROM = e.target.value; store.set('ap-from', FROM); bothF(); drawMail(); } if (e.target.id === 'prof') { PROF = e.target.value === '' ? null : +e.target.value; if (PROF != null) { const d = DOS[PROF], dr = 'Dr. ' + d.name.split(' ').slice(-1)[0], k = S.aud === 'fac' ? 'name' : (S.f.some(f => f.k === 'fm') ? 'fm' : null); if (k) { VALS[k] = dr; const inp = $('#fields [data-k="' + k + '"]'); if (inp) inp.value = dr; } if (S.f.some(f => f.k === 'rank')) { const rk = d.act.split(/ to | as /)[1]; if (rk) { VALS.rank = rk; const ri = $('#fields [data-k="rank"]'); if (ri) ri.value = rk; } } } drawMail(); } };
+ const plain = () => { const {subj, P} = parts(); return {subj: toText(subj), body: P.map(p => typeof p === 'object' ? profText(p.prof) : toText(p)).join('\n\n')}; };
+ const html = () => { const {P} = parts(); return `<div style="font-family:Cambria,Georgia,'Times New Roman',serif;font-size:15px;color:#1f2a30">${P.map(p => typeof p === 'object' ? profMail(p.prof) : '<p style="margin:0 0 12px">' + toHtml(p).replace(/<b>/g, '<b style="color:#7a1622">') + '</p>').join('')}</div>`; };
+ const ok = m => { $('#okm').textContent = m; setTimeout(() => { const o = $('#okm'); if (o) o.textContent = ''; }, 2500); };
+ $('#cp').onclick = async () => { const h = html(), t = plain(); try { await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([h], {type: 'text/html'}), 'text/plain': new Blob(['Subject: ' + t.subj + '\n\n' + t.body], {type: 'text/plain'})})]); ok('Copied. Paste it into your email.'); } catch (e) { const d = document.createElement('div'); d.contentEditable = true; d.innerHTML = h; d.style.position = 'fixed'; d.style.left = '-9999px'; document.body.appendChild(d); const r = document.createRange(); r.selectNodeContents(d); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); document.execCommand('copy'); sl.removeAllRanges(); d.remove(); ok('Copied. Paste it into your email.'); } };
+ $('#fics').onclick = () => { if (PROF != null) { dlFac(DOS[PROF]); ok('Their calendar file downloaded.'); } };
+ $('#em').onclick = () => { const t = plain(); location.href = 'mailto:?subject=' + encodeURIComponent(t.subj) + '&body=' + encodeURIComponent(t.body.replace(/\n/g, '\r\n')); };
+ $('#dl').onclick = () => { const t = plain(), b64 = x => btoa(unescape(encodeURIComponent(x))).replace(/.{76}/g, '$&\r\n'); const att = S.aud === 'fac' && PROF != null && $('#att').checked, B = '=_fa_' + Date.now(), hd = ['X-Unsent: 1', 'To: ', 'Subject: =?UTF-8?B?' + btoa(unescape(encodeURIComponent(t.subj))) + '?=', 'MIME-Version: 1.0']; const eml = (att ? [...hd, `Content-Type: multipart/mixed; boundary="${B}"`, '', '--' + B, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64('<html><body>' + html() + '</body></html>'), '--' + B, `Content-Type: text/calendar; charset=UTF-8; method=PUBLISH; name="${facFile(DOS[PROF])}"`, `Content-Disposition: attachment; filename="${facFile(DOS[PROF])}"`, 'Content-Transfer-Encoding: base64', '', b64(facIcs(DOS[PROF])), '--' + B + '--', ''] : [...hd, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64('<html><body>' + html() + '</body></html>')]).join('\r\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([eml], {type: 'message/rfc822'})); a.download = S.t.replace(/[^\w ]+/g, '').trim().slice(0, 60) + '.eml'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400); ok('Draft downloaded. Open it to edit and send.'); };
+ if (back) $('#bk').onclick = back;
+ const d = $('#dlg'); d._trig = trig; if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+$('#dx').onclick = () => $('#dlg').close();
+$('#dlg').addEventListener('close', () => { const t = $('#dlg')._trig; if (t && t.focus) t.focus(); });
+$('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg').close(); });
+})();
+</script>
+</body>
+</html>

@@ -1304,21 +1304,21 @@ if (FME) {
   const f0 = FI[FME]; ME = FME;
   const bar = document.createElement('div'); bar.id = 'fme-top'; document.body.prepend(bar);
   let signed = false; try { signed = sessionStorage.getItem('fme-in') === FME; } catch (e) {}
-  const showOrig = show;
+  const FTAB = ['myrec', 'mycal', 'mycheck', 'myhelp'].includes(QS.get('tab')) ? QS.get('tab') : 'myrec'; const showOrig = show;
   show = (id, sub, inst) => { if (grpOf(id) !== 'fac') id = 'myrec'; showOrig(id, sub, inst); fTabs(); setTimeout(fTabs, 450); };
   const fTabs = () => { const t = document.getElementById('fme-tabs'); if (t) t.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.go === cur)); };
   const draw = () => {
     if (!f0) { bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b></div><div class="fme-gate"><h1>We could not find this page</h1><p>Please use the link in your latest email from Faculty Affairs.</p></div>`; return; }
     if (!signed) { document.body.classList.add('fme-out'); bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b><span>Your Faculty Affairs page</span></div><div class="fme-gate"><h1>Sign in to see your record</h1><p>Your page shows <b>your next steps</b>, <b>where your packet is</b>, <b>any item still needed</b>, and answers questions about <b>your own</b> record.</p><button type="button" class="btn" id="fme-in">Sign in with your BU login</button><p class="hint">Work sample: this button only shows the step. At BU it is the real BU login, and each person sees only their own record.</p></div>`;
-      bar.querySelector('#fme-in').onclick = () => { signed = true; try { sessionStorage.setItem('fme-in', FME); } catch (e) {} document.body.classList.remove('fme-out'); draw(); show('myrec', null, true); }; return; }
+      bar.querySelector('#fme-in').onclick = () => { signed = true; try { sessionStorage.setItem('fme-in', FME); } catch (e) {} document.body.classList.remove('fme-out'); draw(); show(FTAB, null, true); }; return; }
     bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b><span>Your Faculty Affairs page</span><span class="fme-who">Dr. ${esc(f0.FirstName + ' ' + f0.LastName)} · ${esc(f0.Rank)}<button type="button" id="fme-out">Sign out</button></span></div>
-    <div class="fme-tabs" id="fme-tabs">${[['myrec', 'My record'], ['mycal', 'My dates'], ['mycheck', 'My checklists'], ['myhelp', 'Questions and contacts']].map(t => `<button type="button" data-go="${t[0]}" class="${cur === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}<button type="button" class="fme-pdf" data-fu-pdf="${FME}">⬇ Save my summary as PDF</button></div>`;
+    <div class="fme-tabs" id="fme-tabs">${[['myrec', 'My record'], ['mycal', 'My dates'], ['mycheck', 'My checklists'], ['myhelp', 'Questions and contacts']].map(t => `<button type="button" data-go="${t[0]}" class="${cur === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}<button type="button" class="fme-pdf" data-fu-pdf="${FME}">⬇ Save my summary as PDF</button><button type="button" class="fme-pdf fme-cal" data-cal-ics="${FME}">📅 Add my dates to my calendar</button></div>`;
     bar.querySelector('#fme-out').onclick = () => { signed = false; try { sessionStorage.removeItem('fme-in'); } catch (e) {} document.body.classList.add('fme-out'); draw(); };
   };
-  draw(); if (signed) show('myrec', null, true); else document.body.classList.add('fme-out');
+  draw(); if (signed) show(FTAB, null, true); else document.body.classList.add('fme-out');
 }
 
-const h=(location.hash||'').slice(1);show(RENDER[h]&&(!VIEW||grpOf(h)===VIEW)?h:(VIEW?PAGES.find(p=>p.g===VIEW).id:'overview'),null,true);
+{const q=QS.get('pf');if(q&&FI[q]){PF=q;try{store.set('domfa-pf',q)}catch(e){}}}const h=(location.hash||'').slice(1);show(RENDER[h]&&(!VIEW||grpOf(h)===VIEW)?h:(VIEW?PAGES.find(p=>p.g===VIEW).id:'overview'),null,true);
 window.__DB=()=>DB;
 })();
 

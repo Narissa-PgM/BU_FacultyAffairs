@@ -65,6 +65,13 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{padding:7px 8px
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px}
 @media(max-width:700px){.g2,.pick{grid-template-columns:1fr}.item{grid-template-columns:28px 1fr}.item input[type=date]{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.fade{transition:none}}
+.up{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+.upi{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.upb{display:inline-block;border:1.5px solid var(--navy);color:var(--navy);background:#fff;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.upi:focus-visible+.upn,.upb:hover{background:#f6ecee}
+.upn{font-size:13.5px;color:var(--muted);flex:1;min-width:120px;word-break:break-word}
+.btn.sm{padding:7px 16px;font-size:14px}
+.upm{flex-basis:100%;font-size:13.5px}.upm.ok{color:#1f6b4f}.upm.bad{color:#9b1c1c}
 </style>
 </head>
 <body>
@@ -137,7 +144,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const P=new URLSearchParams(location.search);
 const TO=P.get('to')||'sawatdee@me.com';
 const API=P.get('api')||store.get('domfa-api')||DEFAULT_API;
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 $('dept').innerHTML='<option value="">Choose…</option>'+DEPTS.map(d=>`<option>${esc(d)}</option>`).join('');
 ['id:fid','fn:fn','ln:ln','em:em','dept:dept'].forEach(x=>{const [k,i]=x.split(':');if(P.get(k))$(i).value=P.get(k)});
 $('type').innerHTML+=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${esc(v.t)} · ${esc(v.s)}</option>`).join('');
@@ -160,7 +167,7 @@ $('viewAll').onclick=()=>openPreview(type||'onboarding');
 function render(){
  const v=TYPES[type],c=$('listCard');if(!v){c.style.display='none';return}
  $('listTitle').textContent=v.t;$('listHint').textContent=v.hint;
- let h=v.items.map((it,i)=>(it[2]?`<div class="sect">${esc(it[2])}</div>`:'')+`<div class="item" id="it${i}"><input type="checkbox" id="c${i}" aria-label="${esc(it[0])}"><div><b>${esc(it[0])}</b><div class="why">${esc(it[1])}</div><span class="due" id="due${i}"></span></div><input type="date" id="d${i}" aria-label="Date for ${esc(it[0])}"></div>`).join('');
+ let h=v.items.map((it,i)=>(it[2]?`<div class="sect">${esc(it[2])}</div>`:'')+`<div class="item" id="it${i}"><input type="checkbox" id="c${i}" aria-label="${esc(it[0])}"><div><b>${esc(it[0])}</b><div class="why">${esc(it[1])}</div><span class="due" id="due${i}"></span></div><input type="date" id="d${i}" aria-label="Date for ${esc(it[0])}"><div class="up"><label class="upb" for="u${i}">📎 Attach a file</label><input type="file" id="u${i}" class="upi" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><span class="upn" id="un${i}">No file yet</span><button type="button" class="btn sm" id="us${i}" data-save="${i}" disabled>Save</button><span class="upm" id="um${i}" role="status"></span></div></div>`).join('');
  if(v.fields)h+=`<div class="g2" style="margin-top:6px">${v.fields.map(f=>{const id='f_'+f[0];let ctl;
   if(f[2]==='number')ctl=`<input id="${id}" type="number" min="0" max="${f[0]==='ExternalEffortPct'?100:9999}">`;
   else if(f[2]==='yesno')ctl=`<select id="${id}"><option>No</option><option>Yes</option></select>`;
@@ -176,6 +183,42 @@ function render(){
 function wire(){document.querySelectorAll('#list input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{const i=cb.id.slice(1),d=$('d'+i);if(cb.checked&&!d.value)d.value=today();$('it'+i).classList.toggle('done',cb.checked);prog();updateDue()}));document.querySelectorAll('#list input[type=date]').forEach(d=>d.addEventListener('change',updateDue))}
 function prog(){const a=[...document.querySelectorAll('#list input[type=checkbox]')],n=a.filter(x=>x.checked).length;$('bar').style.width=(a.length?n/a.length*100:0)+'%';$('count').textContent=`${n} of ${a.length} ticked`}
 $('type').addEventListener('change',e=>{type=e.target.value;render();progress()});
+
+
+/* ---------- attach a file to an item, then Save ---------- */
+const FMAX = 10 * 1024 * 1024;
+const b64f = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('Could not read the file')); r.readAsDataURL(file); });
+const wrap76 = s => s.replace(/.{76}/g, '$&\r\n');
+$('list').addEventListener('change', e => { const u = e.target.closest('.upi'); if (!u) return; const i = u.id.slice(1), fs = [...u.files]; $('un' + i).textContent = fs.length ? fs.map(x => x.name).join(', ') : 'No file yet'; $('us' + i).disabled = !fs.length; $('um' + i).textContent = ''; });
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-save]'); if (b) saveItem(+b.dataset.save, b); });
+async function saveItem(i, btn) {
+ const v = TYPES[type], it = v.items[i], fs = [...$('u' + i).files], m = $('um' + i);
+ const fac = {id: $('fid').value.trim().toUpperCase(), first: $('fn').value.trim(), last: $('ln').value.trim(), email: $('em').value.trim(), dept: $('dept').value};
+ const say = (h, k) => { m.innerHTML = h; m.className = 'upm ' + (k || ''); };
+ if (!/^F-\d{4}$/.test(fac.id) || !fac.last) { say('Add your <b>name and Faculty ID</b> at the top first.', 'bad'); return; }
+ if (!fs.length) return;
+ if (fs.some(x => x.size > FMAX)) { say('Each file must be <b>under 10 MB</b>.', 'bad'); return; }
+ btn.disabled = true; btn.textContent = 'Saving…';
+ const tick = () => { const c = $('c' + i); c.checked = true; if (!$('d' + i).value) $('d' + i).value = today(); c.dispatchEvent(new Event('change', {bubbles: true})); };
+ const who = fac.first + ' ' + fac.last + ' (' + fac.id + ')', subj = it[0] + ' · ' + who;
+ try {
+  const files = await Promise.all(fs.map(async x => ({name: x.name, mime: x.type || 'application/octet-stream', data: await b64f(x)})));
+  if (API) {
+   const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'file', type, typeLabel: v.t, item: it[0], faculty: fac, files})});
+   const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Not saved');
+   tick(); say('✓ <b>Saved</b> to the department folder. Reference <b>' + esc(j.id) + '</b>.', 'ok');
+  } else {
+   const B = '=_ff_' + Date.now(), u8 = x => btoa(unescape(encodeURIComponent(x)));
+   const html = `<div style="font-family:Cambria,Georgia,serif;font-size:15px"><p>Attached: <b>${esc(it[0])}</b> for my ${esc(v.t.toLowerCase())}.</p><p><b>${esc(who)}</b><br>${esc(fac.dept || '')}${fac.email ? '<br>' + esc(fac.email) : ''}</p></div>`;
+   const parts = ['X-Unsent: 1', 'To: ' + TO, 'Subject: =?UTF-8?B?' + u8(subj) + '?=', 'MIME-Version: 1.0', `Content-Type: multipart/mixed; boundary="${B}"`, '', '--' + B, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', wrap76(u8(html))];
+   files.forEach(x => { const nm = x.name.replace(/["\r\n]/g, ''); parts.push('--' + B, `Content-Type: ${x.mime}; name="${nm}"`, `Content-Disposition: attachment; filename="${nm}"`, 'Content-Transfer-Encoding: base64', '', wrap76(x.data)); });
+   parts.push('--' + B + '--', '');
+   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([parts.join('\r\n')], {type: 'message/rfc822'})); a.download = ('Send to Faculty Affairs - ' + it[0]).replace(/[^\w ,.-]+/g, '').slice(0, 70) + '.eml'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+   tick(); say('✓ <b>Ready to send.</b> Open the email that just downloaded and select <b>Send</b>. It goes to Faculty Affairs with your file attached.', 'ok');
+  }
+ } catch (err) { say('Not saved: ' + esc(err.message) + '. Try again, or email it to <b>' + esc(TO) + '</b>.', 'bad'); }
+ btn.disabled = false; btn.textContent = 'Save';
+}
 
 function collect(){
  const v=TYPES[type],items={};

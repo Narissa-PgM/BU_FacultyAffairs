@@ -8,6 +8,9 @@
  *  - One extra tab per checklist type, with one column per checklist item.
  *  - Sends you an email for each submission.
  *  - The tracker can pull all rows with ?action=list&key=YOUR_KEY.
+ *  - Files attached to a checklist item are saved to a Drive folder (one subfolder per
+ *    faculty member, then per checklist), logged on the "Files" tab, and you get an email
+ *    with a link to each file.
  *
  * Setup: see SETUP_Google_Sheet.md
  */
@@ -17,6 +20,12 @@ const LIST_KEY = 'change-me-to-a-private-word';
 
 // 2) Email notices go to the account that deploys the script. Set to false to turn them off.
 const SEND_EMAIL = true;
+
+// 3) Where attached files go. Leave blank to use (or create) a folder named "Faculty dossier files"
+//    in your Drive. Or paste the ID of a shared folder: the part of its address after /folders/
+const FILES_FOLDER_ID = '';
+const MAX_FILE_MB = 10;
+const OK_TYPES = /\.(pdf|docx?|jpe?g|png)$/i;
 
 const TZ = 'America/New_York';
 const ALL = 'All submissions';
@@ -30,6 +39,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const f = (d && d.faculty) || {};
     if (!/^F-\d{4}$/.test(f.id || '')) return out_({ ok: false, error: 'Missing or invalid Faculty ID' });
+    if (d.action === 'file') return saveFiles_(d, f);
     const ss = SpreadsheetApp.getActive();
     const all = sheet_(ss, ALL, ALL_HEAD);
     const received = new Date();
@@ -65,6 +75,39 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Saves the files attached to one checklist item
+function saveFiles_(d, f) {
+  const files = d.files || [];
+  if (!files.length) return out_({ ok: false, error: 'No file attached' });
+  const root = FILES_FOLDER_ID ? DriveApp.getFolderById(FILES_FOLDER_ID) : folder_(DriveApp.getRootFolder(), 'Faculty dossier files');
+  const person = folder_(root, f.id + ' ' + (f.last || '') + ', ' + (f.first || ''));
+  const form = folder_(person, String(d.typeLabel || 'Checklist'));
+  const received = new Date(), day = Utilities.formatDate(received, TZ, 'yyyy-MM-dd');
+  const log = sheet_(SpreadsheetApp.getActive(), 'Files', ['FileID', 'Received', 'FacultyID', 'Name', 'Section', 'Checklist', 'Item', 'FileName', 'Link']);
+  const id = 'F-' + Utilities.formatDate(received, TZ, 'yyMMdd') + '-' + String(log.getLastRow()).padStart(4, '0');
+  const name = (f.first || '') + ' ' + (f.last || ''), links = [];
+  files.forEach(x => {
+    if (!OK_TYPES.test(x.name || '')) throw new Error('Only PDF, Word, JPG or PNG files');
+    const bytes = Utilities.base64Decode(x.data);
+    if (bytes.length > MAX_FILE_MB * 1024 * 1024) throw new Error('Each file must be under ' + MAX_FILE_MB + ' MB');
+    const file = form.createFile(Utilities.newBlob(bytes, x.mime, day + ' ' + d.item + ' - ' + x.name));
+    links.push(file.getName() + '\n' + file.getUrl());
+    log.appendRow([id, received, f.id, name, f.dept, d.typeLabel, d.item, file.getName(), file.getUrl()].map(safe_));
+  });
+  if (SEND_EMAIL) {
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+      'Dossier file: ' + d.item + ' - ' + name + ' (' + f.id + ')',
+      'A file was saved to the department folder.\n\nReference: ' + id + '\nFaculty: ' + name + ' (' + f.id + ')\nSection: ' + (f.dept || '') +
+      '\nChecklist: ' + d.typeLabel + '\nItem: ' + d.item + '\n\n' + links.join('\n\n') + '\n\nFolder: ' + form.getUrl());
+  }
+  return out_({ ok: true, id: id, folder: form.getUrl() });
+}
+
+function folder_(parent, name) {
+  const it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
 }
 
 function doGet(e) {
