@@ -98,6 +98,7 @@ a.upb{text-decoration:none}
 .dxdel{border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--muted)}
 @media(max-width:700px){.dxg{grid-template-columns:1fr}}
 .item>div{min-width:0}
+.cvfeed{grid-column:1/-1;min-width:0;border:1px solid #9cc9ae;background:#f3f9f5;border-radius:8px;padding:8px 11px;margin:8px 0;font-size:14px;line-height:1.5}.cvfeed .cvw{display:block;color:#8a5a00;margin-top:3px}.byc{font-style:normal;font-size:11.5px;font-weight:700;color:#1f6b4f;border:1px solid #9cc9ae;border-radius:10px;padding:0 6px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -146,7 +147,7 @@ const DEPTS=["Biomedical Genetics","Cardiovascular Medicine","Computational Biom
 const FAP=["2026-12-03","2027-01-14","2027-02-11","2027-03-11","2027-04-15"];
 /* Which items need a file: req = file needed, opt = file welcome, anything else = no file, just tick */
 const FILE={'Offer letter signed':'req','Appointment paperwork':'req','Hospital credentialing':'opt','Compliance training':'req',
- 'EIAR submitted':'opt',
+ 'EIAR submitted':'opt','List confirmed':'opt',
  'BU CV dated within three months':'req','Personal statement (one page)':'req','Evaluator list, internal and external':'opt','Teaching and mentoring hours':'req','Grants and funding list':'req',
  'Committee convened':'opt','Job description reviewed':'opt','Posted widely':'opt','Review criteria documented':'opt','Uniform interview questions set':'opt','Search debrief held':'opt'};
 const FTAG={req:['📎 File needed','ft-req'],opt:['📎 File optional','ft-opt'],none:['No file needed. Just tick it.','ft-none']};
@@ -216,7 +217,7 @@ function render(){
   else if(f[2]==='text')ctl=`<textarea id="${id}"></textarea>`;else if(f[2]==='date')ctl=`<input id="${id}" type="date">`;else ctl=`<input id="${id}" type="text">`;
   return `<div class="row" style="${f[2]==='text'?'grid-column:1/-1':''}"><label for="${id}">${esc(f[1])}</label>${ctl}</div>`}).join('')}</div>`;
  if(v.fieldsFirst){const k=h.indexOf('<div class="g2" style="margin-top:6px">');if(k>0)h=h.slice(k).replace('margin-top:6px','margin:0 0 10px')+h.slice(0,k)}
- c.style.display='block';c.style.opacity=0;setTimeout(()=>{$('list').innerHTML=h;if(type==='dossier')dxBuild();const sn=$('srcNote');sn&&sn.remove();c.style.opacity=1;wire();prefill();prog();updateDue();['f_StartDate','f_TargetFAPMeeting','f_PostingDate','f_HireStartDate'].forEach(x=>$(x)&&$(x).addEventListener('change',updateDue));const sp=$('f_SearchID');if(sp&&sp.tagName==='SELECT'){if(PICK!==null)sp.value=PICK;sp.addEventListener('change',()=>{PICK=sp.value;fillSearch(curSearch(ctx().r));updateDue()})}},120);
+ c.style.display='block';c.style.opacity=0;setTimeout(()=>{$('list').innerHTML=h;if(type==='dossier')dxBuild();const sn=$('srcNote');sn&&sn.remove();c.style.opacity=1;wire();prefill();cvFeed();prog();updateDue();['f_StartDate','f_TargetFAPMeeting','f_PostingDate','f_HireStartDate'].forEach(x=>$(x)&&$(x).addEventListener('change',updateDue));const sp=$('f_SearchID');if(sp&&sp.tagName==='SELECT'){if(PICK!==null)sp.value=PICK;sp.addEventListener('change',()=>{PICK=sp.value;fillSearch(curSearch(ctx().r));updateDue()})}},120);
 }
 function wire(){document.querySelectorAll('#list .item>input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{const i=cb.id.slice(1),d=$('d'+i);if(cb.checked&&!d.value)d.value=today();$('it'+i).classList.toggle('done',cb.checked);prog();updateDue()}));document.querySelectorAll('#list input[type=date]').forEach(d=>d.addEventListener('change',updateDue))}
 function prog(){const a=[...document.querySelectorAll('#list .item>input[type=checkbox]')],n=a.filter(x=>x.checked).length;$('bar').style.width=(a.length?n/a.length*100:0)+'%';$('count').textContent=`${n} of ${a.length} ticked`}
@@ -245,6 +246,29 @@ function dxReq(){
  if(a==='secondary')docs.push(['Votes from the secondary department on the log sheet','Department','']);
  return {letters,arm,senior,docs,modified:tt!=='Unmodified'};
 }
+/* ---------- My CV feeds the checklists ---------- */
+const cvId=()=>($('fid').value||'').trim().toUpperCase();
+function cvLink(t){const id=cvId();return P.get('embed')?`<a href="#" data-tocv="1">${esc(t)}</a>`:`<a href="tracker.html?me=${encodeURIComponent(id)}&tab=mycv">${esc(t)}</a>`}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tocv]');if(a){e.preventDefault();parent.postMessage({fa:'tab',page:'mycv'},'*')}});
+function cvGet(){try{return JSON.parse(localStorage.getItem('cvtool-'+cvId()+'-built')||'null')}catch(e){return null}}
+function cvAttach(i,name,html){const u=$('u'+i);if(!u||!html||u.files.length)return false;try{const dt=new DataTransfer();dt.items.add(new File(['﻿'+html],name,{type:'application/msword'}));u.files=dt.files;u.dispatchEvent(new Event('change',{bubbles:true}));return true}catch(e){return false}}
+function cvFeed(){
+ const c=cvGet(),it0=$('it0');if(!it0||!(type==='dossier'||type==='pubs'))return;
+ const box=h=>{const up=it0.querySelector('.up'),d=document.createElement('div');d.className='cvfeed';d.innerHTML=h;up?up.before(d):it0.appendChild(d)};
+ if(!c){box(`<b>Tip:</b> fill in ${cvLink('My CV')} once and this checklist fills in from it: ${type==='dossier'?'your BU CV is attached and dated for you':'your counts and publication list come from it'}.`);return}
+ if(type==='dossier'){
+  const got=cvAttach(0,c.file,c.word),dd=$('dx_cvdate');if(dd&&!dd.value){dd.value=c.date;dxCv()}
+  [[2,1],[3,c.bold],[4,1]].forEach(([j,ok])=>{const x=document.querySelector(`[data-dxc="cv${j}"]`);if(x&&ok&&!x.checked){x.checked=true;x.parentElement.insertAdjacentHTML('beforeend',' <em class="byc">checked by My CV</em>')}});
+  if($('c0')&&!$('c0').checked){$('c0').checked=true;$('d0').value=$('d0').value||c.date;it0.classList.add('done')}
+  box(`<b>✓ From My CV</b> Your BU CV dated <b>${fmt(c.date)}</b> ${got?'is attached below. Select <b>Save</b> to send it':MS?'is ready. Download it from '+cvLink('My CV')+' and upload it with your BU login':'is ready in '+cvLink('My CV')}.${c.oldBU?` <span class="cvw">${c.oldBU} entr${c.oldBU>1?'ies still say':'y still says'} “Boston University School of Medicine”. Keep the old name only for roles held before the school was renamed.</span>`:''} Something to change? ${cvLink('Update My CV')} and open this checklist again.`);
+ }else{
+  const P1=$('f_Publications'),P2=$('f_PubsAtRank'),r=ctx().r,fa=r&&r.pubs?r.pubs.total:null;
+  if(P1)P1.value=c.pubsTotal;if(P2&&c.pubsSince!=null)P2.value=c.pubsSince;
+  const got=cvAttach(0,c.pubFile,c.pubWord);
+  box(`<b>✓ From My CV</b> <b>${c.pubsTotal}</b> peer-reviewed publications${c.sinceYear?`, <b>${c.pubsSince}</b> since ${c.sinceYear}`:''}, filled in below.${fa!=null&&+fa!==+c.pubsTotal?` Faculty Affairs has <b>${fa}</b> on file, so this update matters.`:''}${got?' Your publication list is attached.':''} ${cvLink('Update My CV')}`);
+ }
+ prog();
+}
 function dxBuild(){
  const L=$('list');if(!L||$('dxtop'))return;
  const g2=L.querySelector('.g2');
@@ -256,7 +280,7 @@ function dxBuild(){
  const it0=$('it0'),it1=$('it1'),it2=$('it2');
  const put=(it,html)=>{if(!it)return;const up=it.querySelector('.up');if(up)up.insertAdjacentHTML('beforebegin',html);else it.insertAdjacentHTML('beforeend',html)};
  const ck=(id,items)=>`<div class="dxck">${items.map((t,j)=>`<label><input type="checkbox" data-dxc="${id}${j}"> ${esc(t)}</label>`).join('')}</div>`;
- put(it0,`<div class="dxin"><label class="dxdate">Date on your CV <input type="date" id="dx_cvdate"></label><span id="dx_cvmsg" class="dxmsg"></span>${ck('cv',['Uses the current BU CV template','Every BU entry says “Boston University Chobanian & Avedisian School of Medicine”','Items run oldest to newest, 12-point font','Your name in bold in publications','No submitted or in-revision manuscripts listed'])}<p class="dxlink">${DXL('cv')}</p></div>`);
+ put(it0,`<div class="dxin"><label class="dxdate">Date on your CV <input type="date" id="dx_cvdate"></label><span id="dx_cvmsg" class="dxmsg"></span>${ck('cv',['Uses the current BU CV template','Every BU entry says “Boston University Chobanian & Avedisian School of Medicine”','Items run oldest to newest, 12-point font','Your name in bold in publications','No submitted or in-revision manuscripts listed'])}<p class="dxlink">${DXL('cv')} · ${cvLink('Build it in My CV')}</p></div>`);
  put(it1,`<div class="dxin">${ck('ps',['One page (two only in extraordinary cases)','Written in the first person','Covers only the time since your last promotion','Includes CAMed or BU committee service'])}<p class="dxlink">${DXL('ps')}</p></div>`);
  put(it2,`<div class="dxin"><p class="dxnote"><b>Do not contact evaluators yourself.</b> The Chair or the committee sends every request. Fill in the table, then select Save.</p><div class="dxsum" id="dx_evsum"></div><div class="dxtw"><table class="dxt"><thead><tr><th>Name</th><th>Rank</th><th>Institution</th><th>Email</th><th>Relationship to you</th><th></th></tr></thead><tbody id="dx_evb"></tbody></table></div><button type="button" class="btn ghost sm" id="dx_add">+ Add an evaluator</button><p class="dxlink">${DXL('ev')} · ${DXL('arm')}</p></div>`);
  if(!DX.ev.length)DX.ev=[{},{},{}];

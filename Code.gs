@@ -25,7 +25,7 @@ const SEND_EMAIL = true;
 //    in your Drive. Or paste the ID of a shared folder: the part of its address after /folders/
 const FILES_FOLDER_ID = '';
 const MAX_FILE_MB = 10;
-const OK_TYPES = /\.(pdf|docx?|jpe?g|png)$/i;
+const OK_TYPES = /\.(pdf|docx?|jpe?g|png|csv)$/i;
 
 const TZ = 'America/New_York';
 const ALL = 'All submissions';
@@ -89,7 +89,7 @@ function saveFiles_(d, f) {
   const id = 'F-' + Utilities.formatDate(received, TZ, 'yyMMdd') + '-' + String(log.getLastRow()).padStart(4, '0');
   const name = (f.first || '') + ' ' + (f.last || ''), links = [];
   files.forEach(x => {
-    if (!OK_TYPES.test(x.name || '')) throw new Error('Only PDF, Word, JPG or PNG files');
+    if (!OK_TYPES.test(x.name || '')) throw new Error('Only PDF, Word, JPG, PNG or CSV files');
     const bytes = Utilities.base64Decode(x.data);
     if (bytes.length > MAX_FILE_MB * 1024 * 1024) throw new Error('Each file must be under ' + MAX_FILE_MB + ' MB');
     const file = form.createFile(Utilities.newBlob(bytes, x.mime, day + ' ' + d.item + ' - ' + x.name));
