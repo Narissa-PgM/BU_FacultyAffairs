@@ -251,10 +251,10 @@ const PAGES=[
  {id:'guide',g:'mgr',t:'Procedures',subs:[['gu-flow','The flow'],['gu-sop','Procedures']]},
  {id:'year',g:'mgr',t:'Year calendar',subs:[['yc-wheel','The wheel'],['yc-use','How it is used']]},
  {id:'reports',g:'mgr',t:'Reports and roadmap',subs:[['rc-cad','Report cadence'],['rc-mail','Follow-up emails'],['rc-who','Email receivers'],['rc-rem','Reminder schedule'],['rc-plan','30-60-90 day roadmap']]},
- {id:'profile',g:'fac',t:'Faculty profile',subs:[['pf-head','Summary'],['pf-term','Term and credentialing'],['pf-appt','Appointment history'],['pf-prom','Promotion and readiness'],['pf-review','Annual review'],['pf-teach','Teaching'],['pf-adv','Advising and mentoring'],['pf-grant','Grants and funding'],['pf-leave','Leaves'],['pf-serv','Service'],['pf-more','Other records'],['pf-life','Career transition and separation'],['pf-notes','Review notes'],['pf-view','What they see']]},
+ {id:'profile',g:'fac',t:'Faculty profile',subs:[['pf-head','Summary'],['pf-term','Term and credentialing'],['pf-appt','Appointment history'],['pf-prom','Promotion and readiness'],['pf-review','Annual review'],['pf-teach','Teaching'],['pf-adv','Advising and mentoring'],['pf-grant','Grants and funding'],['pf-leave','Leaves'],['pf-serv','Service'],['pf-more','Other records'],['pf-life','Career transition and separation'],['pf-notes','Review notes'],['pf-cal','Dates and reminders'],['pf-view','What they see']]},
  {id:'roster',g:'fac',t:'Find faculty',subs:[['ro-sum','At a glance'],['ro-list','Faculty']]},
  {id:'myrec',g:'fac',t:'Their view: record',subs:[['my-who','Who I am'],['my-next','My next steps'],['my-packet','Where is my packet'],['my-more','My other records']]},
- {id:'mycheck',g:'fac',t:'Their view: checklists',subs:[['mc-form','Fill in a checklist']]},
+ {id:'mycheck',g:'fac',t:'Their view: checklists',subs:[['mc-form','Fill in a checklist']]}, {id:'mycal',g:'fac',t:'Their view: dates',subs:[['cal-list','Dates and reminders']]},
  {id:'myhelp',g:'fac',t:'Their view: help',subs:[['mh-ask','Ask a question'],['mh-who','Who to contact'],['mh-guides','Step-by-step guides']]},
  {id:'myhow',g:'fac',t:'Their view: how to submit',subs:[['mh-steps','Three steps']]}
 ];
@@ -290,7 +290,7 @@ function vSummary(){const act=DB.Promotions.filter(p=>p.Stage!=='Approved'),nf=n
 
 /* ----- faculty view ----- */
 let ME=store.get('domfa-me')||'F-2041';
-function meBar(){return `<div class="card" style="background:var(--pale)"><div class="toolbar" style="margin:0"><label for="meIn" class="hint" style="font-size:14px"><b style="color:var(--navy)">Viewing as</b></label><input id="meIn" list="meList" value="${esc(ME)}" aria-label="Faculty ID or name" style="min-width:260px"><datalist id="meList">${DB.Faculty.map(f=>`<option value="${f.FacultyID}">${esc(f.FirstName+' '+f.LastName)} · ${esc(f.Section)}</option>`).join('')}</datalist><button class="btn ghost" id="meGo" type="button">Show</button><span class="hint">Phase 2 preview: what this faculty member would see after signing in with their BU login.</span><button class="btn" type="button" data-fu="${esc(ME)}">✉ Send an update</button><a class="btn ghost" href="${fLink(ME)}" target="_blank" rel="noopener">Open their page ↗</a><button class="key" type="button" data-go="myhelp" style="margin-left:auto">Questions? Ask here</button></div></div>`}
+function meBar(){return `<div class="card" style="background:var(--pale)"><div class="toolbar" style="margin:0"><label for="meIn" class="hint" style="font-size:14px"><b style="color:var(--navy)">Viewing as</b></label><input id="meIn" list="meList" value="${esc(ME)}" aria-label="Faculty ID or name" style="min-width:260px"><datalist id="meList">${DB.Faculty.map(f=>`<option value="${f.FacultyID}">${esc(f.FirstName+' '+f.LastName)} · ${esc(f.Section)}</option>`).join('')}</datalist><button class="btn ghost" id="meGo" type="button">Show</button><span class="hint">Phase 2 preview: what this faculty member would see after signing in with their BU login.</span><button class="btn" type="button" data-fu="${esc(ME)}">✉ Send an update</button><button class="btn ghost" type="button" data-go="mycal">📅 Dates and reminders</button><a class="btn ghost" href="${fLink(ME)}" target="_blank" rel="noopener">Open their page ↗</a><button class="key" type="button" data-go="myhelp" style="margin-left:auto">Questions? Ask here</button></div></div>`}
 function nextSteps(f){const id=f.FacultyID,L=[],p=DB.Promotions.find(x=>x.FacultyID===id&&x.Stage!=='Approved'),e=DB.OutsideActivities.find(x=>x.FacultyID===id),o=DB.Onboarding.find(x=>x.FacultyID===id);
  if(e&&e.Status==='Not started')L.push(['bad','Submit your 2026 outside activities report (EIAR) to your dean, then tell us here','eiar']);
  if(e&&e.Status==='Follow-up needed')L.push(['warn','Your dean asked a follow-up question on your EIAR','eiar']);
@@ -862,7 +862,7 @@ function vProfile(){const f=FI[PF];if(!f)return pfBar()+card('pf-head','No recor
   <h4 class="pfh">Checklist submissions</h4>${DB.Submissions.filter(s=>s.FacultyID===id).length?`<div class="scroll"><table><thead><tr><th>Received</th><th>Checklist</th><th>Details</th></tr></thead><tbody>${DB.Submissions.filter(s=>s.FacultyID===id).map(s=>`<tr><td>${esc(s.Received)}</td><td>${esc(s.FormType)}</td><td class="hint">${esc(String(s.Details).slice(0,160))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">Nothing submitted yet.</p>'}`)+
  card('pf-life','Career transition and separation',null,pfLife(f))+
  card('pf-notes','Review notes','Notes from the Chair, the Associate Administrative Director and Faculty Affairs. Write only what you would be comfortable with the faculty member reading.',`${by('Notes',id).length?by('Notes',id).slice().reverse().map(n=>`<div class="pfnote"><b>${esc(n.By)}</b> <span class="hint">${esc(n.Date)}</span><div>${esc(n.Note)}</div></div>`).join(''):'<p class="hint">No notes yet.</p>'}<div class="toolbar" style="margin-top:10px"><select id="pfBy" aria-label="Note by"><option>Faculty Affairs Manager</option><option>Associate Administrative Director</option><option>Department Chair</option></select><input id="pfNote" placeholder="Add a note, for example: discussed readiness at annual review" aria-label="Note" style="flex:1;min-width:0"><button class="btn" id="pfAdd" type="button">Add note</button></div>`)+
- card('pf-view','What they see','Phase 2: after BU login and Data Trustee approval, each faculty member sees their own version of this record, with deadlines, checklists and help.',`<div class="toolbar"><button class="btn" type="button" data-go="myrec" data-me="${id}">Open their record</button><button class="btn ghost" type="button" data-go="mycheck" data-me="${id}">Their checklists</button><button class="btn ghost" type="button" data-go="myhelp" data-me="${id}">Their help page</button></div>`)}
+ calCard(f,'pf-cal',true)+ card('pf-view','What they see','Phase 2: after BU login and Data Trustee approval, each faculty member sees their own version of this record, with deadlines, checklists and help.',`<div class="toolbar"><button class="btn" type="button" data-go="myrec" data-me="${id}">Open their record</button><button class="btn ghost" type="button" data-go="mycheck" data-me="${id}">Their checklists</button><button class="btn ghost" type="button" data-go="myhelp" data-me="${id}">Their help page</button></div>`)}
 function pfTerm(f){const ra=(DB.Reappointments||[]).find(x=>x.FacultyID===f.FacultyID);
  return `<div class="meta"><div><span>Employer of record</span>${esc(f.EmployerOfRecord||'-')}${f.EmployerOfRecord==='BUMG'?' (BUMG leave and practice-plan rules apply)':''}</div><div><span>Current FTE</span>${f.CurrentFTE!==''?Math.round(f.CurrentFTE*100)+'%':'-'}</div><div><span>Term</span>${ra?esc(ra.TermType)+', '+ra.TermMonths+' months':'No current term'}</div><div><span>Term ends</span>${ra?fmtL(ra.TermEnd):'-'}</div><div><span>Notice due</span>${ra?dpill(ra.NoticeDue)+' '+esc(ra.Decision)+(ra.DecisionDate?' on '+fmtL(ra.DecisionDate):''):'-'}</div>${f.TitleType==='Research'?`<div><span>PI confirmation letter</span>${ra&&ra.PIConfirmLetter&&ra.PIConfirmLetter!=='N/A'?fmtL(ra.PIConfirmLetter):pill('Missing','warn')}</div>`:''}<div><span>Clinical privileges</span>${esc(f.ClinicalPrivileges||'N/A')}${f.PrivilegesRenewal?', renew by '+fmtL(f.PrivilegesRenewal):''}</div><div><span>Board certification</span>${f.BoardCertExpiry?'expires '+dpill(f.BoardCertExpiry):'N/A'}</div><div><span>ACGME program</span>${esc(f.ACGMEProgram||'None')}</div><div><span>Key role</span>${f.KeyRole?esc(f.KeyRole)+(f.SuccessorNamed==='Yes'?', successor named':', no successor named'):'None'}</div></div>`}
 function pfReview(f){const a=(DB.AnnualReviews||[]).find(x=>x.FacultyID===f.FacultyID);if(!a)return '<p class="hint">Not required for 2025: part-time, affiliate or voluntary, not current, or hired after July 2025.</p>';
@@ -1017,7 +1017,7 @@ function lifeAttention(){const P=raRows().filter(r=>r.Decision==='Pending'&&dueI
  const L=[...P.map(r=>[`Reappointment notice ${dueIn(r.NoticeDue)<0?'past due':'due '+fmtL(r.NoticeDue)}`,r.FacultyID,'bad']),...S.map(s=>['Departure checklist step late, last day '+fmtL(s.LastDay),s.FacultyID,'bad']),...post.map(f=>['Post-retirement appointment needs a renewal decision',f.FacultyID,'warn'])];
  return card('at-life',`Lifecycle deadlines (${L.length})`,`Reappointment notices, departure checklists and post-retirement renewals. Also ${rv.length} annual reviews are waiting on the EIAR.`,`<div class="grid g2">${L.map(x=>`<button class="rk" type="button" data-go="profile" data-pf="${x[1]}"><span class="no" style="background:${x[2]==='bad'?'var(--red)':'var(--amber)'}">!</span><span><span class="tt">${esc(nm(x[1]))}</span><br><span class="ss">${esc(x[0])}</span></span></button>`).join('')||'<p class="hint">Nothing due.</p>'}</div>`)}
 
-const RENDER={reappt:vReappt,leaves:vLeaves,reviews:vReviews,late:vLate,offboard:vOffboard,retention:vRetention,workforce:vWorkforce,profile:vProfile,roster:vRoster,roadmap:vRoadmap,searches:vSearches,myhelp:vMyHelp,year:vYear,yearx:vYear,connect:vConnect,connectx:vConnect,reports:vReports,overview:vSummary,depts:vDepts,attention:()=>vAttention()+lifeAttention()+seAttention(),myrec:vMyRec,mycheck:vMyCheck,myhow:vMyHow,faculty:vFaculty,promotions:vPromotions,outside:vOutside,onboarding:vOnboarding,submissions:vSubmissions,data:vData,guide:vGuide};
+const RENDER={reappt:vReappt,leaves:vLeaves,reviews:vReviews,late:vLate,offboard:vOffboard,retention:vRetention,workforce:vWorkforce,profile:vProfile,roster:vRoster,roadmap:vRoadmap,searches:vSearches,myhelp:vMyHelp,year:vYear,yearx:vYear,connect:vConnect,connectx:vConnect,reports:vReports,overview:vSummary,depts:vDepts,attention:()=>vAttention()+lifeAttention()+seAttention(),myrec:vMyRec,mycal:vMyCal,mycheck:vMyCheck,myhow:vMyHow,faculty:vFaculty,promotions:vPromotions,outside:vOutside,onboarding:vOnboarding,submissions:vSubmissions,data:vData,guide:vGuide};
 
 /* ---------- popups ---------- */
 function facRecord(id){const f=FI[id];if(!f)return {t:'Not found',b:'<p>No faculty with this ID.</p>'};
@@ -1133,6 +1133,95 @@ function wire(id){
   document.getElementById('saveEl').onclick=()=>{document.querySelectorAll('[data-ey]').forEach(i=>{DB.Settings.Elig[i.dataset.ey][0]=+i.value});document.querySelectorAll('[data-ep]').forEach(i=>{DB.Settings.Elig[i.dataset.ep][1]=+i.value});save();msg('Thresholds saved. The eligibility list uses them now.','ok')}}
 }
 if(typeof pdfjsLib!=='undefined')pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+/* ===== Dates and reminders: calendar file (.ics) for a faculty member's deadlines ===== */
+const CAL_CYC = [{n:5, pa:'2026-11-02', oth:'2026-11-09', fap:'2026-12-03'}, {n:6, pa:'2026-12-07', oth:'2026-12-14', fap:'2027-01-14'}, {n:7, pa:'2027-01-04', oth:'2027-01-11', fap:'2027-02-11'}, {n:8, pa:'2027-02-01', oth:'2027-02-08', fap:'2027-03-11'}, {n:9, pa:'2027-03-01', oth:'2027-03-08', fap:'2027-04-15'}];
+const CAL_EIAR_DUE = '2027-01-15';
+const CAL_LEADS = [[14, '2 weeks before'], [7, '1 week before'], [3, '3 days before'], [1, '1 day before']];
+const calAdd = (s, n) => { const x = new Date(s + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+const calNice = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
+const calWork = s => { let x = s; while ([0, 6].includes(new Date(x + 'T12:00:00').getDay())) x = calAdd(x, 1); return x; };
+let CAL_LEADSEL = (() => { try { const v = JSON.parse(store.get('domfa-cal-leads') || 'null'); if (Array.isArray(v)) return v; } catch (e) {} return [7, 1]; })();
+const CAL_OFF = {};
+function calEvents(f) {
+ const id = f.FacultyID, C = Object.fromEntries(contacts(f).map(c => [c.k, c])), today = TODAYS, ev = [];
+ const credOffice = {n: 'Medical Staff Office (credentialing)', em: 'medical-staff-office@example.org'};
+ const push = (k, date, type, title, what, to, how) => { if (!date) return; const late = type === 'do' && date < today; ev.push({k: id + '-' + k, date: late ? calWork(calAdd(today, 1)) : date, was: late ? date : '', type, title, what, to: to || null, how: how || '', late}); };
+ const p = DB.Promotions.find(x => x.FacultyID === id && x.Stage !== 'Approved');
+ if (p) {
+  const cy = CAL_CYC.find(c => c.fap === p.TargetFAPMeeting) || CAL_CYC.find(c => calAdd(c.pa, -7) >= today);
+  if (cy) {
+   const senior = /Professor$/.test(p.ProposedRank) && p.ProposedRank !== 'Assistant Professor', school = senior ? cy.pa : cy.oth, internal = calAdd(school, -7), act = (p.Action || 'Promotion').toLowerCase();
+   if (p.EvaluatorList !== 'Yes') push('evlist', calAdd(internal, -56), 'do', 'Send your evaluator list', `Names and contact details of at least ${p.LettersRequired} arm’s-length evaluators, for your ${act} dossier`, C.chief, 'Email it. The Chair’s office sends the letter requests.');
+   if (p.CVUpdated !== 'Yes') push('cv', calAdd(internal, -21), 'do', 'Send your CV in the BU format', 'Your CV in the BU School of Medicine format, updated within the last 3 months', C.admin, 'Email it. Your section administrator checks the format and passes it to Faculty Affairs.');
+   if (p.PersonalStatement !== 'Yes') { if (C.mentor) push('psdraft', calAdd(internal, -21), 'do', 'Send a draft personal statement to your mentor', 'Draft personal statement for comments', C.mentor, 'Email it. Ask for comments within a week.'); push('ps', calAdd(internal, -14), 'do', 'Send your final personal statement', 'Final personal statement for your ' + act + ' dossier', C.mgr, 'Email it, or upload it in My checklists.'); }
+   if (+p.LettersReceived < +p.LettersRequired) push('letters', calAdd(internal, -7), 'fyi', 'Evaluator letters due', `${p.LettersRequired - p.LettersReceived} letter${p.LettersRequired - p.LettersReceived === 1 ? '' : 's'} still to arrive. Nothing for you to send: the Chair’s office follows up.`, C.mgr);
+   push('internal', internal, 'fyi', 'Department deadline: dossier complete', 'Faculty Affairs checks the full dossier and the department vote is recorded.', C.mgr);
+   push('school', school, 'fyi', `Dossier uploaded to the school (Cycle ${cy.n})`, 'Faculty Affairs uploads your dossier to ADAPT. Nothing for you to send.', C.mgr);
+   push('fap', cy.fap, 'meet', 'FAP Committee reviews your dossier', 'The school’s Faculty Appointments and Promotions Committee meets. Faculty Affairs tells you the outcome.', C.mgr);
+  }
+ }
+ const o = DB.Onboarding.find(x => x.FacultyID === id);
+ if (o) {
+  const OM = {'Offer letter signed': ['do', 'Return your signed offer letter', 'Signed offer letter', C.mgr], 'Appointment paperwork': ['do', 'Send your appointment paperwork', 'Appointment and HR forms from your welcome email', C.coord], 'Hospital credentialing': ['do', 'Finish your hospital credentialing application', 'Credentialing application and supporting documents', credOffice], 'ID and IT access': ['do', 'Set up your BU ID and BU login', 'Photo for your ID. Set up your BU login and email', C.coord], 'Compliance training': ['do', 'Finish your required trainings', 'Training completion certificates', C.coord], 'Mentor assigned': ['fyi', 'Your mentor is named', 'Your section chief names your mentor. Nothing for you to send.', C.chief], 'Day 30 check-in': ['meet', 'Day 30 check-in', '15 minutes on what is working and what you still need', C.coord], 'Day 90 check-in': ['meet', 'Day 90 check-in', 'Meeting with your section chief and mentor about your first goals', C.chief]};
+  ONB.forEach(k => { if (o[k] || !OM[k]) return; const m = OM[k]; push('onb-' + k.replace(/\W+/g, ''), calAdd(o.StartDate, DB.Settings.OnboardingDueDays[k]), m[0], m[1], m[2], m[3]); });
+ }
+ const e = DB.OutsideActivities.find(x => x.FacultyID === id);
+ if (e && (e.Status === 'Not started' || e.Status === 'Follow-up needed')) push('eiar', CAL_EIAR_DUE, 'do', e.Status === 'Not started' ? 'Submit your outside activities report (EIAR)' : 'Answer the Dean’s follow-up on your EIAR', 'Your ' + e.Year + ' outside activities report', C.dean, 'Submit it to the Dean’s office, then tick it in My checklists.');
+ const soon = s => s && s >= today && s <= calAdd(today, 456);
+ if (soon(f.NextReview)) { push('arprep', calAdd(f.NextReview, -14), 'do', 'Send your updated CV and goals before your annual review', 'Updated CV and goals for the year ahead', C.chief, 'Email them.'); push('ar', f.NextReview, 'meet', 'Annual review meeting', 'Meeting with your section chief', C.chief); }
+ if (soon(f.PrivilegesRenewal)) push('priv', calAdd(f.PrivilegesRenewal, -60), 'do', 'Send your clinical privileges renewal', 'Renewal application for your clinical privileges, due ' + calNice(f.PrivilegesRenewal), credOffice);
+ if (soon(f.BoardCertExpiry)) push('board', calAdd(f.BoardCertExpiry, -90), 'do', 'Renew your board certification', 'Board certification expires ' + calNice(f.BoardCertExpiry) + '. Send the renewed certificate when you have it.', C.coord);
+ if (!f.PubsConfirmed || days(f.PubsConfirmed) > 365) push('pubs', calAdd(today, 14), 'do', 'Confirm your publication counts', 'Confirm the count Faculty Affairs holds (not confirmed in the last 12 months)', C.coord, 'Use My checklists.');
+ return ev.sort((a, b) => a.date.localeCompare(b.date) || (a.type === 'do' ? -1 : 1));
+}
+const calSel = (f, evs) => { const off = CAL_OFF[f.FacultyID] || new Set(); return evs.filter(x => !off.has(x.k)); };
+function calIcs(f, evs) {
+ const esc2 = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+ const fold = l => { const out = []; while (l.length > 73) { out.push(l.slice(0, 73)); l = ' ' + l.slice(73); } out.push(l); return out.join('\r\n'); };
+ const d8 = s => s.replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+ const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BU DoM Faculty Affairs//Faculty dates//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc2('Faculty Affairs dates, ' + f.FirstName + ' ' + f.LastName)];
+ evs.forEach(x => {
+  const desc = [x.type === 'do' ? 'WHAT TO SEND: ' + x.what : x.what, x.to ? 'SEND TO: ' + x.to.n + (x.to.em ? ' <' + x.to.em + '>' : '') : '', x.how ? 'HOW: ' + x.how : '', x.was ? 'This was due ' + calNice(x.was) + '.' : '', 'Your Faculty Affairs page: ' + fLink(f.FacultyID), 'Questions: Faculty Affairs Manager <fa-manager@example.edu>'].filter(Boolean).join('\n');
+  L.push('BEGIN:VEVENT', 'UID:' + x.k + '@dom-faculty-affairs.example.edu', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + d8(x.date), 'DTEND;VALUE=DATE:' + d8(calAdd(x.date, 1)), 'SUMMARY:' + esc2((x.late ? 'Past due: ' : x.type === 'do' ? 'Due: ' : '') + x.title), 'DESCRIPTION:' + esc2(desc), 'CATEGORIES:Faculty Affairs', 'TRANSP:TRANSPARENT');
+  (x.type === 'fyi' ? [1] : CAL_LEADSEL).forEach(n => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2(x.title), 'TRIGGER:' + (n === 1 ? '-PT15H' : '-P' + (n - 1) + 'DT15H'), 'END:VALARM'));
+  L.push('END:VEVENT');
+ });
+ L.push('END:VCALENDAR');
+ return L.map(fold).join('\r\n') + '\r\n';
+}
+const calFile = f => 'Faculty Affairs dates - ' + f.FirstName + ' ' + f.LastName + '.ics';
+function calDownload(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function calEml(f, evs) {
+ const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/.{76}/g, '$&\r\n'), B = '=_cal_' + Date.now(), F = "font-family:Cambria,Georgia,'Times New Roman',serif;";
+ const rows = evs.map(x => `<tr><td style="padding:8px 12px 8px 0;vertical-align:top;white-space:nowrap"><b style="color:#7a1622">${calNice(x.date)}</b>${x.was ? '<br><span style="color:#9b1c1c;font-size:13px">was due ' + calNice(x.was) + '</span>' : ''}</td><td style="padding:8px 0;vertical-align:top"><b>${esc(x.title)}</b><br><span style="color:#3d4a52">${esc(x.what)}</span>${x.to && x.type === 'do' ? `<br>Send to <b>${esc(x.to.n)}</b>${x.to.em ? ' · ' + esc(x.to.em) : ''}` : ''}</td></tr>`).join('');
+ const html = `<div style="${F}font-size:15px;color:#1f2a30;max-width:640px"><p>Dear Dr. ${esc(f.LastName)},</p><p>Here are <b>your Faculty Affairs dates</b>, with <b>what to send</b> and <b>who to send it to</b>. The attached calendar file adds them to Outlook, Google or Apple Calendar with reminders: open the attachment and select <b>Add</b> or <b>Import</b>.</p><table style="border-collapse:collapse;width:100%;border-top:1px solid #dfe1de">${rows}</table><p>Your own page, always up to date: <a href="${fLink(f.FacultyID)}">${fLink(f.FacultyID)}</a></p><p>With thanks,<br>Faculty Affairs, Department of Medicine</p></div>`;
+ const to = `${f.FirstName} ${f.LastName} <${f.Email}>`;
+ return new Blob([['X-Unsent: 1', 'To: ' + to, 'Subject: =?UTF-8?B?' + btoa(unescape(encodeURIComponent('Your Faculty Affairs dates and reminders'))) + '?=', 'MIME-Version: 1.0', `Content-Type: multipart/mixed; boundary="${B}"`, '', '--' + B, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(html), '--' + B, `Content-Type: text/calendar; charset=UTF-8; method=PUBLISH; name="${calFile(f)}"`, `Content-Disposition: attachment; filename="${calFile(f)}"`, 'Content-Transfer-Encoding: base64', '', b64(calIcs(f, evs)), '--' + B + '--', ''].join('\r\n')], {type: 'message/rfc822'});
+}
+const calG = (f, x) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent((x.type === 'do' ? 'Due: ' : '') + x.title) + '&dates=' + x.date.replace(/-/g, '') + '/' + calAdd(x.date, 1).replace(/-/g, '') + '&details=' + encodeURIComponent((x.what || '') + (x.to ? '\nSend to: ' + x.to.n + (x.to.em ? ' <' + x.to.em + '>' : '') : '') + '\n' + fLink(f.FacultyID));
+const calO = (f, x) => 'https://outlook.office.com/calendar/0/deeplink/compose?allday=true&subject=' + encodeURIComponent((x.type === 'do' ? 'Due: ' : '') + x.title) + '&startdt=' + x.date + '&enddt=' + calAdd(x.date, 1) + '&body=' + encodeURIComponent((x.what || '') + (x.to ? ' Send to: ' + x.to.n + (x.to.em ? ' <' + x.to.em + '>' : '') : ''));
+function calHtml(f, staff) {
+ const evs = calEvents(f), off = CAL_OFF[f.FacultyID] || new Set(), id = f.FacultyID;
+ if (!evs.length) return '<div class="msg ok">No dates coming up. When a new step starts, its dates appear here.</div>';
+ const TY = {do: ['To send', 'cal-do'], fyi: ['For your information', 'cal-fyi'], meet: ['Meeting', 'cal-meet']};
+ const nDo = evs.filter(x => x.type === 'do').length, nLate = evs.filter(x => x.late).length;
+ const list = `<div class="cal-sum"><span><b>${nDo}</b> things to send</span>${nLate ? `<span class="cal-late"><b>${nLate}</b> past due</span>` : ''}<span><b>${evs.length - nDo}</b> dates to know</span><button class="btn ghost" type="button" data-cal-all="${id}">${off.size ? 'Select all' : 'Clear all'}</button></div><ol class="cal-list">${evs.map(x => `<li class="${TY[x.type][1]}${x.late ? ' late' : ''}"><label class="cal-pick"><input type="checkbox" data-cal-ev="${id}|${x.k}" ${off.has(x.k) ? '' : 'checked'} aria-label="Include ${esc(x.title)}"></label><div class="cal-date"><b>${calNice(x.date)}</b>${x.was ? `<small>was due ${calNice(x.was)}</small>` : ''}</div><div class="cal-body"><span class="cal-type">${TY[x.type][0]}</span><b class="cal-t">${esc(x.title)}</b><span class="cal-w">${x.type === 'do' ? '<b>What:</b> ' : ''}${esc(x.what)}</span>${x.to && x.type === 'do' ? `<span class="cal-to"><b>Send to:</b> ${esc(x.to.n)}${x.to.em ? ` · <a href="mailto:${esc(x.to.em)}">${esc(x.to.em)}</a>` : ''}</span>` : ''}${x.how ? `<span class="cal-how">${esc(x.how)}</span>` : ''}</div><div class="cal-one"><a href="${esc(calG(f, x))}" target="_blank" rel="noopener" title="Add this one to Google Calendar">Google</a><a href="${esc(calO(f, x))}" target="_blank" rel="noopener" title="Add this one to Outlook on the web">Outlook</a></div></li>`).join('')}</ol>`;
+ const add = `<div class="cal-add"><div><b class="cal-h">Remind ${staff ? 'them' : 'me'}</b><div class="cal-leads">${CAL_LEADS.map(l => `<label><input type="checkbox" data-cal-lead="${l[0]}" ${CAL_LEADSEL.includes(l[0]) ? 'checked' : ''}> ${l[1]}</label>`).join('')}</div><p class="hint">Reminders pop up at <b>9 a.m.</b> Dates to know get one reminder the day before.</p></div><div class="cal-btns"><button class="btn" type="button" data-cal-ics="${id}">⬇ Download calendar file (.ics)</button>${staff ? `<button class="btn ghost" type="button" data-cal-eml="${id}">✉ Email these dates to ${esc('Dr. ' + f.LastName)}</button>` : ''}</div><details class="cal-howto"><summary>How to add the file to a calendar</summary><ul><li><b>Outlook (Windows or Mac):</b> open the downloaded file, then select <b>Add to calendar</b> or <b>Import</b>.</li><li><b>Outlook on the web:</b> Calendar, <b>Add calendar</b>, <b>Upload from file</b>.</li><li><b>Google Calendar:</b> Settings, <b>Import and export</b>, choose the file, select <b>Import</b>.</li><li><b>Apple Calendar (Mac, iPhone):</b> open the file and select <b>OK</b>.</li><li><b>When a date changes:</b> download the file again and import it. In most calendar apps the same events update instead of doubling.</li></ul></details>${staff ? '<p class="hint">The email opens as a draft in your mail app with the calendar file attached. Check it, then select Send.</p>' : ''}</div>`;
+ return list + add;
+}
+const calCard = (f, cid, staff) => card(cid, 'Dates and reminders', `Every coming date for ${staff ? 'this faculty member' : 'you'}, with <b>what to send</b>, <b>who to send it to</b> and <b>when</b>. Add them to a calendar with reminders.`, calHtml(f, staff));
+function vMyCal() { const f = FI[ME]; if (!f) return meBar() + card('cal-list', 'No record found', 'Type a Faculty ID like F-2041 or pick a name from the list.', ''); return meBar() + ph(FME ? 'My dates and reminders' : 'Their view: dates and reminders', FME ? 'What to send, who to send it to and when. Add it all to your calendar in one step.' : 'What this faculty member sees: their dates, what to send and to whom. You can also email the dates to them.', null) + calCard(f, 'cal-list', !FME); }
+const calRefresh = () => { const id = cur; if (id === 'mycal' || id === 'profile') render(id); };
+document.addEventListener('change', e => {
+ const a = e.target.closest('[data-cal-ev]'); if (a) { const [id, k] = a.dataset.calEv.split('|'); const s = CAL_OFF[id] = CAL_OFF[id] || new Set(); a.checked ? s.delete(k) : s.add(k); const b = document.querySelector(`[data-cal-all="${id}"]`); if (b) b.textContent = s.size ? 'Select all' : 'Clear all'; return; }
+ const l = e.target.closest('[data-cal-lead]'); if (l) { const n = +l.dataset.calLead; CAL_LEADSEL = l.checked ? [...new Set([...CAL_LEADSEL, n])].sort((x, y) => y - x) : CAL_LEADSEL.filter(x => x !== n); store.set('domfa-cal-leads', JSON.stringify(CAL_LEADSEL)); }
+});
+document.addEventListener('click', e => {
+ const all = e.target.closest('[data-cal-all]'); if (all) { const id = all.dataset.calAll, f = FI[id], s = CAL_OFF[id] = CAL_OFF[id] || new Set(); if (s.size) s.clear(); else calEvents(f).forEach(x => s.add(x.k)); calRefresh(); return; }
+ const i = e.target.closest('[data-cal-ics]'); if (i) { const f = FI[i.dataset.calIcs], evs = calSel(f, calEvents(f)); if (!evs.length) { const t = i.textContent; i.textContent = 'Select at least one date first'; setTimeout(() => i.textContent = t, 1800); return; } calDownload(calFile(f), new Blob([calIcs(f, evs)], {type: 'text/calendar;charset=utf-8'})); return; }
+ const m = e.target.closest('[data-cal-eml]'); if (m) { const f = FI[m.dataset.calEml], evs = calSel(f, calEvents(f)); if (!evs.length) { const t = m.textContent; m.textContent = 'Select at least one date first'; setTimeout(() => m.textContent = t, 1800); return; } calDownload('Dates for Dr ' + f.LastName + '.eml', calEml(f, evs)); }
+});
+
 /* ===== Faculty member's own page (?me=F-0000) and the staff "send an update" popup ===== */
 const FME = QS.get('me') || '';
 const fLink = id => `${location.href.split('#')[0].split('?')[0]}?me=${encodeURIComponent(id)}`;
@@ -1216,14 +1305,14 @@ if (FME) {
   const bar = document.createElement('div'); bar.id = 'fme-top'; document.body.prepend(bar);
   let signed = false; try { signed = sessionStorage.getItem('fme-in') === FME; } catch (e) {}
   const showOrig = show;
-  show = (id, sub, inst) => { if (grpOf(id) !== 'fac') id = 'myrec'; showOrig(id, sub, inst); fTabs(); };
+  show = (id, sub, inst) => { if (grpOf(id) !== 'fac') id = 'myrec'; showOrig(id, sub, inst); fTabs(); setTimeout(fTabs, 450); };
   const fTabs = () => { const t = document.getElementById('fme-tabs'); if (t) t.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.go === cur)); };
   const draw = () => {
     if (!f0) { bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b></div><div class="fme-gate"><h1>We could not find this page</h1><p>Please use the link in your latest email from Faculty Affairs.</p></div>`; return; }
     if (!signed) { document.body.classList.add('fme-out'); bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b><span>Your Faculty Affairs page</span></div><div class="fme-gate"><h1>Sign in to see your record</h1><p>Your page shows <b>your next steps</b>, <b>where your packet is</b>, <b>any item still needed</b>, and answers questions about <b>your own</b> record.</p><button type="button" class="btn" id="fme-in">Sign in with your BU login</button><p class="hint">Work sample: this button only shows the step. At BU it is the real BU login, and each person sees only their own record.</p></div>`;
       bar.querySelector('#fme-in').onclick = () => { signed = true; try { sessionStorage.setItem('fme-in', FME); } catch (e) {} document.body.classList.remove('fme-out'); draw(); show('myrec', null, true); }; return; }
     bar.innerHTML = `<div class="fme-h"><b>Department of Medicine · Faculty Affairs</b><span>Your Faculty Affairs page</span><span class="fme-who">Dr. ${esc(f0.FirstName + ' ' + f0.LastName)} · ${esc(f0.Rank)}<button type="button" id="fme-out">Sign out</button></span></div>
-    <div class="fme-tabs" id="fme-tabs">${[['myrec', 'My record'], ['mycheck', 'My checklists'], ['myhelp', 'Questions and contacts']].map(t => `<button type="button" data-go="${t[0]}" class="${cur === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}<button type="button" class="fme-pdf" data-fu-pdf="${FME}">⬇ Save my summary as PDF</button></div>`;
+    <div class="fme-tabs" id="fme-tabs">${[['myrec', 'My record'], ['mycal', 'My dates'], ['mycheck', 'My checklists'], ['myhelp', 'Questions and contacts']].map(t => `<button type="button" data-go="${t[0]}" class="${cur === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}<button type="button" class="fme-pdf" data-fu-pdf="${FME}">⬇ Save my summary as PDF</button></div>`;
     bar.querySelector('#fme-out').onclick = () => { signed = false; try { sessionStorage.removeItem('fme-in'); } catch (e) {} document.body.classList.add('fme-out'); draw(); };
   };
   draw(); if (signed) show('myrec', null, true); else document.body.classList.add('fme-out');
@@ -1298,6 +1387,24 @@ body.fme-out main,body.fme-out footer{display:none!important}
 .fme-gate{max-width:540px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}.fme-gate h1{margin:0 0 8px;color:var(--navy);font-size:24px}
 @media(max-width:600px){.fme-who{margin-left:0}.fme-tabs .fme-pdf{margin-left:0}}
 #my-packet div[style*="grid-template-columns:repeat"]>div{min-width:0}@media(max-width:600px){#my-packet div[style*="grid-template-columns:repeat"]>div>div:last-child{overflow-wrap:anywhere;hyphens:auto;font-size:10px!important}}
+</style>
+<style id="cal-css">
+.cal-sum{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:4px 0 10px;font-size:15px}.cal-sum .btn{margin-left:auto}
+.cal-late{color:#9b1c1c}
+.cal-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line,#dfe1de)}
+.cal-list li{display:grid;grid-template-columns:28px 150px 1fr auto;gap:10px;align-items:start;padding:10px 4px;border-bottom:1px solid var(--line,#dfe1de)}
+.cal-list li.late{background:#fdf3f3}
+.cal-pick input{width:18px;height:18px;margin-top:3px}
+.cal-date b{display:block;color:var(--navy,#7a1622);font-size:15px}.cal-date small{display:block;color:#9b1c1c;font-size:12.5px}
+.cal-body{display:flex;flex-direction:column;gap:2px;font-size:14.5px;min-width:0}
+.cal-type{font-size:11.5px;font-weight:700;color:#56626a}.cal-do .cal-type{color:var(--navy,#7a1622)}
+.cal-t{font-size:15.5px}.cal-to a{word-break:break-all}.cal-how{color:#56626a;font-size:13.5px}
+.cal-one{display:flex;gap:6px}.cal-one a{font-size:12.5px;border:1px solid var(--line,#dfe1de);border-radius:999px;padding:2px 9px;text-decoration:none;color:var(--navy,#7a1622);white-space:nowrap}
+.cal-add{margin-top:14px;padding:12px 14px;border:1px solid #e3c4c8;border-radius:10px;background:#fff}
+.cal-h{font-size:15.5px}.cal-leads{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}.cal-leads label{font-size:14.5px;display:flex;gap:6px;align-items:center}
+.cal-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.cal-howto summary{cursor:pointer;font-weight:700;color:var(--navy,#7a1622)}.cal-howto ul{margin:6px 0 0;padding-left:20px;font-size:14px}
+@media(max-width:700px){.cal-list li{grid-template-columns:26px 1fr}.cal-date{grid-column:2}.cal-body,.cal-one{grid-column:2}}
 </style>
 </body>
 </html>
